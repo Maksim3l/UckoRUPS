@@ -1,8 +1,8 @@
 package si.uckoquiz.app.data
 
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
+import si.uckoquiz.app.domain.AuthRepository
 import si.uckoquiz.app.domain.Chapter
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Lesson
@@ -11,11 +11,12 @@ import si.uckoquiz.app.domain.Subject
 
 class FirestoreContentRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
-    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+    private val auth: AuthRepository = FirebaseAuthRepository()
 ) : ContentRepository {
 
-    private suspend fun ensureUid(): String =
-        auth.currentUser?.uid ?: auth.signInAnonymously().await().user!!.uid
+    // Prijavo zahteva UckoApp, zato tu ni več anonimne prijave.
+    private fun ensureUid(): String =
+        auth.currentUser?.uid ?: error("Ni prijavljenega uporabnika")
 
     override suspend fun getSubjects(): List<Subject> =
         db.collection("subjects").get().await()
