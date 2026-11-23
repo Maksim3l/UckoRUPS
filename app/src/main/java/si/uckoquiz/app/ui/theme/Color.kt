@@ -11,6 +11,7 @@ val UckoGreen = Color(0xFF4FBF7A)    // Naravoslovje
 val UckoGold = Color(0xFFFFC83D)     // opravljene lekcije, zvezdice
 val UckoRed = Color(0xFFE5484D)      // napačen odgovor, srčki
 val LockedGrey = Color(0xFFBDBDBD)   // zaklenjene lekcije
+val UckoHighSchool = Color(0xFF6C4FD1) // naslov poglavja za srednješolsko vsebino
 
 // Ozadje in besedilo
 val BackgroundLight = Color(0xFFFFFBF5)
