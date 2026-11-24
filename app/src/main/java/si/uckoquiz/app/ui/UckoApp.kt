@@ -67,11 +67,13 @@ fun UckoApp() {
     val auth: AuthRepository = remember { FirebaseAuthRepository() }
     // Anonimen uporabnik (starejše namestitve) se mora prijaviti; z registracijo obdrži svoj napredek.
     var user by remember { mutableStateOf(auth.currentUser?.takeUnless { it.isAnonymous }) }
-    val store = remember { LocalProfileStore(context) }
+    // Vsak prijavljen uporabnik ima svoj profil na telefonu.
+    val uid = user?.uid
+    val store = remember(uid) { uid?.let { LocalProfileStore(context, it) } }
     val settingsStore = remember { SettingsStore(context) }
     // Ob odprtju: nov dan napolni srčke, niz se prekine, če včeraj ni bilo učenja (UQ-38).
-    var profile by remember {
-        mutableStateOf(store.load()?.let { ProgressRules.refreshForToday(it, LocalDate.now()) }?.also { store.save(it) })
+    var profile by remember(uid) {
+        mutableStateOf(store?.load()?.let { ProgressRules.refreshForToday(it, LocalDate.now()) }?.also { store?.save(it) })
     }
     var settings by remember { mutableStateOf(settingsStore.load()) }
     ReminderEffect(profileReady = user != null && profile != null, settings = settings)
@@ -84,7 +86,7 @@ fun UckoApp() {
                     SignInRoute(auth, onSignedIn = { user = it })
                 } else if (current == null) {
                     OnboardingScreen(onFinish = { newProfile ->
-                        store.save(newProfile)
+                        store?.save(newProfile)
                         profile = newProfile
                     })
                 } else {
@@ -96,7 +98,7 @@ fun UckoApp() {
                             settings = it
                         },
                         onProfileChange = {
-                            store.save(it)
+                            store?.save(it)
                             profile = it
                         },
                     )
