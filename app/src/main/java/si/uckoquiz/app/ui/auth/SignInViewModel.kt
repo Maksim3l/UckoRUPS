@@ -50,18 +50,20 @@ class SignInViewModel(private val auth: AuthRepository) : ViewModel() {
         state = current.copy(loading = true, error = null, info = null)
         viewModelScope.launch {
             try {
-                when (current.mode) {
-                    SignInMode.SIGN_IN -> onSignedIn(auth.signIn(current.email, current.password))
-                    SignInMode.REGISTER -> onSignedIn(auth.register(current.email, current.password))
+                val user = when (current.mode) {
+                    SignInMode.SIGN_IN -> auth.signIn(current.email, current.password)
+                    SignInMode.REGISTER -> auth.register(current.email, current.password)
                     SignInMode.RESET -> {
                         auth.sendPasswordReset(current.email)
-                        state = state.copy(info = "Poslali smo ti e-pošto za novo geslo.")
+                        state = state.copy(loading = false, info = "Poslali smo ti e-pošto za novo geslo.")
+                        return@launch
                     }
                 }
+                // ViewModel preživi odjavo, zato se e-naslov in geslo ne smeta ohraniti za naslednjega.
+                state = SignInState()
+                onSignedIn(user)
             } catch (e: Exception) {
-                state = state.copy(error = authErrorMessage(authErrorCode(e)))
-            } finally {
-                state = state.copy(loading = false)
+                state = state.copy(loading = false, error = authErrorMessage(authErrorCode(e)))
             }
         }
     }

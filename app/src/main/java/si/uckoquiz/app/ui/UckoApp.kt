@@ -101,6 +101,11 @@ fun UckoApp() {
                             store?.save(it)
                             profile = it
                         },
+                        // Odjava: profil in stanje zavihkov sta vezana na uid, zato se ob tem pozabita.
+                        onSignOut = {
+                            auth.signOut()
+                            user = null
+                        },
                     )
                 }
             }
@@ -114,6 +119,7 @@ fun MainTabs(
     settings: AppSettings = AppSettings(),
     onSettingsChange: (AppSettings) -> Unit = {},
     onProfileChange: (UserProfile) -> Unit = {},
+    onSignOut: () -> Unit = {},
 ) {
     var currentTab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var openLessonId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -210,7 +216,7 @@ fun MainTabs(
                         },
                     )
                     Tab.PROFILE -> ProfileRoute(profile, settings, repository, onSettingsChange, onProfileChange)
-                    Tab.SETTINGS -> SettingsScreen(profile, settings, onSettingsChange, onProfileChange)
+                    Tab.SETTINGS -> SettingsScreen(profile, settings, onSettingsChange, onProfileChange, onSignOut)
                 }
             }
         }
