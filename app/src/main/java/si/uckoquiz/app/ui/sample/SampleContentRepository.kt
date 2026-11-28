@@ -25,6 +25,7 @@ object SampleContent {
         Chapter(id = "mat_deljivost", subjectId = "mat", order = 1, title = "Deljivost"),
         Chapter(id = "mat_koti", subjectId = "mat", order = 2, title = "Koti"),
         Chapter(id = "mat_obseg", subjectId = "mat", order = 3, title = "Obseg in ploščina"),
+        Chapter(id = "mat_logika_mnozice", subjectId = "mat", order = 4, title = "Logika in množice", highSchool = true),
         Chapter(id = "ang_family", subjectId = "ang", order = 1, title = "Hello & Family"),
         Chapter(id = "ang_school", subjectId = "ang", order = 2, title = "School & Daily Routine"),
         Chapter(id = "ang_home", subjectId = "ang", order = 3, title = "Food, Animals & Home"),
@@ -103,6 +104,109 @@ object SampleContent {
                 correct = listOf(1),
                 explanation = "Večkratniki 4: 4, 8, 12 ... Večkratniki 6: 6, 12 ... Skupni je 12.",
                 difficulty = 2,
+            ),
+        ),
+    )
+
+    /** Prva srednješolska lekcija (enaka kot content/mat/mat_logika_mnozice_01.json) - Naloga 2. */
+    private val logikaMnozice01 = Lesson(
+        id = "mat_logika_mnozice_01", subjectId = "mat", chapterId = "mat_logika_mnozice", order = 1, title = "Izjave in logična vrednost",
+        explanation = Explanation(
+            title = "Kaj je izjava?",
+            steps = listOf(
+                "Izjava je poved, ki je lahko samo resnična ali samo neresnična – nikoli oboje in nikoli nobeno.",
+                "Npr. 'Število 8 je sodo.' je izjava, in sicer resnična.",
+                "Vprašanja, ukazi in povedi z neznano spremenljivko (npr. 'x > 3') niso izjave, ker nimajo določene logične vrednosti.",
+            ),
+        ),
+        tasks = listOf(
+            Task(
+                id = "mat_logika_mnozice_01_t1",
+                type = "choice",
+                prompt = "Katera od naslednjih povedi JE izjava?",
+                answers = listOf("Ali je danes ponedeljek?", "Zapri vrata!", "Število 10 je sodo."),
+                correct = listOf(2),
+                explanation = "Samo trditev, ki je lahko resnična ali neresnična, je izjava. Vprašanja in ukazi niso izjave.",
+            ),
+            Task(
+                id = "mat_logika_mnozice_01_t2",
+                type = "choice",
+                prompt = "Kakšna je logična vrednost izjave '5 je praštevilo.'?",
+                answers = listOf("Resnična", "Neresnična"),
+                correct = listOf(0),
+                explanation = "Število 5 je deljivo samo z 1 in s samim seboj, zato je praštevilo.",
+            ),
+            Task(
+                id = "mat_logika_mnozice_01_t3",
+                type = "choice",
+                prompt = "Kakšna je logična vrednost izjave '3 + 4 = 8'?",
+                answers = listOf("Resnična", "Neresnična"),
+                correct = listOf(1),
+                explanation = "3 + 4 = 7, ne 8, zato je izjava neresnična.",
+            ),
+            Task(
+                id = "mat_logika_mnozice_01_t4",
+                type = "drag",
+                prompt = "Razvrsti povedi.",
+                categories = listOf("Izjava", "Ni izjava"),
+                items = listOf(
+                    DragItem("Število 12 je deljivo s 3.", "Izjava"),
+                    DragItem("Koliko je ura?", "Ni izjava"),
+                    DragItem("Danes pridi k meni!", "Ni izjava"),
+                    DragItem("Vsota kotov v trikotniku je 180°.", "Izjava"),
+                    DragItem("x + 2 = 5", "Ni izjava"),
+                    DragItem("Mesec februar ima 28 ali 29 dni.", "Izjava"),
+                ),
+                explanation = "'x + 2 = 5' ni izjava, dokler ne vemo, kaj je x – nima določene logične vrednosti.",
+                difficulty = 2,
+            ),
+            Task(
+                id = "mat_logika_mnozice_01_t5",
+                type = "match",
+                prompt = "Poveži izjavo z njeno logično vrednostjo.",
+                pairs = listOf(
+                    MatchPair("7 je sodo število.", "Neresnična"),
+                    MatchPair("Kvadrat ima 4 stranice.", "Resnična"),
+                    MatchPair("10 < 5", "Neresnična"),
+                    MatchPair("Vsako praštevilo je liho.", "Neresnična"),
+                ),
+                explanation = "Število 2 je praštevilo in je sodo, zato trditev 'Vsako praštevilo je liho.' ni resnična.",
+                difficulty = 2,
+            ),
+            Task(
+                id = "mat_logika_mnozice_01_t6",
+                type = "choice",
+                prompt = "Katera trditev NI izjava?",
+                answers = listOf("Danes je sreda.", "x > 3", "Zemlja kroži okoli Sonca."),
+                correct = listOf(1),
+                explanation = "'x > 3' je odvisno od vrednosti x, zato nima stalne logične vrednosti in ni izjava.",
+                difficulty = 2,
+            ),
+        ),
+    )
+
+    /** Mini igra za SŠ poglavje (vsebina je v content/mat/mat_logika_mnozice_igra.json). */
+    private val logikaMnoziceIgra = Lesson(
+        id = "mat_logika_mnozice_igra", subjectId = "mat", chapterId = "mat_logika_mnozice", order = 6, title = "Detektor izjav",
+        tasks = listOf(
+            Task(
+                id = "mat_logika_mnozice_igra_t1", type = "game", game = "detektor_izjav",
+                prompt = "Je poved resnična izjava, neresnična izjava ali sploh ni izjava?",
+                items = listOf(
+                    DragItem("Število 2 je praštevilo.", "resnicna"),
+                    DragItem("√2 je racionalno število.", "neresnicna"),
+                    DragItem("Ali je 0 naravno število?", "ni_izjava"),
+                    DragItem("Vsak kvadrat je pravokotnik.", "resnicna"),
+                    DragItem("x² = 4", "ni_izjava"),
+                    DragItem("Vsota notranjih kotov štirikotnika je 360°.", "resnicna"),
+                    DragItem("Izračunaj 15 % od 80!", "ni_izjava"),
+                    DragItem("Vsako sodo število je deljivo s 4.", "neresnicna"),
+                    DragItem("−3 < −5", "neresnicna"),
+                    DragItem("Število 1 je praštevilo.", "neresnicna"),
+                    DragItem("Za vsako realno število x velja x² ≥ 0.", "resnicna"),
+                    DragItem("n je liho število.", "ni_izjava"),
+                ),
+                config = mapOf("why" to "2 je deljivo samo z 1 in z 2 – je edino sodo praštevilo.|√2 ne moremo zapisati kot ulomek dveh celih števil, zato je iracionalno.|Vprašanje nima logične vrednosti, zato ni izjava.|Kvadrat ima 4 prave kote, zato je poseben primer pravokotnika.|Vrednost je odvisna od x (velja za x = 2 in x = −2), zato to ni izjava.|Štirikotnik razdelimo na 2 trikotnika: 2 · 180° = 360°.|Ukaz nima logične vrednosti, zato ni izjava.|Protiprimer: 6 je sodo, a ni deljivo s 4.|Na številski premici je −3 desno od −5, zato je −3 > −5.|Praštevilo ima natanko 2 delitelja, 1 pa ima samo enega.|Spremenljivka je vezana s 'za vsak', zato je to izjava – in kvadrat ni nikoli negativen.|Ne vemo, kaj je n, zato poved nima določene logične vrednosti.", "seconds" to "120"),
             ),
         ),
     )
@@ -209,6 +313,8 @@ object SampleContent {
             "lovec_na_kote", "Lovec na kote")
         addChapter("mat", "mat_obseg", listOf("Obseg", "Ploščina", "Enote za ploščino", "Sestavljeni liki", "Obseg in ploščina okrog nas"),
             "vrtnar", "Vrtnar", boss = "Geometrijski grad")
+        add(logikaMnozice01)
+        add(logikaMnoziceIgra)
         addChapter("ang", "ang_family", listOf("Pozdravi", "to be", "Družina", "my / your / his / her", "Have got"),
             "sentence_builder", "Sentence Builder")
         addChapter("ang", "ang_school", listOf("Šolske potrebščine", "Ura in dnevi", "Present simple", "Moj dan", "Šolski predmeti"),
@@ -234,6 +340,7 @@ object SampleContent {
     val demoProgress = mapOf(
         "mat_deljivost_01" to LessonProgress(stars = 3),
         "mat_deljivost_02" to LessonProgress(stars = 2),
+        "mat_obseg_boss" to LessonProgress(stars = 2), // odklene novo SŠ poglavje za preizkus
         "ang_family_01" to LessonProgress(stars = 1),
     )
 

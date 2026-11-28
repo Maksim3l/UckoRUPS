@@ -15,7 +15,7 @@ class ContentValidationTest {
     private val knownGames = setOf(
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
-        "hitro_razvrsti", "spomin", "boss_fight",
+        "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -164,6 +164,16 @@ class ContentValidationTest {
                             err("item category must be 'plava' or 'potone'")
                         }
                         cfg["why"]?.let { if (parts(it) != items.size) err("config.why has ${parts(it)} parts but there are ${items.size} items") }
+                    }
+                    "detektor_izjav" -> {
+                        val items = t.array("items").objects()
+                        val verdicts = setOf("resnicna", "neresnicna", "ni_izjava")
+                        if (items.size < 4) err("needs at least 4 items")
+                        if (items.any { it.getString("category").trim().lowercase() !in verdicts }) {
+                            err("item category must be 'resnicna', 'neresnicna' or 'ni_izjava'")
+                        }
+                        cfg["why"]?.let { if (parts(it) != items.size) err("config.why has ${parts(it)} parts but there are ${items.size} items") }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
                     "laboratorij" -> {
                         val mixtures = cfg["mixtures"]
