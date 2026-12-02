@@ -60,4 +60,10 @@ class FirestoreContentRepository(
             )
         ).await()
     }
+
+    override suspend fun saveMistakes(lessonId: String, mistakes: List<String>) {
+        val uid = ensureUid()
+        db.collection("users").document(uid).collection("progress").document(lessonId)
+            .update("mistakes", mistakes).await()
+    }
 }

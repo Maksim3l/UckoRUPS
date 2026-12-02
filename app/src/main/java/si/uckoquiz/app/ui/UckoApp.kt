@@ -26,7 +26,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.ContentRepository
+import si.uckoquiz.app.domain.Lesson
 import si.uckoquiz.app.domain.UserProfile
 import si.uckoquiz.app.ui.home.HomeRoute
 import si.uckoquiz.app.ui.lesson.LessonOutcome
@@ -118,6 +120,8 @@ fun MainTabs(
     // Vaja = ponavljanje že opravljene lekcije (srčki iz profila se ne porabijo).
     var practice by rememberSaveable { mutableStateOf(false) }
     var noHearts by remember { mutableStateOf(false) }
+    // Ponovitev napak (UQ-xx): lekcija, sestavljena iz nalog, ki jih je učenec zgrešil.
+    var repeat by remember { mutableStateOf<AdaptiveRules.RepeatSession?>(null) }
 
     // Odpre lekcijo, če ima učenec srčke ali če lekcijo samo ponavlja.
     val openLesson: (String) -> Unit = { id ->
@@ -134,6 +138,7 @@ fun MainTabs(
 
     val lessonId = openLessonId
     val finished = result
+    val repeatSession = repeat
     if (noHearts) {
         NoHeartsScreen(onBack = { noHearts = false })
     } else if (finished != null) {
@@ -143,7 +148,31 @@ fun MainTabs(
             onContinue = { result = null },
             onRetry = {
                 result = null
-                openLesson(finished.first)
+                if (finished.first != AdaptiveRules.REPEAT_LESSON_ID) openLesson(finished.first)
+            },
+        )
+    } else if (repeatSession != null) {
+        // Ponovitev je vaja: srčki se ne porabijo in zvezdice se ne shranjujejo,
+        // posodobi se samo seznam napak izvornih lekcij.
+        LessonRoute(
+            lesson = repeatSession.lesson,
+            startHearts = ProgressRules.startHearts(profile, practice = true),
+            onClose = { repeat = null },
+            onFinished = { outcome ->
+                scope.launch {
+                    val progress = runCatching { repository.getProgress() }.getOrDefault(emptyMap())
+                    val missedAgain = outcome.mistakes.toSet()
+                    repeatSession.lessonByTask.entries
+                        .groupBy({ it.value }, { it.key })
+                        .forEach { (sourceId, taskIds) ->
+                            val old = progress[sourceId]?.mistakes.orEmpty()
+                            val left = AdaptiveRules.remainingMistakes(old, taskIds.toSet(), missedAgain)
+                            if (left != old) runCatching { repository.saveMistakes(sourceId, left) }
+                        }
+                    onProfileChange(ProgressRules.afterLesson(profile, outcome, LocalDate.now(), practice = true))
+                    result = AdaptiveRules.REPEAT_LESSON_ID to outcome
+                    repeat = null
+                }
             },
         )
     } else if (lessonId != null) {
@@ -191,6 +220,7 @@ fun MainTabs(
                         subjectId = subjectId,
                         onSelectSubject = { subjectId = it },
                         onOpenLesson = openLesson,
+                        onOpenRepeat = { repeat = it },
                     )
                     Tab.SUBJECTS -> SubjectsRoute(
                         repository = repository,
