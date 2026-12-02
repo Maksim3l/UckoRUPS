@@ -1,0 +1,25 @@
+{
+  "id": "mat_odstotki_igra",
+  "subjectId": "mat",
+  "chapterId": "mat_odstotki",
+  "order": 1,
+  "title": "Koliko je zapolnjeno?",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_odstotki_igra_t1",
+      "type": "game",
+      "game": "delez_lika",
+      "prompt": "Koliko odstotkov lika je pobarvanih?",
+      "config": {
+        "shapes": "4x5:1|2x10:3|4x5:7|5x4:9|5x5:15|4x5:13|2x5:7|5x4:19"
+      },
+      "explanation": "Delež dobiš tako, da pobarvane kvadratke deliš z vsemi. Isti delež lahko zapišeš kot ulomek, decimalno število ali odstotek.",
+      "difficulty": 2
+    }
+  ]
+}

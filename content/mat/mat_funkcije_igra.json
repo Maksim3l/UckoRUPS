@@ -1,0 +1,25 @@
+{
+  "id": "mat_funkcije_igra",
+  "subjectId": "mat",
+  "chapterId": "mat_funkcije",
+  "order": 1,
+  "title": "Lovilec grafov",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_funkcije_igra_t1",
+      "type": "game",
+      "game": "graf_funkcije",
+      "prompt": "Katera enačba spada h grafu?",
+      "config": {
+        "lines": "1,0|2,1|-1,2|1,-3|-2,0|3,1|-1,-2|2,-4"
+      },
+      "explanation": "Pri y = kx + n je n mesto, kjer graf seka os y, k pa pove, za koliko se graf dvigne na vsak korak v desno.",
+      "difficulty": 2
+    }
+  ]
+}
