@@ -60,6 +60,8 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "boss_fight" -> BossFightGame(task, finishOnce)               // boss level na koncu predmeta
         "spomin" -> MemoryGame(task, finishOnce)                      // angleščina: Food, Animals & Home
         "graf_funkcije" -> GraphGame(task, finishOnce)                // matematika: Linearna funkcija
+        "doseci_cilj" -> TargetGame(task, finishOnce)                 // matematika: Računski izrazi
+        "delez_lika" -> PercentGame(task, finishOnce)                 // matematika: Deleži in odstotki
         else -> DemoGame(task, finishOnce)
     }
 }

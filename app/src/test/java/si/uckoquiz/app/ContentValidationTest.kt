@@ -5,6 +5,7 @@ import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.File
+import si.uckoquiz.app.games.canReach
 
 /**
  * UQ-14: checks every JSON file in content/ before it is uploaded to Firestore.
@@ -16,6 +17,7 @@ class ContentValidationTest {
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
         "hitro_razvrsti", "spomin", "boss_fight", "graf_funkcije",
+        "doseci_cilj", "delez_lika",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -189,6 +191,36 @@ class ContentValidationTest {
                         val sentences = t.array("answers").strings()
                         if (sentences.isEmpty()) err("needs answers (the sentences)")
                         cfg["hints"]?.let { if (parts(it) != sentences.size) err("config.hints needs one part per sentence") }
+                    }
+                    "doseci_cilj" -> {
+                        val puzzles = cfg["puzzles"]
+                        if (puzzles == null) warn("no config.puzzles: the game falls back to its default puzzles")
+                        else puzzles.split("|").forEach { part ->
+                            val sides = part.split(":")
+                            val target = sides.getOrNull(0)?.trim()?.toIntOrNull()
+                            val numbers = sides.getOrNull(1)?.split(",")?.mapNotNull { it.trim().toIntOrNull() }.orEmpty()
+                            if (sides.size != 2 || target == null) err("config.puzzles part '$part' is not target:numbers")
+                            else if (numbers.size !in 2..5) err("config.puzzles part '$part' needs 2 to 5 numbers")
+                            else if (!canReach(numbers, target)) err("config.puzzles part '$part' cannot be solved")
+                        }
+                    }
+                    "delez_lika" -> {
+                        val shapes = cfg["shapes"]
+                        if (shapes == null) warn("no config.shapes: the game falls back to its default shapes")
+                        else shapes.split("|").forEach { part ->
+                            val sides = part.split(":")
+                            val grid = sides.getOrNull(0)?.split("x", "×")?.mapNotNull { it.trim().toIntOrNull() }.orEmpty()
+                            val filled = sides.getOrNull(1)?.trim()?.toIntOrNull()
+                            if (grid.size != 2 || filled == null) err("config.shapes part '$part' is not rowsxcols:filled")
+                            else {
+                                val total = grid[0] * grid[1]
+                                if (grid.any { it !in 2..10 }) err("config.shapes part '$part' has a side outside 2..10")
+                                else if (filled !in 1 until total) err("config.shapes part '$part' must colour 1 to ${total - 1} cells")
+                                else if (filled * 100 % total != 0 || filled * 100 / total % 5 != 0) {
+                                    err("config.shapes part '$part' is not a whole step of 5 %, the slider cannot hit it")
+                                }
+                            }
+                        }
                     }
                     "graf_funkcije" -> {
                         val lines = cfg["lines"]
