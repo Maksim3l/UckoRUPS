@@ -15,7 +15,7 @@ class ContentValidationTest {
     private val knownGames = setOf(
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
-        "hitro_razvrsti", "spomin", "boss_fight",
+        "hitro_razvrsti", "spomin", "boss_fight", "graf_funkcije",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -189,6 +189,16 @@ class ContentValidationTest {
                         val sentences = t.array("answers").strings()
                         if (sentences.isEmpty()) err("needs answers (the sentences)")
                         cfg["hints"]?.let { if (parts(it) != sentences.size) err("config.hints needs one part per sentence") }
+                    }
+                    "graf_funkcije" -> {
+                        val lines = cfg["lines"]
+                        if (lines == null) warn("no config.lines: the game falls back to its default graphs")
+                        else lines.split("|").forEach { part ->
+                            val numbers = part.split(",").mapNotNull { it.trim().toIntOrNull() }
+                            if (numbers.size != 2) err("config.lines part '$part' is not k,n")
+                            else if (numbers[0] == 0) err("config.lines part '$part' has k = 0, that is not a slanted line")
+                            else if (numbers.any { it !in -5..5 }) err("config.lines part '$part' is outside the -5..5 grid")
+                        }
                     }
                     "boss_fight" -> {
                         val questions = cfg["questions"]?.split("|")

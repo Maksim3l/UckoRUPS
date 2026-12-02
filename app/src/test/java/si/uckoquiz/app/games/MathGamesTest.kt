@@ -66,4 +66,36 @@ class MathGamesTest {
     fun parsesRectangles() {
         assertEquals(listOf(5 to 3, 10 to 1), parseRects(mapOf("rects" to "5x3|11x2|10×1|x")))
     }
+
+    // ---- Lovilec grafov ----
+
+    @Test
+    fun lineLabelsAreWrittenLikeInTheTextbook() {
+        assertEquals("y = 2x + 1", lineLabel(Line(2, 1)))
+        assertEquals("y = x", lineLabel(Line(1, 0)))
+        assertEquals("y = -x - 3", lineLabel(Line(-1, -3)))
+        assertEquals("y = 4x", lineLabel(Line(4, 0)))
+    }
+
+    @Test
+    fun lineQuestionHasRightAnswerAndFourDifferentOptions() {
+        val lines = listOf(Line(1, 0), Line(-1, 0), Line(2, 1), Line(-3, -5), Line(1, 1))
+        for (line in lines) {
+            repeat(20) { seed ->
+                val q = lineQuestion(line, Random(seed))
+                assertEquals(lineLabel(line), q.answer)
+                assertEquals(4, q.options.size)
+                assertEquals(4, q.options.toSet().size)
+                assertTrue(q.answer in q.options)
+            }
+        }
+    }
+
+    @Test
+    fun flatAndOversizedLinesAreSkipped() {
+        assertEquals(
+            listOf(Line(2, 1), Line(-1, 3)),
+            parseLines(mapOf("lines" to "2,1|0,4|-1,3|6,0|1,9|x|3")),
+        )
+    }
 }
