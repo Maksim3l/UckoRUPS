@@ -1,7 +1,5 @@
 [
-  { "id": "mat_deljivost", "subjectId": "mat", "order": 3, "title": "Deljivost" },
-  { "id": "mat_koti", "subjectId": "mat", "order": 4, "title": "Koti" },
-  { "id": "mat_obseg", "subjectId": "mat", "order": 5, "title": "Obseg in ploščina" },
+  { "id": "mat_logika_mnozice", "subjectId": "mat", "order": 1, "title": "Logika in množice", "highSchool": true },
   { "id": "ang_family", "subjectId": "ang", "order": 1, "title": "Hello & Family" },
   { "id": "ang_school", "subjectId": "ang", "order": 2, "title": "School & Daily Routine" },
   { "id": "ang_home", "subjectId": "ang", "order": 3, "title": "Food, Animals & Home" },

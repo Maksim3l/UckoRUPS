@@ -2,17 +2,26 @@
 Uploads content/ to Firestore from your PC (no phone or emulator needed).
 Run from the repo root:   python seed_firestore.py            (real upload)
                           python seed_firestore.py --dry-run  (only checks and counts)
+                          python seed_firestore.py --gcloud   (writes as your Google account; needs
+                                                               `gcloud auth login` and a role on the project,
+                                                               works even when the rules block writes)
 It reads the project id and API key from app/google-services.json.
 Needs the Firestore rules to allow writes (test mode) at the moment you run it.
 """
-import glob, json, os, sys, urllib.request, urllib.error
+import glob, json, os, subprocess, sys, urllib.request, urllib.error
 
 DRY = "--dry-run" in sys.argv
+GCLOUD = "--gcloud" in sys.argv
 
 gs = json.load(open("app/google-services.json", encoding="utf-8"))
 PROJECT = gs["project_info"]["project_id"]
 KEY = gs["client"][0]["api_key"][0]["current_key"]
 BASE = f"https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents"
+
+HEADERS = {"Content-Type": "application/json"}
+if GCLOUD and not DRY:
+    token = subprocess.run(["gcloud", "auth", "print-access-token"], capture_output=True, text=True, check=True).stdout.strip()
+    HEADERS["Authorization"] = f"Bearer {token}"
 
 
 def to_value(v):
@@ -36,9 +45,9 @@ def to_value(v):
 def put(collection, doc_id, data):
     if DRY:
         return True
-    url = f"{BASE}/{collection}/{doc_id}?key={KEY}"
+    url = f"{BASE}/{collection}/{doc_id}" + ("" if GCLOUD else f"?key={KEY}")
     body = json.dumps({"fields": {k: to_value(v) for k, v in data.items()}}).encode("utf-8")
-    req = urllib.request.Request(url, data=body, method="PATCH", headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(url, data=body, method="PATCH", headers=HEADERS)
     try:
         urllib.request.urlopen(req, timeout=30).read()
         return True

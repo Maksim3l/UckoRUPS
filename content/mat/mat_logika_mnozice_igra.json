@@ -1,0 +1,40 @@
+{
+  "id": "mat_logika_mnozice_igra",
+  "subjectId": "mat",
+  "chapterId": "mat_logika_mnozice",
+  "order": 6,
+  "title": "Detektor izjav",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_logika_mnozice_igra_t1",
+      "type": "game",
+      "game": "detektor_izjav",
+      "prompt": "Je poved resnična izjava, neresnična izjava ali sploh ni izjava?",
+      "items": [
+        { "text": "Število 2 je praštevilo.", "category": "resnicna" },
+        { "text": "√2 je racionalno število.", "category": "neresnicna" },
+        { "text": "Ali je 0 naravno število?", "category": "ni_izjava" },
+        { "text": "Vsak kvadrat je pravokotnik.", "category": "resnicna" },
+        { "text": "x² = 4", "category": "ni_izjava" },
+        { "text": "Vsota notranjih kotov štirikotnika je 360°.", "category": "resnicna" },
+        { "text": "Izračunaj 15 % od 80!", "category": "ni_izjava" },
+        { "text": "Vsako sodo število je deljivo s 4.", "category": "neresnicna" },
+        { "text": "−3 < −5", "category": "neresnicna" },
+        { "text": "Število 1 je praštevilo.", "category": "neresnicna" },
+        { "text": "Za vsako realno število x velja x² ≥ 0.", "category": "resnicna" },
+        { "text": "n je liho število.", "category": "ni_izjava" }
+      ],
+      "config": {
+        "why": "2 je deljivo samo z 1 in z 2 – je edino sodo praštevilo.|√2 ne moremo zapisati kot ulomek dveh celih števil, zato je iracionalno.|Vprašanje nima logične vrednosti, zato ni izjava.|Kvadrat ima 4 prave kote, zato je poseben primer pravokotnika.|Vrednost je odvisna od x (velja za x = 2 in x = −2), zato to ni izjava.|Štirikotnik razdelimo na 2 trikotnika: 2 · 180° = 360°.|Ukaz nima logične vrednosti, zato ni izjava.|Protiprimer: 6 je sodo, a ni deljivo s 4.|Na številski premici je −3 desno od −5, zato je −3 > −5.|Praštevilo ima natanko 2 delitelja, 1 pa ima samo enega.|Spremenljivka je vezana s 'za vsak', zato je to izjava – in kvadrat ni nikoli negativen.|Ne vemo, kaj je n, zato poved nima določene logične vrednosti.",
+        "seconds": "120"
+      },
+      "explanation": "Izjava ima natanko eno logično vrednost. Vprašanja, ukazi in povedi s prosto spremenljivko niso izjave.",
+      "difficulty": 2
+    }
+  ]
+}

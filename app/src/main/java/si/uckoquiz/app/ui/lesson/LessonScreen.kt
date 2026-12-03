@@ -232,7 +232,7 @@ private fun EmptyLesson(onClose: () -> Unit, onSkip: () -> Unit) {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun LessonScreenPreview() {
-    val lesson = SampleContent.lessons.first { it.id == "mat_deljivost_01" }
+    val lesson = SampleContent.lessons.first { it.id == "mat_logika_mnozice_01" }
     var state by remember { mutableStateOf(LessonEngine.start(lesson, now = 0L)) }
     UckoQuizTheme {
         LessonScreen(
@@ -251,7 +251,7 @@ private fun LessonScreenPreview() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun BossLessonPreview() {
-    val lesson = SampleContent.lessons.first { it.id == "mat_obseg_boss" }
+    val lesson = SampleContent.lessons.first { it.id == "mat_logika_mnozice_01" }.copy(boss = true)
     var state by remember { mutableStateOf(LessonEngine.start(lesson, now = 0L)) }
     UckoQuizTheme {
         LessonScreen(
