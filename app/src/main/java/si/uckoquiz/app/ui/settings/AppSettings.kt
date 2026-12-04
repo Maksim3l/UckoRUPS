@@ -13,6 +13,8 @@ data class AppSettings(
     val reminders: Boolean = true,
     val reminderTime: String = "18:00",
     val darkMode: Boolean = false,
+    /** Samo za razvoj (debug build): vsi nivoji odklenjeni, lekcije ne porabijo srčkov. */
+    val devUnlockAll: Boolean = false,
 )
 
 /**
@@ -30,6 +32,7 @@ class SettingsStore(context: Context) {
         reminders = prefs.getBoolean(KEY_REMINDERS, true),
         reminderTime = prefs.getString(KEY_REMINDER_TIME, "18:00") ?: "18:00",
         darkMode = prefs.getBoolean(KEY_DARK, false),
+        devUnlockAll = prefs.getBoolean(KEY_DEV_UNLOCK_ALL, false),
     )
 
     fun save(settings: AppSettings) {
@@ -38,6 +41,7 @@ class SettingsStore(context: Context) {
             putBoolean(KEY_REMINDERS, settings.reminders)
             putString(KEY_REMINDER_TIME, settings.reminderTime)
             putBoolean(KEY_DARK, settings.darkMode)
+            putBoolean(KEY_DEV_UNLOCK_ALL, settings.devUnlockAll)
         }
     }
 
@@ -46,5 +50,6 @@ class SettingsStore(context: Context) {
         const val KEY_REMINDERS = "reminders"
         const val KEY_REMINDER_TIME = "reminder_time"
         const val KEY_DARK = "dark_mode"
+        const val KEY_DEV_UNLOCK_ALL = "dev_unlock_all"
     }
 }

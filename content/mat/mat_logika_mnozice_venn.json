@@ -1,0 +1,27 @@
+{
+  "id": "mat_logika_mnozice_venn",
+  "subjectId": "mat",
+  "chapterId": "mat_logika_mnozice",
+  "order": 7,
+  "title": "Vennov diagram",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_logika_mnozice_venn_t1",
+      "type": "game",
+      "game": "vennov_diagram",
+      "prompt": "Pobarvaj območja in ugotovi odnos med množicama.",
+      "config": {
+        "seconds": "180",
+        "shade": "A ∩ B:ab|A ∪ B:a,ab,b|A \\ B:a|A':b,o|(A ∪ B)':o|(A ∩ B)':a,b,o|A ∪ B':a,ab,o",
+        "relations": "1, 2;1, 2, 3|2, 4, 6;1, 3, 5|a, b, c;c, d|1, 2, 3, 4;2, 4|x, y;y, x"
+      },
+      "explanation": "Mini igra iz poglavja Logika in množice.",
+      "difficulty": 2
+    }
+  ]
+}

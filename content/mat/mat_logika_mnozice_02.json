@@ -1,0 +1,134 @@
+{
+  "id": "mat_logika_mnozice_02",
+  "subjectId": "mat",
+  "chapterId": "mat_logika_mnozice",
+  "order": 2,
+  "title": "Negacija, konjunkcija, disjunkcija",
+  "boss": false,
+  "explanation": {
+    "title": "Negacija, konjunkcija, disjunkcija",
+    "steps": [
+      "Negacija ¬A ('ne A') je resnična natanko takrat, ko je A neresnična.",
+      "Konjunkcija A ∧ B ('A in B') je resnična samo, ko sta resnični obe izjavi.",
+      "Disjunkcija A ∨ B ('A ali B') je resnična, ko je resnična vsaj ena izjava – neresnična je samo, ko sta obe neresnični."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_logika_mnozice_02_t1",
+      "type": "choice",
+      "prompt": "Kaj je negacija izjave 'Število 7 je sodo.'?",
+      "answers": [
+        "Število 7 ni sodo.",
+        "Število 8 je sodo.",
+        "Število 7 je sodo in liho."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Negacija izjavi obrne logično vrednost: 'ni sodo'.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_02_t2",
+      "type": "choice",
+      "prompt": "A: '3 < 5', B: '2 je liho število.' Kakšna je logična vrednost A ∧ B?",
+      "answers": [
+        "Neresnična",
+        "Resnična"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A je resnična, B pa ne. Konjunkcija je resnična samo, ko sta resnični obe izjavi.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_02_t3",
+      "type": "choice",
+      "prompt": "A: '3 < 5', B: '2 je liho število.' Kakšna je logična vrednost A ∨ B?",
+      "answers": [
+        "Resnična",
+        "Neresnična"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Za disjunkcijo zadošča, da je resnična vsaj ena izjava – A je resnična.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_02_t4",
+      "type": "match",
+      "prompt": "Poveži zapis z imenom operacije.",
+      "pairs": [
+        {
+          "left": "¬A",
+          "right": "ne A (negacija)"
+        },
+        {
+          "left": "A ∧ B",
+          "right": "A in B (konjunkcija)"
+        },
+        {
+          "left": "A ∨ B",
+          "right": "A ali B (disjunkcija)"
+        }
+      ],
+      "explanation": "¬ je negacija, ∧ konjunkcija, ∨ disjunkcija.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_02_t5",
+      "type": "drag",
+      "prompt": "A je resnična, B je neresnična. Razvrsti izjave.",
+      "categories": [
+        "Resnična",
+        "Neresnična"
+      ],
+      "items": [
+        {
+          "text": "¬A",
+          "category": "Neresnična"
+        },
+        {
+          "text": "¬B",
+          "category": "Resnična"
+        },
+        {
+          "text": "A ∧ B",
+          "category": "Neresnična"
+        },
+        {
+          "text": "A ∨ B",
+          "category": "Resnična"
+        },
+        {
+          "text": "¬A ∨ B",
+          "category": "Neresnična"
+        },
+        {
+          "text": "A ∧ ¬B",
+          "category": "Resnična"
+        }
+      ],
+      "explanation": "¬A ∨ B: obe izjavi (¬A in B) sta neresnični, zato je disjunkcija neresnična. A ∧ ¬B: obe sta resnični.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_02_t6",
+      "type": "choice",
+      "prompt": "Kdaj je disjunkcija A ∨ B neresnična?",
+      "answers": [
+        "Ko sta A in B obe neresnični.",
+        "Ko je vsaj ena izjava neresnična.",
+        "Ko sta A in B obe resnični."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Disjunkcija je neresnična samo v enem primeru: ko sta obe izjavi neresnični.",
+      "difficulty": 2
+    }
+  ]
+}

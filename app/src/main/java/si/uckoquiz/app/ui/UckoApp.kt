@@ -123,8 +123,9 @@ fun MainTabs(
     val openLesson: (String) -> Unit = { id ->
         scope.launch {
             val done = (repository.getProgress()[id]?.stars ?: 0) > 0
-            if (ProgressRules.canStart(profile, lessonAlreadyDone = done)) {
-                practice = done
+            // Razvijalski način: lekcija se odpre vedno in ne porabi srčkov (kot vaja).
+            if (settings.devUnlockAll || ProgressRules.canStart(profile, lessonAlreadyDone = done)) {
+                practice = done || settings.devUnlockAll
                 openLessonId = id
             } else {
                 noHearts = true

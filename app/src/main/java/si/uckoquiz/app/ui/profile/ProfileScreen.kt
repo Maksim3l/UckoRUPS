@@ -1,5 +1,6 @@
 package si.uckoquiz.app.ui.profile
 
+import si.uckoquiz.app.BuildConfig
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -197,6 +198,12 @@ private fun SettingsSection(
 
         SwitchRow("Temni način", settings.darkMode) { onSettingsChange(settings.copy(darkMode = it)) }
         HorizontalDivider(color = CardBorder)
+
+        // Samo v debug buildu: za testiranje vsebine brez opravljanja prejšnjih nivojev
+        if (BuildConfig.DEBUG) {
+            SwitchRow("Razvijalski način: odkleni vse nivoje", settings.devUnlockAll) { onSettingsChange(settings.copy(devUnlockAll = it)) }
+            HorizontalDivider(color = CardBorder)
+        }
 
         // Dnevni cilj (shranjen v profilu)
         var goalMenu by remember { mutableStateOf(false) }
