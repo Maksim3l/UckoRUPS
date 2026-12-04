@@ -27,6 +27,8 @@ object SampleContent {
         Chapter(id = "ang_school", subjectId = "ang", order = 2, title = "School & Daily Routine"),
         Chapter(id = "ang_home", subjectId = "ang", order = 3, title = "Food, Animals & Home"),
         Chapter(id = "nar_atom", subjectId = "nar", order = 1, title = "Zgradba atoma in periodni sistem", highSchool = true),
+        Chapter(id = "nar_vezi", subjectId = "nar", order = 2, title = "Kemijske vezi", highSchool = true),
+        Chapter(id = "nar_reakcije", subjectId = "nar", order = 3, title = "Kemijske reakcije", highSchool = true),
     )
 
     /** Prva srednješolska lekcija (enaka kot content/mat/mat_logika_mnozice_01.json) - Naloga 2. */
@@ -190,6 +192,35 @@ object SampleContent {
         ),
     )
 
+    /** Mini igra 2. poglavja SŠ kemije (vsebina je v content/nar/nar_vezi_igra.json). */
+    private val veziIgra = Lesson(
+        id = "nar_vezi_igra", subjectId = "nar", chapterId = "nar_vezi", order = 6, title = "Sestavi spojino",
+        tasks = listOf(
+            Task(
+                id = "nar_vezi_igra_t1", type = "game", game = "sestavi_spojino",
+                prompt = "Koliko kationov in anionov potrebuješ, da je spojina nevtralna?",
+                config = mapOf("pairs" to "Na:Cl|K:O|Mg:Cl|Ca:O|Al:Cl|Al:O|Ca:OH|NH4:Cl|Mg:NO3|Al:SO4", "seconds" to "300"),
+            ),
+        ),
+    )
+
+    /** Mini igra 3. poglavja SŠ kemije (vsebina je v content/nar/nar_reakcije_igra.json). */
+    private val reakcijeIgra = Lesson(
+        id = "nar_reakcije_igra", subjectId = "nar", chapterId = "nar_reakcije", order = 6, title = "Uravnoteži enačbo",
+        tasks = listOf(
+            Task(
+                id = "nar_reakcije_igra_t1", type = "game", game = "uravnotezi_enacbo",
+                prompt = "Nastavi koeficiente, da bo na obeh straneh enako atomov.",
+                config = mapOf(
+                    "equations" to "H2 + O2 -> H2O|N2 + H2 -> NH3|Mg + O2 -> MgO|Na + Cl2 -> NaCl|H2O2 -> H2O + O2|" +
+                        "Al + O2 -> Al2O3|Fe + Cl2 -> FeCl3|CH4 + O2 -> CO2 + H2O|C3H8 + O2 -> CO2 + H2O|" +
+                        "Ca(OH)2 + HCl -> CaCl2 + H2O",
+                    "seconds" to "420",
+                ),
+            ),
+        ),
+    )
+
     /** Angliska lekcija s poslušanjem (Figma 11), da se lahko preizkusi TTS. */
     private val pozdravi = Lesson(
         id = "ang_family_01", subjectId = "ang", chapterId = "ang_family", order = 1, title = "Pozdravi",
@@ -231,11 +262,17 @@ object SampleContent {
             "spomin", "Spomin", boss = "Veliki izziv")
         addChapter("nar", "nar_atom", listOf("Osnovni delci atoma", "Vrstno in masno število, izotopi", "Elektronska ovojnica", "Periodni sistem", "Ioni"),
             "sestavi_atom", "Sestavi atom", boss = "Grof Izotop")
+        addChapter("nar", "nar_vezi", listOf("Oktetno pravilo in Lewisovi simboli", "Ionska vez", "Formule ionskih spojin", "Kovalentna vez", "Elektronegativnost in polarnost"),
+            "sestavi_spojino", "Sestavi spojino", boss = "Baron Vez")
+        addChapter("nar", "nar_reakcije", listOf("Kemijska reakcija", "Urejanje kemijskih enačb", "Vrste reakcij", "Množina snovi – mol", "Računanje z enačbami"),
+            "uravnotezi_enacbo", "Uravnoteži enačbo", boss = "Mojster Mol")
     }.map {
         when (it.id) {
             pozdravi.id -> pozdravi
             atom01.id -> atom01
             atomIgra.id -> atomIgra
+            veziIgra.id -> veziIgra
+            reakcijeIgra.id -> reakcijeIgra
             else -> it
         }
     }

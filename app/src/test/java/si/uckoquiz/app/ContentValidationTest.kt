@@ -4,6 +4,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
+import si.uckoquiz.app.games.parseEquation
+import si.uckoquiz.app.games.parseIonPairs
+import si.uckoquiz.app.games.solveEquation
 import java.io.File
 
 /**
@@ -16,6 +19,7 @@ class ContentValidationTest {
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
         "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
+        "sestavi_spojino", "uravnotezi_enacbo",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -208,6 +212,27 @@ class ContentValidationTest {
                             else if (z == 0) err("target ${i + 1}: unknown symbol '${bits[0]}' (only H to Ca)")
                             else if (mass < z || mass - z > 30) err("target ${i + 1}: mass number gives ${mass - z} neutrons")
                             else if (z - charge !in 0..20) err("target ${i + 1}: charge gives ${z - charge} electrons")
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "sestavi_spojino" -> {
+                        val pairs = cfg["pairs"]?.split("|").orEmpty()
+                        if (pairs.size < 3) err("needs at least 3 rounds in config.pairs")
+                        pairs.forEachIndexed { i, part ->
+                            if (parseIonPairs(mapOf("pairs" to part)).isEmpty()) {
+                                err("pair ${i + 1} '$part' must be cation:anion with known ion codes, e.g. 'Al:SO4'")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "uravnotezi_enacbo" -> {
+                        val equations = cfg["equations"]?.split("|").orEmpty()
+                        if (equations.size < 3) err("needs at least 3 rounds in config.equations")
+                        equations.forEachIndexed { i, text ->
+                            val eq = parseEquation(text)
+                            if (eq == null) err("equation ${i + 1} '$text' must look like 'H2 + O2 -> H2O' with the same elements on both sides")
+                            else if (eq.species.size > 5) err("equation ${i + 1} has more than 5 substances")
+                            else if (solveEquation(eq) == null) err("equation ${i + 1} '$text' cannot be balanced with coefficients 1 to 9")
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }

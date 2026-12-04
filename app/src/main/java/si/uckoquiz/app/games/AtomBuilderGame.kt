@@ -316,7 +316,7 @@ private fun ParticleCounter(label: String, value: Int, max: Int, dotColor: Color
         )
         Spacer(Modifier.width(8.dp))
         Text(label, Modifier.weight(1f), fontWeight = FontWeight.Bold)
-        CounterButton("−", "$label manj", enabled = value > 0) { onChange((value - 1).coerceAtLeast(0)) }
+        HoldCounterButton("−", "$label manj", enabled = value > 0) { onChange((value - 1).coerceAtLeast(0)) }
         Text(
             "$value",
             Modifier
@@ -327,13 +327,13 @@ private fun ParticleCounter(label: String, value: Int, max: Int, dotColor: Color
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
-        CounterButton("+", "$label več", enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
+        HoldCounterButton("+", "$label več", enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
     }
 }
 
 /** Okrogel gumb: tap doda 1, ob držanju po kratkem premoru šteje hitro naprej. */
 @Composable
-private fun CounterButton(label: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+internal fun HoldCounterButton(label: String, description: String, enabled: Boolean, onClick: () -> Unit) {
     val scope = rememberCoroutineScope()
     val click by rememberUpdatedState(onClick)
     val isEnabled by rememberUpdatedState(enabled)
@@ -457,7 +457,7 @@ fun chargeLabel(charge: Int): String = when {
     else -> "${-charge}−"
 }
 
-private fun chargeSuperscript(charge: Int): String = when {
+internal fun chargeSuperscript(charge: Int): String = when {
     charge == 0 -> ""
     charge == 1 -> "⁺"
     charge == -1 -> "⁻"
@@ -465,7 +465,11 @@ private fun chargeSuperscript(charge: Int): String = when {
     else -> superscript((-charge).toString()) + "⁻"
 }
 
-private fun superscript(digits: String): String = digits.map { SUPERSCRIPT_DIGITS.getOrNull(it - '0') ?: it }.joinToString("")
+internal fun superscript(digits: String): String = digits.map { SUPERSCRIPT_DIGITS.getOrNull(it - '0') ?: it }.joinToString("")
+
+/** Števke v formuli zapiše kot indekse: "Al2(SO4)3" -> "Al₂(SO₄)₃". */
+internal fun subscriptDigits(formula: String): String =
+    formula.map { if (it in '0'..'9') SUBSCRIPT_DIGITS[it - '0'] else it }.joinToString("")
 
 /** Najprej nevtralni atomi, nato ioni; znotraj vsake skupine premešano. */
 fun orderByDifficulty(targets: List<AtomTarget>, random: Random = Random.Default): List<AtomTarget> {
@@ -489,6 +493,7 @@ internal fun nucleusLayout(protons: Int, neutrons: Int): List<Boolean> {
 }
 
 private const val SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+private const val SUBSCRIPT_DIGITS = "₀₁₂₃₄₅₆₇₈₉"
 private const val GOLDEN_ANGLE = 2.39996323
 const val FULL_POINTS = 10
 const val HINT_POINTS = 5

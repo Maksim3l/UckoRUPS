@@ -1,0 +1,163 @@
+{
+  "id": "nar_vezi_01",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 1,
+  "title": "Oktetno pravilo in Lewisovi simboli",
+  "boss": false,
+  "explanation": {
+    "title": "Zakaj se atomi povezujejo?",
+    "steps": [
+      "Atomi se povezujejo, da dosežejo stabilno razporeditev elektronov – navadno 8 elektronov v zunanji lupini (oktet), kot žlahtni plini. Vodik doseže stabilnost že z 2.",
+      "Lewisov simbol pokaže samo valenčne elektrone kot pike okoli simbola: natrij ima 1 piko, kisik 6, klor 7.",
+      "Oktet atom doseže tako, da elektrone odda ali sprejme (ionska vez) ali pa si jih deli z drugim atomom (kovalentna vez)."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_01_t1",
+      "type": "choice",
+      "prompt": "Koliko elektronov ima v zunanji lupini večina atomov, ko je vez nastala?",
+      "answers": [
+        "8",
+        "2",
+        "18"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "To je oktetno pravilo: 8 elektronov v zunanji lupini, kot pri žlahtnih plinih.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_01_t2",
+      "type": "choice",
+      "prompt": "Koliko pik ima Lewisov simbol klora (2, 8, 7)?",
+      "answers": [
+        "7",
+        "17",
+        "1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lewisov simbol kaže samo valenčne elektrone – klor jih ima 7.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_01_t3",
+      "type": "match",
+      "prompt": "Poveži element s številom pik v Lewisovem simbolu.",
+      "pairs": [
+        {
+          "left": "Na",
+          "right": "1"
+        },
+        {
+          "left": "Mg",
+          "right": "2"
+        },
+        {
+          "left": "N",
+          "right": "5"
+        },
+        {
+          "left": "O",
+          "right": "6"
+        }
+      ],
+      "explanation": "Število pik je enako številu valenčnih elektronov (številka glavne skupine).",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_01_t4",
+      "type": "choice",
+      "prompt": "Kateri element že ima oktet in skoraj ne tvori vezi?",
+      "answers": [
+        "Argon",
+        "Klor",
+        "Natrij"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Argon je žlahtni plin z razporeditvijo 2, 8, 8 – zunanja lupina je že polna.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_01_t5",
+      "type": "drag",
+      "prompt": "Kako atom najlažje doseže oktet?",
+      "categories": [
+        "Odda elektrone",
+        "Sprejme elektrone"
+      ],
+      "items": [
+        {
+          "text": "Na",
+          "category": "Odda elektrone"
+        },
+        {
+          "text": "K",
+          "category": "Odda elektrone"
+        },
+        {
+          "text": "Mg",
+          "category": "Odda elektrone"
+        },
+        {
+          "text": "Ca",
+          "category": "Odda elektrone"
+        },
+        {
+          "text": "Cl",
+          "category": "Sprejme elektrone"
+        },
+        {
+          "text": "O",
+          "category": "Sprejme elektrone"
+        },
+        {
+          "text": "F",
+          "category": "Sprejme elektrone"
+        },
+        {
+          "text": "S",
+          "category": "Sprejme elektrone"
+        }
+      ],
+      "explanation": "Kovine imajo malo valenčnih elektronov in jih oddajo, nekovine jih imajo veliko in jih sprejmejo.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_01_t6",
+      "type": "choice",
+      "prompt": "Koliko elektronov mora sprejeti atom kisika (2, 6), da doseže oktet?",
+      "answers": [
+        "2",
+        "6",
+        "8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "6 + 2 = 8 elektronov v zunanji lupini.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_01_t7",
+      "type": "choice",
+      "prompt": "Zakaj je vodik stabilen že z 2 elektronoma?",
+      "answers": [
+        "Ima samo prvo lupino, ki sprejme največ 2 elektrona.",
+        "Ker je plin.",
+        "Ker ima en proton in en nevtron."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Prva lupina ima prostor samo za 2 elektrona – tako kot pri heliju.",
+      "difficulty": 2
+    }
+  ]
+}

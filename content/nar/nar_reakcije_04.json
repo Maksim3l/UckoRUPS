@@ -1,0 +1,133 @@
+{
+  "id": "nar_reakcije_04",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 4,
+  "title": "Množina snovi – mol",
+  "boss": false,
+  "explanation": {
+    "title": "Kako preštejemo atome?",
+    "steps": [
+      "Atomi so tako majhni, da jih štejemo v »paketih«. 1 mol je 6,02 · 10²³ delcev (Avogadrova konstanta N_A).",
+      "Molska masa M je masa 1 mola snovi v g/mol. Izračunamo jo iz relativnih atomskih mas: M(H₂O) = 2 · 1 + 16 = 18 g/mol.",
+      "Povezave: n = m / M (množina = masa / molska masa) in N = n · N_A (število delcev)."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_04_t1",
+      "type": "choice",
+      "prompt": "Koliko delcev je v 1 molu snovi?",
+      "answers": [
+        "6,02 · 10²³",
+        "1000",
+        "6,02 · 10⁻²³"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "To je Avogadrova konstanta.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_04_t2",
+      "type": "choice",
+      "prompt": "Kolikšna je molska masa vode H₂O? (Ar(H) = 1, Ar(O) = 16)",
+      "answers": [
+        "18 g/mol",
+        "17 g/mol",
+        "34 g/mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2 · 1 + 16 = 18.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_04_t3",
+      "type": "choice",
+      "prompt": "Kolikšna je molska masa CO₂? (Ar(C) = 12, Ar(O) = 16)",
+      "answers": [
+        "44 g/mol",
+        "28 g/mol",
+        "40 g/mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "12 + 2 · 16 = 44.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_04_t4",
+      "type": "match",
+      "prompt": "Poveži količino z enoto.",
+      "pairs": [
+        {
+          "left": "množina n",
+          "right": "mol"
+        },
+        {
+          "left": "masa m",
+          "right": "g"
+        },
+        {
+          "left": "molska masa M",
+          "right": "g/mol"
+        },
+        {
+          "left": "Avogadrova konstanta N_A",
+          "right": "mol⁻¹"
+        }
+      ],
+      "explanation": "Pazi na enote – pomagajo preveriti, ali je račun pravilen.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_04_t5",
+      "type": "choice",
+      "prompt": "Koliko molov je 36 g vode (M = 18 g/mol)?",
+      "answers": [
+        "2 mol",
+        "0,5 mol",
+        "18 mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "n = m / M = 36 g : 18 g/mol = 2 mol.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_04_t6",
+      "type": "choice",
+      "prompt": "Koliko molekul je v 2 molih vode?",
+      "answers": [
+        "1,2 · 10²⁴",
+        "6,02 · 10²³",
+        "3,01 · 10²³"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "N = 2 · 6,02 · 10²³ ≈ 1,2 · 10²⁴.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_04_t7",
+      "type": "choice",
+      "prompt": "Kolikšna je molska masa NaCl? (Ar(Na) = 23, Ar(Cl) = 35,5)",
+      "answers": [
+        "58,5 g/mol",
+        "35,5 g/mol",
+        "23 g/mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "23 + 35,5 = 58,5.",
+      "difficulty": 2
+    }
+  ]
+}

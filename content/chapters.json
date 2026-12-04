@@ -3,5 +3,7 @@
   { "id": "ang_family", "subjectId": "ang", "order": 1, "title": "Hello & Family" },
   { "id": "ang_school", "subjectId": "ang", "order": 2, "title": "School & Daily Routine" },
   { "id": "ang_home", "subjectId": "ang", "order": 3, "title": "Food, Animals & Home" },
-  { "id": "nar_atom", "subjectId": "nar", "order": 1, "title": "Zgradba atoma in periodni sistem", "highSchool": true }
+  { "id": "nar_atom", "subjectId": "nar", "order": 1, "title": "Zgradba atoma in periodni sistem", "highSchool": true },
+  { "id": "nar_vezi", "subjectId": "nar", "order": 2, "title": "Kemijske vezi", "highSchool": true },
+  { "id": "nar_reakcije", "subjectId": "nar", "order": 3, "title": "Kemijske reakcije", "highSchool": true }
 ]

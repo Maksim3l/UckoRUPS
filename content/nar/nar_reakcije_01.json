@@ -1,0 +1,159 @@
+{
+  "id": "nar_reakcije_01",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 1,
+  "title": "Kemijska reakcija",
+  "boss": false,
+  "explanation": {
+    "title": "Iz reaktantov nastanejo produkti",
+    "steps": [
+      "Pri kemijski reakciji iz izhodnih snovi (reaktantov) nastanejo nove snovi (produkti) z drugačnimi lastnostmi. Zapišemo jo s kemijsko enačbo: reaktanti → produkti.",
+      "Znaki reakcije so sprememba barve, nastanek plina (mehurčki), nastanek oborine, sprememba temperature ali svetloba.",
+      "Zakon o ohranitvi mase: atomi pri reakciji ne nastajajo in ne izginjajo, samo preuredijo se. Masa reaktantov je enaka masi produktov."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_01_t1",
+      "type": "choice",
+      "prompt": "Kako imenujemo snovi, ki pri reakciji nastanejo?",
+      "answers": [
+        "Produkti",
+        "Reaktanti",
+        "Katalizatorji"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reaktanti vstopajo v reakcijo, produkti nastanejo.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_01_t2",
+      "type": "choice",
+      "prompt": "V enačbi 2 H₂ + O₂ → 2 H₂O sta reaktanta …",
+      "answers": [
+        "H₂ in O₂",
+        "samo H₂O",
+        "H₂ in H₂O"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reaktanti so na levi strani puščice.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_01_t3",
+      "type": "drag",
+      "prompt": "Kemijska ali fizikalna sprememba?",
+      "categories": [
+        "Kemijska sprememba",
+        "Fizikalna sprememba"
+      ],
+      "items": [
+        {
+          "text": "gorenje lesa",
+          "category": "Kemijska sprememba"
+        },
+        {
+          "text": "rjavenje železa",
+          "category": "Kemijska sprememba"
+        },
+        {
+          "text": "peka kruha",
+          "category": "Kemijska sprememba"
+        },
+        {
+          "text": "kisanje mleka",
+          "category": "Kemijska sprememba"
+        },
+        {
+          "text": "taljenje ledu",
+          "category": "Fizikalna sprememba"
+        },
+        {
+          "text": "raztapljanje sladkorja",
+          "category": "Fizikalna sprememba"
+        },
+        {
+          "text": "lomljenje stekla",
+          "category": "Fizikalna sprememba"
+        },
+        {
+          "text": "izhlapevanje vode",
+          "category": "Fizikalna sprememba"
+        }
+      ],
+      "explanation": "Pri kemijski spremembi nastane nova snov, pri fizikalni pa snov ostane ista.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_01_t4",
+      "type": "choice",
+      "prompt": "10 g snovi A popolnoma zreagira s 5 g snovi B. Koliko gramov produkta nastane?",
+      "answers": [
+        "15 g",
+        "5 g",
+        "50 g"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Zakon o ohranitvi mase: 10 g + 5 g = 15 g.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_01_t5",
+      "type": "match",
+      "prompt": "Poveži opažanje z znakom reakcije.",
+      "pairs": [
+        {
+          "left": "v raztopini se pojavijo mehurčki",
+          "right": "nastaja plin"
+        },
+        {
+          "left": "raztopina se skali, na dno pade trdna snov",
+          "right": "nastaja oborina"
+        },
+        {
+          "left": "epruveta postane topla",
+          "right": "sprošča se toplota"
+        }
+      ],
+      "explanation": "Vsi trije so znaki, da je nastala nova snov.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_01_t6",
+      "type": "choice",
+      "prompt": "Kaj se pri kemijski reakciji vedno ohrani?",
+      "answers": [
+        "Število atomov vsakega elementa",
+        "Število molekul",
+        "Barva snovi"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Atomi se samo preuredijo, molekul pa je lahko pred in po reakciji različno.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_01_t7",
+      "type": "choice",
+      "prompt": "Kaj pomeni puščica (→) v kemijski enačbi?",
+      "answers": [
+        "reagira v / nastane",
+        "je enako",
+        "se zmeša z"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Puščica kaže smer reakcije: iz reaktantov nastanejo produkti.",
+      "difficulty": 1
+    }
+  ]
+}
