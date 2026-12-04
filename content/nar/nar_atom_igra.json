@@ -1,0 +1,26 @@
+{
+  "id": "nar_atom_igra",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 6,
+  "title": "Sestavi atom",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_igra_t1",
+      "type": "game",
+      "game": "sestavi_atom",
+      "prompt": "Z gumbi sestavi delec: pravo število protonov, nevtronov in elektronov.",
+      "config": {
+        "targets": "He:4:0|Li:7:0|C:12:0|C:14:0|O:16:0|Na:23:0|Na:23:1|Mg:24:2|O:16:-2|Cl:37:-1",
+        "seconds": "300"
+      },
+      "explanation": "Mini igra iz poglavja Zgradba atoma in periodni sistem.",
+      "difficulty": 2
+    }
+  ]
+}

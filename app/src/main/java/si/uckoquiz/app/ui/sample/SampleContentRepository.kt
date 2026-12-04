@@ -18,7 +18,7 @@ object SampleContent {
     val subjects = listOf(
         Subject(id = "mat", name = "Matematika", order = 1, color = "#F7A04F", icon = "calculate"),
         Subject(id = "ang", name = "Angleščina", order = 2, color = "#4F8EF7", icon = "translate"),
-        Subject(id = "nar", name = "Naravoslovje", order = 3, color = "#4FBF7A", icon = "science"),
+        Subject(id = "nar", name = "Kemija", order = 3, color = "#4FBF7A", icon = "science"),
     )
 
     val chapters = listOf(
@@ -26,9 +26,7 @@ object SampleContent {
         Chapter(id = "ang_family", subjectId = "ang", order = 1, title = "Hello & Family"),
         Chapter(id = "ang_school", subjectId = "ang", order = 2, title = "School & Daily Routine"),
         Chapter(id = "ang_home", subjectId = "ang", order = 3, title = "Food, Animals & Home"),
-        Chapter(id = "nar_snovi", subjectId = "nar", order = 1, title = "Lastnosti snovi"),
-        Chapter(id = "nar_zmesi", subjectId = "nar", order = 2, title = "Zmesi in ločevanje"),
-        Chapter(id = "nar_raziskujemo", subjectId = "nar", order = 3, title = "Raziskujemo snovi"),
+        Chapter(id = "nar_atom", subjectId = "nar", order = 1, title = "Zgradba atoma in periodni sistem", highSchool = true),
     )
 
     /** Prva srednješolska lekcija (enaka kot content/mat/mat_logika_mnozice_01.json) - Naloga 2. */
@@ -134,6 +132,64 @@ object SampleContent {
         ),
     )
 
+    /** Prva SŠ lekcija kemije (enaka kot content/nar/nar_atom_01.json, skrajšana na 4 naloge). */
+    private val atom01 = Lesson(
+        id = "nar_atom_01", subjectId = "nar", chapterId = "nar_atom", order = 1, title = "Osnovni delci atoma",
+        explanation = Explanation(
+            title = "Iz česa je atom?",
+            steps = listOf(
+                "Atom ima jedro in elektronsko ovojnico. V jedru so protoni (p⁺) in nevtroni (n⁰), v ovojnici se gibljejo elektroni (e⁻).",
+                "Proton ima naboj 1+, elektron 1−, nevtron je brez naboja. Proton in nevtron imata skoraj enako maso, elektron je približno 1840-krat lažji.",
+                "Skoraj vsa masa atoma je v jedru, ki je zelo majhno. Nevtralen atom ima enako število protonov in elektronov.",
+            ),
+        ),
+        tasks = listOf(
+            Task(
+                id = "nar_atom_01_t1", type = "choice", prompt = "Kateri delec ima pozitiven naboj?",
+                answers = listOf("Proton", "Elektron", "Nevtron"), correct = listOf(0),
+                explanation = "Proton ima naboj 1+, elektron 1−, nevtron pa je brez naboja.",
+            ),
+            Task(
+                id = "nar_atom_01_t3", type = "match", prompt = "Poveži delec z njegovim nabojem.",
+                pairs = listOf(MatchPair("proton", "1+"), MatchPair("elektron", "1−"), MatchPair("nevtron", "0")),
+                explanation = "Naboj protona je nasproten naboju elektrona, nevtron pa je nevtralen – od tod tudi ime.",
+                difficulty = 2,
+            ),
+            Task(
+                id = "nar_atom_01_t4", type = "drag", prompt = "Kam spada?",
+                categories = listOf("Jedro", "Elektronska ovojnica"),
+                items = listOf(
+                    DragItem("proton", "Jedro"), DragItem("nevtron", "Jedro"), DragItem("skoraj vsa masa atoma", "Jedro"),
+                    DragItem("elektron", "Elektronska ovojnica"), DragItem("negativni naboj", "Elektronska ovojnica"),
+                    DragItem("največji del prostornine atoma", "Elektronska ovojnica"),
+                ),
+                explanation = "Jedro je majhno in težko, ovojnica pa zavzema skoraj ves prostor atoma.",
+                difficulty = 2,
+            ),
+            Task(
+                id = "nar_atom_01_t6", type = "choice", prompt = "Nevtralen atom ima 9 protonov. Koliko elektronov ima?",
+                answers = listOf("9", "10", "18"), correct = listOf(0),
+                explanation = "V nevtralnem atomu se pozitivni in negativni naboji izničijo: število elektronov = število protonov.",
+                difficulty = 2,
+            ),
+        ),
+    )
+
+    /** Mini igra SŠ kemije (vsebina je v content/nar/nar_atom_igra.json). */
+    private val atomIgra = Lesson(
+        id = "nar_atom_igra", subjectId = "nar", chapterId = "nar_atom", order = 6, title = "Sestavi atom",
+        tasks = listOf(
+            Task(
+                id = "nar_atom_igra_t1", type = "game", game = "sestavi_atom",
+                prompt = "Z gumbi sestavi delec: pravo število protonov, nevtronov in elektronov.",
+                config = mapOf(
+                    "targets" to "He:4:0|Li:7:0|C:12:0|C:14:0|O:16:0|Na:23:0|Na:23:1|Mg:24:2|O:16:-2|Cl:37:-1",
+                    "seconds" to "300",
+                ),
+            ),
+        ),
+    )
+
     /** Angliska lekcija s poslušanjem (Figma 11), da se lahko preizkusi TTS. */
     private val pozdravi = Lesson(
         id = "ang_family_01", subjectId = "ang", chapterId = "ang_family", order = 1, title = "Pozdravi",
@@ -173,15 +229,13 @@ object SampleContent {
             "wordle_en", "Wordle EN")
         addChapter("ang", "ang_home", listOf("Hrana in pijača", "Živali", "Can / can't", "Moj dom", "In, on, under"),
             "spomin", "Spomin", boss = "Veliki izziv")
-        addChapter("nar", "nar_snovi", listOf("Kaj je snov", "Trdno, tekoče, plinasto", "Gostota", "Prevodnost", "Magnetnost"),
-            "plava_potone", "Plava ali potone")
-        addChapter("nar", "nar_zmesi", listOf("Čiste snovi in zmesi", "Raztopine", "Ločevanje zmesi", "Usedanje in odlivanje", "Zmesi okoli nas"),
-            "laboratorij", "Laboratorij")
-        addChapter("nar", "nar_raziskujemo", listOf("Topne in netopne snovi", "Hitrost raztapljanja", "Homogene in heterogene zmesi", "Spremembe stanj", "Gostota tekočin"),
-            "hitro_razvrsti", "Hitro razvrsti", boss = "Skrivnostni laboratorij")
+        addChapter("nar", "nar_atom", listOf("Osnovni delci atoma", "Vrstno in masno število, izotopi", "Elektronska ovojnica", "Periodni sistem", "Ioni"),
+            "sestavi_atom", "Sestavi atom", boss = "Grof Izotop")
     }.map {
         when (it.id) {
             pozdravi.id -> pozdravi
+            atom01.id -> atom01
+            atomIgra.id -> atomIgra
             else -> it
         }
     }

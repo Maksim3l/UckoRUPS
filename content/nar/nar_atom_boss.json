@@ -1,0 +1,31 @@
+{
+  "id": "nar_atom_boss",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 7,
+  "title": "Grof Izotop",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Grofa Izotopa!",
+      "config": {
+        "bossName": "Grof Izotop",
+        "bossIcon": "⚛",
+        "seconds": "25",
+        "questions": "Kateri delec je v jedru in nima naboja?|Koliko protonov ima atom ³²S (Z = 16)?|Koliko nevtronov ima ⁴⁰Ca (Z = 20)?|Po čem se razlikujeta ³⁵Cl in ³⁷Cl?|Razporeditev elektronov v atomu fosforja (Z = 15) je …|Koliko valenčnih elektronov ima magnezij (Z = 12)?|Element z razporeditvijo 2, 8, 8, 1 je …|V kateri skupini so žlahtni plini?|Kaj nastane, ko klor sprejme en elektron?|Koliko elektronov ima ion Al³⁺ (Z = 13)?|Kateri ion ima enako razporeditev elektronov kot neon (2, 8)?|Kateri element je kovina?",
+        "options": "Nevtron;Proton;Elektron|16;32;18|20;40;18|Po številu nevtronov;Po številu protonov;Po številu elektronov|2, 8, 5;2, 8, 8;2, 5, 8|2;12;8|kalij;argon;natrij|18.;1.;17.|Cl⁻;Cl⁺;Ar|10;13;16|Na⁺;K⁺;Cl⁻|kalcij;žveplo;fluor",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "Nevtron (n⁰) je v jedru in je nevtralen.|Število protonov je enako vrstnemu številu.|N = A − Z = 40 − 20 = 20.|Izotopa imata enako protonov, a različno nevtronov.|2 + 8 + 5 = 15.|Razporeditev 2, 8, 2 – v zunanji lupini sta 2.|2 + 8 + 8 + 1 = 19 elektronov – kalij.|Žlahtni plini so v zadnji, 18. skupini.|Sprejet elektron da negativni naboj – anion Cl⁻.|Aluminij odda 3 elektrone: 13 − 3 = 10.|Na⁺ ima 11 − 1 = 10 elektronov, tako kot neon.|Kalcij je zemeljskoalkalijska kovina (2. skupina)."
+      },
+      "explanation": "Boss level iz poglavja Zgradba atoma in periodni sistem.",
+      "difficulty": 3
+    }
+  ]
+}
