@@ -248,4 +248,9 @@ class SampleContentRepository(
             perfect = old.perfect || perfect,
         )
     }
+
+    override suspend fun saveMistakes(lessonId: String, mistakes: List<String>) {
+        val old = progress[lessonId] ?: return
+        progress[lessonId] = old.copy(mistakes = mistakes)
+    }
 }
