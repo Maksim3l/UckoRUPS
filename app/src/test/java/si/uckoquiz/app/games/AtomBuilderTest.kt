@@ -85,6 +85,26 @@ class AtomBuilderTest {
     }
 
     @Test
+    fun neutralAtomsComeBeforeIons() {
+        val targets = listOf(
+            AtomTarget("Na", 23, 1), AtomTarget("He", 4, 0), AtomTarget("O", 16, -2),
+            AtomTarget("C", 12, 0), AtomTarget("Li", 7, 0), AtomTarget("Mg", 24, 2),
+        )
+        repeat(20) { seed ->
+            val ordered = orderByDifficulty(targets, kotlin.random.Random(seed))
+            assertEquals(targets.toSet(), ordered.toSet())
+            assertEquals(listOf(0, 0, 0), ordered.take(3).map { it.charge })
+            assert(ordered.drop(3).none { it.charge == 0 }) { "Ion pred atomom: $ordered" }
+        }
+    }
+
+    @Test
+    fun hintGivesFewerPoints() {
+        assertEquals(10, pointsFor(hintUsed = false))
+        assertEquals(5, pointsFor(hintUsed = true))
+    }
+
+    @Test
     fun nucleusMixesProtonsAndNeutrons() {
         assertEquals(listOf(true, false, true, false, true), nucleusLayout(3, 2))
         assertEquals(listOf(true), nucleusLayout(1, 0))

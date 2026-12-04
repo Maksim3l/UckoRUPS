@@ -3,10 +3,10 @@ package si.uckoquiz.app.games
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,23 +28,34 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import si.uckoquiz.app.domain.Task
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
+import kotlin.random.Random
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -51,6 +63,8 @@ import kotlin.math.sqrt
  * Sestavi atom (game id "sestavi_atom") - naravoslovje SŠ: Zgradba atoma in periodni sistem.
  * Pokaže se zapis delca (npr. ²³Na⁺). Igralec z gumbi + / − doda protone, nevtrone in elektrone,
  * model atoma (jedro + elektronske lupine) se sproti riše. PREVERI primerja število delcev s ciljem.
+ * Težavnost raste: najprej nevtralni atomi, nato ioni. NAMIG pokaže vrstno število Z,
+ * a pravilen odgovor potem prinese manj točk. Gumb + / − se ob držanju ponavlja.
  *
  * Vsebina (config v JSON lekcije):
  *   "targets": "Na:23:1|O:16:-2|C:14:0|..."  simbol : masno število : naboj (0 = nevtralen atom)
@@ -60,7 +74,7 @@ import kotlin.math.sqrt
 @Composable
 fun AtomBuilderGame(task: Task, onFinish: (GameResult) -> Unit) {
     val color = GameColors.forTaskId(task.id)
-    val targets = remember(task.id) { parseAtomTargets(task.config).ifEmpty { DEFAULT_ATOM_TARGETS }.shuffled() }
+    val targets = remember(task.id) { orderByDifficulty(parseAtomTargets(task.config).ifEmpty { DEFAULT_ATOM_TARGETS }) }
     val totalSeconds = remember(task.id) { task.config["seconds"]?.toIntOrNull()?.coerceIn(30, 900) ?: 240 }
 
     val session = rememberGameSession(total = targets.size)
@@ -69,6 +83,7 @@ fun AtomBuilderGame(task: Task, onFinish: (GameResult) -> Unit) {
     var neutrons by remember(task.id) { mutableIntStateOf(0) }
     var electrons by remember(task.id) { mutableIntStateOf(0) }
     var guessedRight by remember(task.id) { mutableStateOf<Boolean?>(null) } // null = še sestavlja
+    var hintUsed by remember(task.id) { mutableStateOf(false) }
     val secondsLeft = rememberCountdown(
         seconds = totalSeconds,
         running = !session.isOver && guessedRight == null,
@@ -87,7 +102,7 @@ fun AtomBuilderGame(task: Task, onFinish: (GameResult) -> Unit) {
     fun check() {
         if (answered) return
         val ok = built == target.particles()
-        if (ok) session.onCorrect() else session.onWrong()
+        if (ok) session.onCorrect(pointsFor(hintUsed)) else session.onWrong()
         guessedRight = ok
     }
 
@@ -126,11 +141,30 @@ fun AtomBuilderGame(task: Task, onFinish: (GameResult) -> Unit) {
                     Text(target.notation(), fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = color)
                     Text(target.description(), fontWeight = FontWeight.Bold)
                 }
-                Text(
-                    "Delec ${round + 1} od ${targets.size}",
-                    color = color,
-                    fontWeight = FontWeight.Bold,
-                )
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        "Delec ${round + 1} od ${targets.size}",
+                        color = color,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    if (hintUsed || answered) {
+                        // Po namigu (ali po odgovoru) je Z viden kot v periodnem sistemu.
+                        Text(
+                            "Z = ${target.element.number}",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier
+                                .background(Color(0xFFFFF3C4), RoundedCornerShape(8.dp))
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        )
+                    } else {
+                        OutlinedButton(onClick = { hintUsed = true }) {
+                            Text("💡 Namig (Z)", fontWeight = FontWeight.Bold)
+                        }
+                        Text("pravilno: $HINT_POINTS namesto $FULL_POINTS točk", fontSize = 11.sp, color = Color.Gray)
+                    }
+                }
             }
 
             AtomModel(
@@ -186,6 +220,7 @@ fun AtomBuilderGame(task: Task, onFinish: (GameResult) -> Unit) {
                 Button(
                     onClick = {
                         guessedRight = null
+                        hintUsed = false
                         protons = 0
                         neutrons = 0
                         electrons = 0
@@ -281,7 +316,7 @@ private fun ParticleCounter(label: String, value: Int, max: Int, dotColor: Color
         )
         Spacer(Modifier.width(8.dp))
         Text(label, Modifier.weight(1f), fontWeight = FontWeight.Bold)
-        CounterButton("−", enabled = value > 0) { onChange(value - 1) }
+        CounterButton("−", "$label manj", enabled = value > 0) { onChange((value - 1).coerceAtLeast(0)) }
         Text(
             "$value",
             Modifier
@@ -292,22 +327,46 @@ private fun ParticleCounter(label: String, value: Int, max: Int, dotColor: Color
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
-        CounterButton("+", enabled = value < max) { onChange(value + 1) }
+        CounterButton("+", "$label več", enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
     }
 }
 
+/** Okrogel gumb: tap doda 1, ob držanju po kratkem premoru šteje hitro naprej. */
 @Composable
-private fun CounterButton(label: String, enabled: Boolean, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        shape = CircleShape,
-        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF546E7A)),
-        modifier = Modifier
+private fun CounterButton(label: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val click by rememberUpdatedState(onClick)
+    val isEnabled by rememberUpdatedState(enabled)
+    Box(
+        Modifier
             .padding(horizontal = 6.dp)
-            .size(44.dp),
-        contentPadding = PaddingValues(0.dp),
-    ) { Text(label, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
+            .size(44.dp)
+            .clip(CircleShape)
+            .background(if (enabled) Color(0xFF546E7A) else Color(0xFFE6E1E1))
+            .semantics {
+                contentDescription = description
+                role = Role.Button
+                if (!enabled) disabled()
+            }
+            .pointerInput(Unit) {
+                detectTapGestures(onPress = {
+                    if (!isEnabled) return@detectTapGestures
+                    val repeat = scope.launch {
+                        click()
+                        delay(HOLD_START_MS)
+                        while (isActive && isEnabled) {
+                            click()
+                            delay(HOLD_REPEAT_MS)
+                        }
+                    }
+                    tryAwaitRelease()
+                    repeat.cancel()
+                })
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = if (enabled) Color.White else Color(0xFFB0A8A8))
+    }
 }
 
 // ---------- Logika (brez Compose, da se jo da testirati) ----------
@@ -408,6 +467,15 @@ private fun chargeSuperscript(charge: Int): String = when {
 
 private fun superscript(digits: String): String = digits.map { SUPERSCRIPT_DIGITS.getOrNull(it - '0') ?: it }.joinToString("")
 
+/** Najprej nevtralni atomi, nato ioni; znotraj vsake skupine premešano. */
+fun orderByDifficulty(targets: List<AtomTarget>, random: Random = Random.Default): List<AtomTarget> {
+    val (atoms, ions) = targets.partition { it.charge == 0 }
+    return atoms.shuffled(random) + ions.shuffled(random)
+}
+
+/** Točke za pravilen odgovor: z namigom manj, da se še vedno splača poskusiti brez njega. */
+fun pointsFor(hintUsed: Boolean): Int = if (hintUsed) HINT_POINTS else FULL_POINTS
+
 /** Protoni in nevtroni izmenično, da se v jedru lepo premešajo. */
 internal fun nucleusLayout(protons: Int, neutrons: Int): List<Boolean> {
     val out = mutableListOf<Boolean>()
@@ -422,6 +490,10 @@ internal fun nucleusLayout(protons: Int, neutrons: Int): List<Boolean> {
 
 private const val SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 private const val GOLDEN_ANGLE = 2.39996323
+const val FULL_POINTS = 10
+const val HINT_POINTS = 5
+private const val HOLD_START_MS = 400L
+private const val HOLD_REPEAT_MS = 90L
 const val MAX_PROTONS = 20
 const val MAX_NEUTRONS = 30
 const val MAX_ELECTRONS = 20
