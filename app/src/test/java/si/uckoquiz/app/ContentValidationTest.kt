@@ -15,7 +15,7 @@ class ContentValidationTest {
     private val knownGames = setOf(
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
-        "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram",
+        "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -189,6 +189,25 @@ class ContentValidationTest {
                         relations.forEachIndexed { i, part ->
                             val sets = part.split(";").map { s -> s.split(",").map { it.trim() }.filter { it.isNotEmpty() } }
                             if (sets.size != 2 || sets.any { it.isEmpty() }) err("relations round ${i + 1} must look like '1, 2;1, 2, 3'")
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "sestavi_atom" -> {
+                        val symbols = setOf(
+                            "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne",
+                            "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca",
+                        )
+                        val targets = cfg["targets"]?.split("|").orEmpty()
+                        if (targets.size < 3) err("needs at least 3 rounds in config.targets")
+                        targets.forEachIndexed { i, part ->
+                            val bits = part.split(":").map { it.trim() }
+                            val z = symbols.indexOf(bits.getOrNull(0)) + 1
+                            val mass = bits.getOrNull(1)?.toIntOrNull()
+                            val charge = bits.getOrNull(2)?.removePrefix("+")?.toIntOrNull()
+                            if (bits.size != 3 || mass == null || charge == null) err("target ${i + 1} must look like 'Na:23:1'")
+                            else if (z == 0) err("target ${i + 1}: unknown symbol '${bits[0]}' (only H to Ca)")
+                            else if (mass < z || mass - z > 30) err("target ${i + 1}: mass number gives ${mass - z} neutrons")
+                            else if (z - charge !in 0..20) err("target ${i + 1}: charge gives ${z - charge} electrons")
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
