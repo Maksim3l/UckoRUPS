@@ -1,18 +1,29 @@
 package si.uckoquiz.app.ui.onboarding
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
 import si.uckoquiz.app.domain.UserProfile
 
 /**
  * Začasno lokalno shranjevanje profila (SharedPreferences), da se uvod pokaže samo ob prvem zagonu.
+ * Vsak uporabnik (uid) ima svojo datoteko, zato več računov na istem telefonu ne deli profila.
  * kasneje shranjevanje profila v Firestore (UQ-15, Nikita M)
  */
-class LocalProfileStore(context: Context) {
+class LocalProfileStore(context: Context, uid: String) {
     private val prefs = context.applicationContext
+        .getSharedPreferences("ucko_profile_$uid", Context.MODE_PRIVATE)
+
+    // Profil iz časa pred prijavo (en za cel telefon); prevzame ga prvi uporabnik, ki se prijavi.
+    private val legacy = context.applicationContext
         .getSharedPreferences("ucko_profile", Context.MODE_PRIVATE)
 
-    fun load(): UserProfile? {
+    fun load(): UserProfile? = read(prefs) ?: read(legacy)?.also {
+        save(it)
+        legacy.edit { clear() }
+    }
+
+    private fun read(prefs: SharedPreferences): UserProfile? {
         if (!prefs.getBoolean(KEY_DONE, false)) return null
         return UserProfile(
             displayName = prefs.getString(KEY_NAME, "") ?: "",

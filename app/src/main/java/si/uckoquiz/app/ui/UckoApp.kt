@@ -26,8 +26,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import si.uckoquiz.app.data.FirebaseAuthRepository
+import si.uckoquiz.app.domain.AuthRepository
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.UserProfile
+import si.uckoquiz.app.ui.auth.SignInRoute
 import si.uckoquiz.app.ui.home.HomeRoute
 import si.uckoquiz.app.ui.lesson.LessonOutcome
 import si.uckoquiz.app.ui.lesson.LessonRoute
@@ -57,26 +60,33 @@ enum class Tab(val label: String, val emoji: String) {
     SETTINGS("Nastavitve", "⚙️"),
 }
 
-// Vstop v aplikacijo: ob prvem zagonu uvod, nato zavihki. Nastavitve (temni način, zvok) veljajo za vse zaslone.
+// Vstop v aplikacijo: prijava, ob prvem zagonu uvod, nato zavihki. Nastavitve (temni način, zvok) veljajo za vse zaslone.
 @Composable
 fun UckoApp() {
     val context = LocalContext.current
-    val store = remember { LocalProfileStore(context) }
+    val auth: AuthRepository = remember { FirebaseAuthRepository() }
+    // Anonimen uporabnik (starejše namestitve) se mora prijaviti; z registracijo obdrži svoj napredek.
+    var user by remember { mutableStateOf(auth.currentUser?.takeUnless { it.isAnonymous }) }
+    // Vsak prijavljen uporabnik ima svoj profil na telefonu.
+    val uid = user?.uid
+    val store = remember(uid) { uid?.let { LocalProfileStore(context, it) } }
     val settingsStore = remember { SettingsStore(context) }
     // Ob odprtju: nov dan napolni srčke, niz se prekine, če včeraj ni bilo učenja (UQ-38).
-    var profile by remember {
-        mutableStateOf(store.load()?.let { ProgressRules.refreshForToday(it, LocalDate.now()) }?.also { store.save(it) })
+    var profile by remember(uid) {
+        mutableStateOf(store?.load()?.let { ProgressRules.refreshForToday(it, LocalDate.now()) }?.also { store?.save(it) })
     }
     var settings by remember { mutableStateOf(settingsStore.load()) }
-    ReminderEffect(profileReady = profile != null, settings = settings)
+    ReminderEffect(profileReady = user != null && profile != null, settings = settings)
 
     UckoQuizTheme(darkTheme = settings.darkMode) {
         CompositionLocalProvider(LocalAppSettings provides settings) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 val current = profile
-                if (current == null) {
+                if (user == null) {
+                    SignInRoute(auth, onSignedIn = { user = it })
+                } else if (current == null) {
                     OnboardingScreen(onFinish = { newProfile ->
-                        store.save(newProfile)
+                        store?.save(newProfile)
                         profile = newProfile
                     })
                 } else {
@@ -88,8 +98,13 @@ fun UckoApp() {
                             settings = it
                         },
                         onProfileChange = {
-                            store.save(it)
+                            store?.save(it)
                             profile = it
+                        },
+                        // Odjava: profil in stanje zavihkov sta vezana na uid, zato se ob tem pozabita.
+                        onSignOut = {
+                            auth.signOut()
+                            user = null
                         },
                     )
                 }
@@ -104,6 +119,7 @@ fun MainTabs(
     settings: AppSettings = AppSettings(),
     onSettingsChange: (AppSettings) -> Unit = {},
     onProfileChange: (UserProfile) -> Unit = {},
+    onSignOut: () -> Unit = {},
 ) {
     var currentTab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var openLessonId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -201,7 +217,7 @@ fun MainTabs(
                         },
                     )
                     Tab.PROFILE -> ProfileRoute(profile, settings, repository, onSettingsChange, onProfileChange)
-                    Tab.SETTINGS -> SettingsScreen(profile, settings, onSettingsChange, onProfileChange)
+                    Tab.SETTINGS -> SettingsScreen(profile, settings, onSettingsChange, onProfileChange, onSignOut)
                 }
             }
         }
