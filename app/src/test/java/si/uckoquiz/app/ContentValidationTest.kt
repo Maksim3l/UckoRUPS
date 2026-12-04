@@ -15,7 +15,7 @@ class ContentValidationTest {
     private val knownGames = setOf(
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
-        "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav",
+        "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -173,6 +173,23 @@ class ContentValidationTest {
                             err("item category must be 'resnicna', 'neresnicna' or 'ni_izjava'")
                         }
                         cfg["why"]?.let { if (parts(it) != items.size) err("config.why has ${parts(it)} parts but there are ${items.size} items") }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "vennov_diagram" -> {
+                        val regionCodes = setOf("a", "ab", "b", "o")
+                        val shade = cfg["shade"]?.split("|").orEmpty()
+                        val relations = cfg["relations"]?.split("|").orEmpty()
+                        if (shade.size + relations.size < 3) err("needs at least 3 rounds in config.shade and config.relations")
+                        shade.forEachIndexed { i, part ->
+                            val expression = part.substringBeforeLast(":", "").trim()
+                            val codes = part.substringAfterLast(":", "").split(",").map { it.trim().lowercase() }.filter { it.isNotEmpty() }
+                            if (expression.isEmpty()) err("shade round ${i + 1} must look like 'A ∩ B:ab'")
+                            if (codes.isEmpty() || codes.any { it !in regionCodes }) err("shade round ${i + 1}: regions must be a, ab, b or o")
+                        }
+                        relations.forEachIndexed { i, part ->
+                            val sets = part.split(";").map { s -> s.split(",").map { it.trim() }.filter { it.isNotEmpty() } }
+                            if (sets.size != 2 || sets.any { it.isEmpty() }) err("relations round ${i + 1} must look like '1, 2;1, 2, 3'")
+                        }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
                     "laboratorij" -> {

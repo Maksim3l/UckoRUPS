@@ -2,7 +2,7 @@
   "id": "mat_logika_mnozice_boss",
   "subjectId": "mat",
   "chapterId": "mat_logika_mnozice",
-  "order": 7,
+  "order": 8,
   "title": "Logični labirint",
   "boss": true,
   "explanation": {
@@ -17,7 +17,7 @@
       "prompt": "Premagaj Lorda Paradoksa!",
       "config": {
         "bossName": "Lord Paradoks",
-        "bossIcon": "🧙",
+        "bossIcon": "¬",
         "seconds": "25",
         "questions": "Katera poved je izjava?|A je resnična, B je neresnična. Kakšna je A ∧ B?|A je neresnična, B je resnična. Kakšna je A ∨ B?|A je resnična, B je neresnična. Kakšna je A ⇒ B?|A in B sta obe neresnični. Kakšna je A ⇔ B?|¬(A ∨ B) je enakovredno …|Negacija izjave 'Pišem test ali se učim.' je …|A = {1, 2, 3}, B = {2, 3, 4}. Kaj je A ∩ B?|A = {1, 2, 3}, B = {2, 3, 4}. Kaj je A ∪ B?|A = {a, b, c, d}, B = {c, d, e}. Kaj je A \\ B?|A ima 12 elementov, B ima 9, A ∩ B pa 4. Koliko elementov ima A ∪ B?|Kaj v Vennovem diagramu predstavlja A'?",
         "options": "Število 9 je praštevilo.;Koliko je 9 · 3?;x + 9 = 12|Neresnična;Resnična|Resnična;Neresnična|Neresnična;Resnična|Resnična;Neresnična|¬A ∧ ¬B;¬A ∨ ¬B;A ∧ B|Ne pišem testa in se ne učim.;Ne pišem testa ali se ne učim.;Pišem test in se učim.|{2, 3};{1, 2, 3, 4};{1, 4}|{1, 2, 3, 4};{2, 3};{1, 2, 3}|{a, b};{e};{c, d}|17;21;25|vse zunaj kroga A;presek A in B;krog A",
