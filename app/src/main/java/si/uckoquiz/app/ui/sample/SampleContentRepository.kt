@@ -183,7 +183,7 @@ object SampleContent {
                 id = "nar_atom_igra_t1", type = "game", game = "sestavi_atom",
                 prompt = "Z gumbi sestavi delec: pravo število protonov, nevtronov in elektronov.",
                 config = mapOf(
-                    "targets" to "He:4:0|Li:7:0|C:12:0|C:14:0|O:16:0|Na:23:0|Na:23:1|Mg:24:2|O:16:-2|Cl:37:-1",
+                    "targets" to "He:4:0|Li:7:0|C:12:0|N:14:0|O:16:-2|F:19:-1|Na:23:1|Mg:24:2|Cl:37:0|K:39:1",
                     "seconds" to "300",
                 ),
             ),
