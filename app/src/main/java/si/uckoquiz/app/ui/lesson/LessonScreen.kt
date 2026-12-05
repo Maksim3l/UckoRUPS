@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Lesson
 import si.uckoquiz.app.games.GameResult
@@ -219,7 +220,7 @@ private fun EmptyLesson(onClose: () -> Unit, onSkip: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        UckoMascot(Modifier.padding(bottom = 16.dp).fillMaxWidth(0.4f))
+        if (mascotEnabled()) UckoMascot(Modifier.padding(bottom = 16.dp).fillMaxWidth(0.4f))
         Text("Ta lekcija še nima vsebine.", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
         UckoButton(text = "Označi kot opravljeno (test)", onClick = onSkip, color = UckoOrange)

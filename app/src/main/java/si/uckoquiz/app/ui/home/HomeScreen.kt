@@ -44,6 +44,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.domain.Chapter
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Subject
@@ -292,7 +293,7 @@ private fun PathNodeItem(node: PathNode, offsetDp: Int, color: Color, highlighte
     val bubbleOnRight = offsetDp >= 0
 
     Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
-        if (isCurrent) {
+        if (isCurrent && mascotEnabled()) {
             UckoMascot(
                 Modifier
                     .align(if (bubbleOnRight) Alignment.CenterStart else Alignment.CenterEnd)

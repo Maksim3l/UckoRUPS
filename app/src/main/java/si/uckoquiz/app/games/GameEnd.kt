@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.R
 
 /** 1 to 3 stars from the share of correct answers (same rule for every game). */
@@ -45,12 +46,14 @@ fun GameEnd(result: GameResult, onContinue: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Image(
-            painter = painterResource(if (stars >= 2) R.drawable.ucko_happy else R.drawable.ucko_sad),
-            contentDescription = if (stars >= 2) "Učko je vesel" else "Učko je žalosten",
-            modifier = Modifier.size(140.dp),
-        )
-        Spacer(Modifier.height(16.dp))
+        if (mascotEnabled()) {
+            Image(
+                painter = painterResource(if (stars >= 2) R.drawable.ucko_happy else R.drawable.ucko_sad),
+                contentDescription = if (stars >= 2) "Učko je vesel" else "Učko je žalosten",
+                modifier = Modifier.size(140.dp),
+            )
+            Spacer(Modifier.height(16.dp))
+        }
         Text("Igra končana!", fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(16.dp))
         Text(
