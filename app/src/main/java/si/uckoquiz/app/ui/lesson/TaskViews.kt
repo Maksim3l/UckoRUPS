@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -238,7 +239,7 @@ fun DragTask(
     }
 
     Column {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             task.categories.forEach { category ->
                 Column(
                     Modifier
@@ -260,8 +261,10 @@ fun DragTask(
                 ) {
                     Text(category, color = color, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     task.items.indices.filter { placed[it] == category }.forEach { item ->
+                        // V škatli ploščica zasede vso širino škatle, da se daljše besedilo lepo prelomi.
                         DraggableTile(task.items[item], lookFor(item), color, enabled = !checked, boxBounds = boxBounds,
-                            onTap = { place(item, null) }, onDrop = { target -> place(item, target) })
+                            onTap = { place(item, null) }, onDrop = { target -> place(item, target) },
+                            modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -271,13 +274,17 @@ fun DragTask(
         if (pool.isNotEmpty()) {
             Text("Povleci:", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
             Spacer(Modifier.height(8.dp))
-            pool.chunked(3).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
-                    row.forEach { item ->
-                        DraggableTile(task.items[item], lookFor(item), color, enabled = !checked, boxBounds = boxBounds,
-                            onTap = { selectedItem = if (selectedItem == item) null else item },
-                            onDrop = { target -> if (target != null) place(item, target) })
-                    }
+            // Ploščice se prelivajo v novo vrsto glede na dolžino besedila (prej vedno 3 v vrsti,
+            // zato so se pri daljših povedih zadnje stisnile ob desni rob na širino ene črke).
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                pool.forEach { item ->
+                    DraggableTile(task.items[item], lookFor(item), color, enabled = !checked, boxBounds = boxBounds,
+                        onTap = { selectedItem = if (selectedItem == item) null else item },
+                        onDrop = { target -> if (target != null) place(item, target) })
                 }
             }
         }
@@ -294,6 +301,7 @@ private fun DraggableTile(
     boxBounds: Map<String, Rect>,
     onTap: () -> Unit,
     onDrop: (String?) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     // Najnovejša onDrop (sicer bi gesta uporabila staro stanje odgovora).
     val currentOnDrop by rememberUpdatedState(onDrop)
@@ -305,7 +313,7 @@ private fun DraggableTile(
         look = look,
         color = color,
         onClick = if (enabled) onTap else null,
-        modifier = Modifier
+        modifier = modifier
             .onGloballyPositioned { origin = it.boundsInRoot() }
             .zIndex(if (dragging) 1f else 0f)
             .offset { IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }
