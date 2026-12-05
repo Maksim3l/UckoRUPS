@@ -16,7 +16,7 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-enum class UckoIconType { CHECK, STAR, LOCK, GAMEPAD, CASTLE, DROP, HEART, PERSON }
+enum class UckoIconType { CHECK, STAR, LOCK, GAMEPAD, CASTLE, DROP, HEART, PERSON, HOME, BOOK, GEAR }
 
 
 @Composable
@@ -86,6 +86,53 @@ fun UckoIcon(
                     },
                     color,
                 )
+                UckoIconType.HOME -> {
+                    drawPath(
+                        Path().apply {
+                            moveTo(3.5f, 11.5f); lineTo(12f, 4f); lineTo(20.5f, 11.5f)
+                        },
+                        color,
+                        style = Stroke(width = 2.2f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    )
+                    drawPath(
+                        Path().apply {
+                            moveTo(6f, 10.5f); lineTo(6f, 20f); lineTo(10f, 20f); lineTo(10f, 15f)
+                            lineTo(14f, 15f); lineTo(14f, 20f); lineTo(18f, 20f); lineTo(18f, 10.5f)
+                        },
+                        color,
+                        style = Stroke(width = 2.2f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    )
+                }
+                UckoIconType.BOOK -> {
+                    val stroke = Stroke(width = 2f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    drawPath(
+                        Path().apply {
+                            moveTo(12f, 6.5f)
+                            cubicTo(10f, 5f, 6.5f, 4.5f, 3.5f, 5f); lineTo(3.5f, 18.5f)
+                            cubicTo(6.5f, 18f, 10f, 18.5f, 12f, 20f)
+                            cubicTo(14f, 18.5f, 17.5f, 18f, 20.5f, 18.5f); lineTo(20.5f, 5f)
+                            cubicTo(17.5f, 4.5f, 14f, 5f, 12f, 6.5f)
+                            close()
+                        },
+                        color,
+                        style = stroke,
+                    )
+                    drawLine(color, Offset(12f, 6.5f), Offset(12f, 19.5f), strokeWidth = 2f)
+                }
+                UckoIconType.GEAR -> {
+                    for (i in 0 until 8) {
+                        val a = i * Math.PI / 4
+                        drawLine(
+                            color,
+                            Offset(12f + 6f * cos(a).toFloat(), 12f + 6f * sin(a).toFloat()),
+                            Offset(12f + 9.5f * cos(a).toFloat(), 12f + 9.5f * sin(a).toFloat()),
+                            strokeWidth = 3f,
+                            cap = StrokeCap.Round,
+                        )
+                    }
+                    drawCircle(color, radius = 6.5f, center = Offset(12f, 12f), style = Stroke(2.4f))
+                    drawCircle(color, radius = 2.2f, center = Offset(12f, 12f))
+                }
                 UckoIconType.PERSON -> {
                     drawCircle(color, radius = 4f, center = Offset(12f, 9f))
                     drawPath(
