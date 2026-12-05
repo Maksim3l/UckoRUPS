@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,6 +39,8 @@ import si.uckoquiz.app.ui.profile.SettingsScreen
 import si.uckoquiz.app.ui.progress.NoHeartsScreen
 import si.uckoquiz.app.ui.progress.ProgressRules
 import si.uckoquiz.app.ui.result.ResultScreen
+import si.uckoquiz.app.ui.result.ReviewItem
+import si.uckoquiz.app.ui.result.reviewItems
 import si.uckoquiz.app.ui.components.UckoIcon
 import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.sample.SampleContentRepository
@@ -140,9 +143,16 @@ fun MainTabs(
     if (noHearts) {
         NoHeartsScreen(onBack = { noHearts = false })
     } else if (finished != null) {
+        // Pregled napak: naloge iz lekcije, ki so bile v prvem poskusu napačne.
+        val review by produceState(emptyList<ReviewItem>(), finished) {
+            value = if (finished.second.mistakes.isEmpty()) emptyList() else runCatching {
+                reviewItems(repository.getLesson(finished.first), finished.second.mistakes)
+            }.getOrDefault(emptyList())
+        }
         ResultScreen(
             outcome = finished.second,
             streak = profile.streak,
+            review = review,
             onContinue = { result = null },
             onRetry = {
                 result = null
