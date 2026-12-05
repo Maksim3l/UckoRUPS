@@ -183,7 +183,7 @@ fun VennGame(task: Task, onFinish: (GameResult) -> Unit) {
                     .background(if (right) Color(0xFFD7FFB8) else Color(0xFFFFDFE0))
                     .padding(16.dp),
             ) {
-                Text(if (right) "Pravilno!" else "Ne čisto.", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = dark)
+                Text(if (right) "Pravilno" else "Napačno", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = dark)
                 Text(explanation, color = dark)
                 Spacer(Modifier.height(12.dp))
                 Button(

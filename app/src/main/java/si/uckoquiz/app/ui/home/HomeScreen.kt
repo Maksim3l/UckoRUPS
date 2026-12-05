@@ -44,6 +44,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.domain.Chapter
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Subject
@@ -65,7 +66,6 @@ import si.uckoquiz.app.ui.theme.subjectColor
 private val ZIGZAG = listOf(0, 40, 70, 40, 0, -40, -70, -40)
 
 private val StarText = Color(0xFFD99A00)
-private val PillGrey = Color(0xFFF0F0F0)
 private val NodeSize = 64.dp
 private val BossSize = 80.dp
 private val SideSlot = 64.dp
@@ -159,15 +159,15 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
         Row(
             Modifier
                 .clip(RoundedCornerShape(50))
-                .background(PillGrey)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .clickable { expanded = true }
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(10.dp).clip(CircleShape).background(subjectColor(selectedId)))
             Spacer(Modifier.width(8.dp))
-            Text(selectedName, fontWeight = FontWeight.Bold, color = Color(0xFF1F2933))
-            Text("  ▾", color = Color(0xFF1F2933))
+            Text(selectedName, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            Text("  ▾", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             subjects.forEach { subject ->
@@ -293,7 +293,7 @@ private fun PathNodeItem(node: PathNode, offsetDp: Int, color: Color, highlighte
     val bubbleOnRight = offsetDp >= 0
 
     Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
-        if (isCurrent) {
+        if (isCurrent && mascotEnabled()) {
             UckoMascot(
                 Modifier
                     .align(if (bubbleOnRight) Alignment.CenterStart else Alignment.CenterEnd)
@@ -331,21 +331,21 @@ private fun StartBubble(color: Color) {
     Box(
         Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(Color.White)
-            .border(1.dp, Color(0xFFE0E0E0), RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(10.dp))
             .padding(horizontal = 10.dp, vertical = 6.dp)
     ) {
-        Text("ZAČNI", color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+        Text("Začni", color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
     }
 }
 
 @Composable
 private fun NodeCircle(fill: Color, icon: UckoIconType, size: Dp, enabled: Boolean, onClick: () -> Unit) {
-    Box(Modifier.size(width = size, height = size + 6.dp)) {
+    Box(Modifier.size(width = size, height = size + 3.dp)) {
         Box(
             Modifier
                 .size(size)
-                .offset(y = 6.dp)
+                .offset(y = 3.dp)
                 .clip(CircleShape)
                 .background(fill.darker())
         )

@@ -187,7 +187,7 @@ fun StatementDetectorGame(task: Task, onFinish: (GameResult) -> Unit) {
                     .padding(16.dp),
             ) {
                 Text(
-                    (if (right) "Pravilno! " else "Ne čisto. ") + verdictSentence(verdict),
+                    (if (right) "Pravilno. " else "Napačno. ") + verdictSentence(verdict),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = dark,
