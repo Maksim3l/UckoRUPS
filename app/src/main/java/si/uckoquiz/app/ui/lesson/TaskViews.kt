@@ -49,7 +49,6 @@ import si.uckoquiz.app.domain.Task
 import si.uckoquiz.app.ui.components.CorrectGreen
 import si.uckoquiz.app.ui.components.OptionCard
 import si.uckoquiz.app.ui.components.OptionState
-import si.uckoquiz.app.ui.theme.TextDark
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.UckoRed
@@ -58,9 +57,6 @@ import kotlin.math.roundToInt
 // Videz ploščic (Figma 09 in 10)
 private enum class TileLook { DEFAULT, SELECTED, DONE, CORRECT, WRONG }
 
-private val BorderGrey = Color(0xFFE0E0E0)
-private val DoneGrey = Color(0xFFEDEDED)
-private val DoneText = Color(0xFFB0B0B0)
 
 /** Ploščica z besedilom, ki se uporablja pri povezovanju in pri vlečenju. */
 @Composable
@@ -71,18 +67,22 @@ private fun Tile(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    // Barve iz teme, da ploščice delujejo tudi v temnem načinu (prej fiksno belo ozadje).
+    val shape = MaterialTheme.shapes.medium
+    val surface = MaterialTheme.colorScheme.surface
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val variant = MaterialTheme.colorScheme.surfaceVariant
     val (background, border, textColor) = when (look) {
-        TileLook.DEFAULT -> Triple(Color.White, BorderGrey, TextDark)
-        TileLook.SELECTED -> Triple(lerp(Color.White, color, 0.12f), color, TextDark)
-        TileLook.DONE -> Triple(DoneGrey, DoneGrey, DoneText)
-        TileLook.CORRECT -> Triple(Color(0xFFDDF7C8), CorrectGreen, Color(0xFF3A8A00))
-        TileLook.WRONG -> Triple(Color(0xFFFFE0E0), UckoRed, UckoRed)
+        TileLook.DEFAULT -> Triple(surface, MaterialTheme.colorScheme.outline, onSurface)
+        TileLook.SELECTED -> Triple(lerp(surface, color, 0.14f), color, onSurface)
+        TileLook.DONE -> Triple(variant, variant, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
+        TileLook.CORRECT -> Triple(lerp(surface, CorrectGreen, 0.14f), CorrectGreen, CorrectGreen)
+        TileLook.WRONG -> Triple(lerp(surface, UckoRed, 0.12f), UckoRed, UckoRed)
     }
     Box(
         modifier
             .background(background, shape)
-            .border(2.dp, border, shape)
+            .border(1.5.dp, border, shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 14.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
@@ -245,7 +245,7 @@ fun DragTask(
                         .weight(1f)
                         .heightIn(min = 170.dp)
                         .onGloballyPositioned { boxBounds[category] = it.boundsInRoot() }
-                        .background(lerp(Color.White, color, 0.08f), RoundedCornerShape(16.dp))
+                        .background(lerp(MaterialTheme.colorScheme.surface, color, 0.08f), RoundedCornerShape(16.dp))
                         .drawBehind {
                             drawRoundRect(
                                 color = color,
