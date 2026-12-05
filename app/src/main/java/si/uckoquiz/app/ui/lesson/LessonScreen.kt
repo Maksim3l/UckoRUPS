@@ -1,5 +1,7 @@
 package si.uckoquiz.app.ui.lesson
 
+import si.uckoquiz.app.games.LocalGameExit
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -123,16 +125,21 @@ fun LessonScreen(
 
     // Boss level (UQ-39): temno ozadje in oznaka BOSS; pravila (3 srčki, brez namigov) so v LessonEngine.
     BossTheme(enabled = lesson.boss) {
+        // Mini igra ima svojo zgornjo vrstico (X, ime igre, življenja, točke, čas), zato vrstica lekcije
+        // in oznaka BOSS pri igri nista prikazani: prej sta bili na zaslonu dve glavi ena nad drugo.
+        val isGame = (page as? LessonPage.TaskPage)?.task?.type == "game"
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            LessonTopBar(
-                progress = state.progress,
-                hearts = state.hearts,
-                color = color,
-                onClose = onClose,
-                showHearts = !lesson.boss,
-            )
-            if (lesson.boss) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { BossBadge() }
+            if (!isGame) {
+                LessonTopBar(
+                    progress = state.progress,
+                    hearts = state.hearts,
+                    color = color,
+                    onClose = onClose,
+                    showHearts = !lesson.boss,
+                )
+                if (lesson.boss) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { BossBadge() }
+                }
             }
 
             // Sredina: razlaga, naloga ali mini igra
@@ -167,7 +174,9 @@ fun LessonScreen(
                                 )
                             }
                         }
-                        "game" -> MiniGame(page.task, onGameFinished)
+                        "game" -> CompositionLocalProvider(LocalGameExit provides onClose) {
+                            MiniGame(page.task, onGameFinished)
+                        }
                         else -> ScrollablePage {
                             TaskHeader(taskLabel(page.task), page.task.prompt, color)
                             Spacer(Modifier.height(24.dp))

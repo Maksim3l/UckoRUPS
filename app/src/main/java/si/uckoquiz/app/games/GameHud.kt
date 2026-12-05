@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +45,13 @@ object GameColors {
 }
 
 /**
+ * Kadar igra teče znotraj lekcije, LessonScreen sem da svoj "zapri lekcijo".
+ * X v vrstici igre takrat zapre lekcijo (kot X v vrstici lekcije, ki je pri igri skrita),
+ * namesto da bi igro zaključil z delnim rezultatom.
+ */
+val LocalGameExit = staticCompositionLocalOf<(() -> Unit)?> { null }
+
+/**
  * Top bar shared by every game: close button, game name, hearts, score and an optional timer.
  * Pass secondsLeft = null for games without a timer.
  */
@@ -55,6 +63,7 @@ fun GameHud(
     secondsLeft: Int? = null,
     onClose: (() -> Unit)? = null,
 ) {
+    val close = LocalGameExit.current ?: onClose
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -64,8 +73,8 @@ fun GameHud(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (onClose != null) {
-                TextButton(onClick = onClose) {
+            if (close != null) {
+                TextButton(onClick = close) {
                     Text("✕", color = Color.White, fontSize = 20.sp)
                 }
             } else {
