@@ -212,9 +212,9 @@ fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
             ) {
                 Text(
                     when {
-                        right -> "Zadetek!"
-                        p == -1 -> "Zmanjkalo je časa!"
-                        else -> "Skoraj! Boss te je zadel."
+                        right -> "Zadetek"
+                        p == -1 -> "Zmanjkalo je časa"
+                        else -> "Napačno. Boss te je zadel."
                     },
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,

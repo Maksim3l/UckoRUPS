@@ -212,7 +212,7 @@ private fun FeedbackPreview() {
     UckoQuizTheme {
         Column {
             LessonTopBar(progress = 0.4f, hearts = 4, color = UckoOrange, onClose = {})
-            FeedbackPanel(true, "Odlično!", "Pojedel je 3 od 8 kosov, torej 3/8.", onContinue = {})
+            FeedbackPanel(true, "Pravilno", "Pojedel je 3 od 8 kosov, torej 3/8.", onContinue = {})
             Spacer(Modifier.height(12.dp))
             FeedbackPanel(false, "Pravilni odgovor: 3/8", "Pojedel je 3 od 8 kosov, torej 3/8.", onContinue = {})
         }

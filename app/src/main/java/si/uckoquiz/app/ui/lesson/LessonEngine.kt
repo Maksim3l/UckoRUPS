@@ -82,7 +82,7 @@ object LessonEngine {
         if (state.feedback != null || state.outcome != null) return state
         val ok = total > 0 && correct * 10 >= total * 6
         val hint = if (state.boss) "" else page.task.explanation
-        val feedback = LessonFeedback(ok, if (ok) "Odlično!" else "Skoraj!", "$correct od $total pravilnih. $hint".trim())
+        val feedback = LessonFeedback(ok, if (ok) "Uspešno" else "Premalo pravilnih", "$correct od $total pravilnih. $hint".trim())
         val scored = score(state, page, ok, feedback)
         return if (correct < total) scored.copy(allCorrect = false) else scored
     }
@@ -129,9 +129,9 @@ object LessonEngine {
     private fun feedbackFor(task: Task, ok: Boolean, boss: Boolean): LessonFeedback {
         val isChoice = task.type == "choice" || task.type == "listen"
         val title = when {
-            ok -> "Odlično!"
+            ok -> "Pravilno"
             isChoice -> "Pravilni odgovor: ${correctAnswerText(task)}"
-            else -> "Skoraj!"
+            else -> "Napačno"
         }
         val text = when {
             boss -> "" // boss level: brez namigov
