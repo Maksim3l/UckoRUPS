@@ -43,9 +43,9 @@ fun BossWinScreen(outcome: LessonOutcome, onContinue: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.weight(1f))
-            Text("🏆", fontSize = 72.sp)
+            UckoIcon(UckoIconType.STAR, Modifier.size(80.dp), color = UckoGold)
             Spacer(Modifier.height(16.dp))
-            Text("Svet opravljen!", fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text("Poglavje opravljeno", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
             Spacer(Modifier.height(6.dp))
             Text("Boss je premagan.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.75f))
             Spacer(Modifier.height(20.dp))
