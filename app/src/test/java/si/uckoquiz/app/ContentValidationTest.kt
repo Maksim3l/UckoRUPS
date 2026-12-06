@@ -4,7 +4,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
+import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseEquation
+import si.uckoquiz.app.games.parseForceSet
 import si.uckoquiz.app.games.parseIonPairs
 import si.uckoquiz.app.games.solveEquation
 import java.io.File
@@ -19,7 +21,7 @@ class ContentValidationTest {
         "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
         "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
-        "sestavi_spojino", "uravnotezi_enacbo",
+        "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -233,6 +235,26 @@ class ContentValidationTest {
                             if (eq == null) err("equation ${i + 1} '$text' must look like 'H2 + O2 -> H2O' with the same elements on both sides")
                             else if (eq.species.size > 5) err("equation ${i + 1} has more than 5 substances")
                             else if (solveEquation(eq) == null) err("equation ${i + 1} '$text' cannot be balanced with coefficients 1 to 9")
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "pretvori_enote" -> {
+                        val conversions = cfg["conversions"]?.split("|").orEmpty()
+                        if (conversions.size < 3) err("needs at least 3 rounds in config.conversions")
+                        conversions.forEachIndexed { i, text ->
+                            if (parseConversion(text) == null) {
+                                err("conversion ${i + 1} '$text' must look like '72 km/h -> m/s' with known units of the same quantity")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "rezultanta_sil" -> {
+                        val sets = cfg["forces"]?.split("|").orEmpty()
+                        if (sets.size < 3) err("needs at least 3 rounds in config.forces")
+                        sets.forEachIndexed { i, text ->
+                            if (parseForceSet(text) == null) {
+                                err("force set ${i + 1} '$text' must look like '30:D,10:L' (2 to 4 forces, D/L/G/S) with a whole-number resultant")
+                            }
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }

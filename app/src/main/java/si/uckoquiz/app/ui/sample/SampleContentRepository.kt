@@ -19,6 +19,7 @@ object SampleContent {
         Subject(id = "mat", name = "Matematika", order = 1, color = "#F7A04F", icon = "calculate"),
         Subject(id = "ang", name = "Angleščina", order = 2, color = "#4F8EF7", icon = "translate"),
         Subject(id = "nar", name = "Kemija", order = 3, color = "#4FBF7A", icon = "science"),
+        Subject(id = "fiz", name = "Fizika", order = 4, color = "#9C6ADE", icon = "bolt"),
     )
 
     val chapters = listOf(
@@ -29,6 +30,9 @@ object SampleContent {
         Chapter(id = "nar_atom", subjectId = "nar", order = 1, title = "Zgradba atoma in periodni sistem", highSchool = true),
         Chapter(id = "nar_vezi", subjectId = "nar", order = 2, title = "Kemijske vezi", highSchool = true),
         Chapter(id = "nar_reakcije", subjectId = "nar", order = 3, title = "Kemijske reakcije", highSchool = true),
+        Chapter(id = "fiz_gibanje", subjectId = "fiz", order = 1, title = "Gibanje", highSchool = true),
+        Chapter(id = "fiz_sile", subjectId = "fiz", order = 2, title = "Sile in Newtonovi zakoni", highSchool = true),
+        Chapter(id = "fiz_tlak", subjectId = "fiz", order = 3, title = "Tlak in vzgon", highSchool = true),
     )
 
     /** Prva srednješolska lekcija (enaka kot content/mat/mat_logika_mnozice_01.json) - Naloga 2. */
@@ -266,6 +270,12 @@ object SampleContent {
             "sestavi_spojino", "Sestavi spojino", boss = "Baron Vez")
         addChapter("nar", "nar_reakcije", listOf("Kemijska reakcija", "Urejanje kemijskih enačb", "Vrste reakcij", "Množina snovi – mol", "Računanje z enačbami"),
             "uravnotezi_enacbo", "Uravnoteži enačbo", boss = "Mojster Mol")
+        addChapter("fiz", "fiz_gibanje", listOf("Fizikalne količine in enote", "Enakomerno gibanje", "Pospešeno gibanje", "Grafi gibanja", "Prosti pad"),
+            "pretvori_enote", "Pretvori enote", boss = "Kapitan Kilometer")
+        addChapter("fiz", "fiz_sile", listOf("Sila in njene lastnosti", "Rezultanta sil", "1. Newtonov zakon", "2. Newtonov zakon", "3. Newtonov zakon in trenje"),
+            "rezultanta_sil", "Rezultanta sil", boss = "Baron Vztrajnost")
+        addChapter("fiz", "fiz_tlak", listOf("Tlak", "Hidrostatični tlak", "Zračni tlak", "Gostota", "Vzgon in Arhimedov zakon"),
+            "plava_potone", "Plava ali potone", boss = "Kraken Vzgon")
     }.map {
         when (it.id) {
             pozdravi.id -> pozdravi

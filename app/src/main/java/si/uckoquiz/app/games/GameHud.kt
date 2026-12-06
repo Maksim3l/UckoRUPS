@@ -22,6 +22,7 @@ object GameColors {
     val Mat = Color(0xFFF7A04F)
     val Ang = Color(0xFF4F8EF7)
     val Nar = Color(0xFF4FBF7A)
+    val Fiz = Color(0xFF9C6ADE)
     val Correct = Color(0xFF58CC02)
     val Wrong = Color(0xFFFF4B4B)
     val Gold = Color(0xFFFFC800)
@@ -32,6 +33,7 @@ object GameColors {
     fun forTaskId(taskId: String): Color = when (taskId.substringBefore('_')) {
         "ang" -> Ang
         "nar" -> Nar
+        "fiz" -> Fiz
         else -> Mat
     }
 }

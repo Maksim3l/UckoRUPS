@@ -64,6 +64,8 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "sestavi_atom" -> AtomBuilderGame(task, finishOnce)           // kemija SŠ: Zgradba atoma in periodni sistem
         "sestavi_spojino" -> IonicCompoundGame(task, finishOnce)      // kemija SŠ: Kemijske vezi
         "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
+        "pretvori_enote" -> UnitConverterGame(task, finishOnce)       // fizika SŠ: Gibanje
+        "rezultanta_sil" -> ForceGame(task, finishOnce)               // fizika SŠ: Sile in Newtonovi zakoni
         else -> DemoGame(task, finishOnce)
     }
 }

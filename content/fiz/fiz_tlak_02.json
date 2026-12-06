@@ -1,0 +1,129 @@
+{
+  "id": "fiz_tlak_02",
+  "subjectId": "fiz",
+  "chapterId": "fiz_tlak",
+  "order": 2,
+  "title": "Hidrostatični tlak",
+  "boss": false,
+  "explanation": {
+    "title": "Tlak v tekočini raste z globino",
+    "steps": [
+      "V mirujoči tekočini je tlak odvisen od globine: p = ρ · g · h.",
+      "Tlak je na isti globini enak v vseh smereh in ni odvisen od oblike posode.",
+      "V vodi se tlak na vsakih 10 m poveča za približno 100 kPa (1 bar)."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_tlak_02_t1",
+      "type": "choice",
+      "prompt": "Od česa je odvisen hidrostatični tlak?",
+      "answers": [
+        "od gostote tekočine in globine",
+        "od oblike posode",
+        "od količine vode v posodi"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "p = ρ · g · h.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_02_t2",
+      "type": "choice",
+      "prompt": "Kolikšen je hidrostatični tlak 5 m pod gladino vode? (ρ = 1000 kg/m³, g = 10 m/s²)",
+      "answers": [
+        "50 000 Pa",
+        "5000 Pa",
+        "500 Pa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "p = 1000 · 10 · 5 = 50 000 Pa = 50 kPa.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_02_t3",
+      "type": "choice",
+      "prompt": "Zakaj so jezovi spodaj debelejši kot zgoraj?",
+      "answers": [
+        "ker je tlak vode spodaj večji",
+        "da so lepši",
+        "ker je voda spodaj toplejša"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tlak narašča z globino.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_02_t4",
+      "type": "choice",
+      "prompt": "Potapljač se spusti z 10 m na 20 m. Hidrostatični tlak se …",
+      "answers": [
+        "podvoji",
+        "ne spremeni",
+        "početveri"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tlak je sorazmeren z globino.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_02_t5",
+      "type": "choice",
+      "prompt": "V katerem primeru je tlak na dnu večji? Enaka višina gladine, ozka ali široka posoda?",
+      "answers": [
+        "enak je",
+        "v široki",
+        "v ozki"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Hidrostatični tlak je odvisen le od globine in gostote, ne od oblike posode (hidrostatični paradoks).",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_02_t6",
+      "type": "choice",
+      "prompt": "Na kateri globini je v morju (ρ ≈ 1000 kg/m³) hidrostatični tlak 300 kPa?",
+      "answers": [
+        "30 m",
+        "3 m",
+        "300 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "h = p / (ρ g) = 300 000 / 10 000 = 30 m.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_02_t7",
+      "type": "match",
+      "prompt": "Poveži globino vode s hidrostatičnim tlakom (g = 10 m/s²).",
+      "pairs": [
+        {
+          "left": "1 m",
+          "right": "10 kPa"
+        },
+        {
+          "left": "10 m",
+          "right": "100 kPa"
+        },
+        {
+          "left": "50 m",
+          "right": "500 kPa"
+        }
+      ],
+      "explanation": "Na vsak meter globine je približno 10 kPa več.",
+      "difficulty": 2
+    }
+  ]
+}

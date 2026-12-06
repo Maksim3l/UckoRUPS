@@ -1,0 +1,123 @@
+{
+  "id": "fiz_tlak_03",
+  "subjectId": "fiz",
+  "chapterId": "fiz_tlak",
+  "order": 3,
+  "title": "Zračni tlak",
+  "boss": false,
+  "explanation": {
+    "title": "Živimo na dnu morja zraka",
+    "steps": [
+      "Zrak ima težo, zato pritiska na vse okoli nas. Normalni zračni tlak ob morju je približno 101 kPa (1013 hPa).",
+      "Z nadmorsko višino zračni tlak pada – na vrhu Triglava je približno 70 kPa.",
+      "Zračni tlak merimo z barometrom. Ob nizkem tlaku je pogosto slabo vreme."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_tlak_03_t1",
+      "type": "choice",
+      "prompt": "Kolikšen je normalni zračni tlak ob morju?",
+      "answers": [
+        "približno 101 kPa",
+        "približno 10 kPa",
+        "približno 1000 kPa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Normalni zračni tlak je 101 325 Pa ≈ 1013 hPa.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_03_t2",
+      "type": "choice",
+      "prompt": "S čim merimo zračni tlak?",
+      "answers": [
+        "z barometrom",
+        "s termometrom",
+        "z dinamometrom"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Baro- pomeni teža/tlak.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_03_t3",
+      "type": "choice",
+      "prompt": "Kaj se zgodi z zračnim tlakom, ko se vzpenjamo na goro?",
+      "answers": [
+        "zmanjšuje se",
+        "povečuje se",
+        "ostane enak"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Nad nami je vedno manj zraka.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_03_t4",
+      "type": "choice",
+      "prompt": "Zakaj lahko pijemo s slamico?",
+      "answers": [
+        "zunanji zračni tlak potisne pijačo navzgor",
+        "slamica pijačo vleče",
+        "pijača je lažja od zraka"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "V ustih zmanjšamo tlak, zunanji zračni tlak pa potisne tekočino v slamico.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_03_t5",
+      "type": "choice",
+      "prompt": "Zakaj nam v letalu ob vzletu zaprejo ušesa?",
+      "answers": [
+        "zunanji tlak se hitro spremeni",
+        "zaradi hrupa",
+        "ker je zrak toplejši"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tlak za bobničem se izenači s požiranjem ali zehanjem.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_03_t6",
+      "type": "choice",
+      "prompt": "Kolikšna sila zračnega tlaka (100 kPa) deluje na dlan s ploščino 0,01 m²?",
+      "answers": [
+        "1000 N",
+        "10 N",
+        "100 000 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "F = p · S = 100 000 Pa · 0,01 m² = 1000 N. Ne čutimo je, ker enak tlak deluje tudi od znotraj.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_03_t7",
+      "type": "choice",
+      "prompt": "Prazno plastenko zapremo na vrhu gore in prinesemo v dolino. Kaj se zgodi?",
+      "answers": [
+        "stisne se",
+        "napihne se",
+        "nič"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "V dolini je zunanji tlak večji od tlaka v plastenki.",
+      "difficulty": 2
+    }
+  ]
+}

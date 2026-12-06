@@ -1,0 +1,26 @@
+{
+  "id": "fiz_gibanje_igra",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 6,
+  "title": "Pretvori enote",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_igra_t1",
+      "type": "game",
+      "game": "pretvori_enote",
+      "prompt": "Izberi pravilno pretvorjeno vrednost.",
+      "config": {
+        "conversions": "72 km/h -> m/s|15 m/s -> km/h|2,5 km -> m|450 mm -> m|1,5 h -> min|90 s -> min|0,75 kg -> g|2,4 t -> kg|3,5 L -> m³|1,2 kPa -> Pa|2 bar -> kPa|1000 kg/m³ -> g/cm³",
+        "seconds": "240"
+      },
+      "explanation": "Mini igra iz poglavja Gibanje.",
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "fiz_gibanje_03",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 3,
+  "title": "Pospešeno gibanje",
+  "boss": false,
+  "explanation": {
+    "title": "Pospešek pove, kako hitro se spreminja hitrost",
+    "steps": [
+      "Pospešek je sprememba hitrosti v času: a = Δv / t. Enota je m/s².",
+      "Pri enakomerno pospešenem gibanju iz mirovanja velja v = a · t in s = ½ · a · t².",
+      "Pojemek je negativen pospešek – telo zavira in se mu hitrost manjša."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_03_t1",
+      "type": "choice",
+      "prompt": "Avto v 5 s pospeši iz 0 na 20 m/s. Kolikšen je pospešek?",
+      "answers": [
+        "4 m/s²",
+        "100 m/s²",
+        "0,25 m/s²"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "a = Δv / t = 20 m/s / 5 s = 4 m/s².",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_03_t2",
+      "type": "choice",
+      "prompt": "Kaj pomeni pospešek 2 m/s²?",
+      "answers": [
+        "Hitrost se vsako sekundo poveča za 2 m/s.",
+        "Telo vsako sekundo prevozi 2 m.",
+        "Telo ima hitrost 2 m/s."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pospešek pove spremembo hitrosti v eni sekundi.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_03_t3",
+      "type": "choice",
+      "prompt": "Telo iz mirovanja pospešuje z 3 m/s². Kolikšna je hitrost po 4 s?",
+      "answers": [
+        "12 m/s",
+        "7 m/s",
+        "1,33 m/s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "v = a · t = 3 m/s² · 4 s = 12 m/s.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_03_t4",
+      "type": "choice",
+      "prompt": "Kolikšno pot opravi isto telo v teh 4 s?",
+      "answers": [
+        "24 m",
+        "48 m",
+        "12 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "s = ½ · a · t² = ½ · 3 · 16 = 24 m.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_03_t5",
+      "type": "match",
+      "prompt": "Poveži opis z vrsto gibanja.",
+      "pairs": [
+        {
+          "left": "hitrost je stalna",
+          "right": "enakomerno"
+        },
+        {
+          "left": "hitrost se enakomerno veča",
+          "right": "enakomerno pospešeno"
+        },
+        {
+          "left": "hitrost se manjša",
+          "right": "pojemajoče"
+        },
+        {
+          "left": "telo stoji",
+          "right": "mirovanje"
+        }
+      ],
+      "explanation": "Pospešek je 0 pri enakomernem gibanju in mirovanju.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_03_t6",
+      "type": "choice",
+      "prompt": "Avto vozi 30 m/s in zavira s pojemkom 6 m/s². V kolikšnem času se ustavi?",
+      "answers": [
+        "5 s",
+        "180 s",
+        "0,2 s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "t = Δv / a = 30 / 6 = 5 s.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_03_t7",
+      "type": "choice",
+      "prompt": "Hitrost se podvoji pri enakem pospešku. Kaj se zgodi z zavorno potjo?",
+      "answers": [
+        "poveča se 4-krat",
+        "poveča se 2-krat",
+        "ostane enaka"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Zavorna pot je s = v² / (2a): če se v podvoji, se v² poveča 4-krat. Zato je hitrost v naselju tako pomembna!",
+      "difficulty": 3
+    }
+  ]
+}

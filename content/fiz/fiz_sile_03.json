@@ -1,0 +1,145 @@
+{
+  "id": "fiz_sile_03",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 3,
+  "title": "1. Newtonov zakon",
+  "boss": false,
+  "explanation": {
+    "title": "Zakon o vztrajnosti",
+    "steps": [
+      "Če je rezultanta sil na telo 0 N, telo miruje ali se giblje premo enakomerno.",
+      "Tej lastnosti pravimo vztrajnost. Večja kot je masa, bolj je telo vztrajno.",
+      "Zato se v avtomobilu pri zaviranju nagnemo naprej – telo želi ohraniti gibanje. Varnostni pas nas zadrži."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_03_t1",
+      "type": "choice",
+      "prompt": "Kaj velja za telo, na katero je rezultanta sil 0 N?",
+      "answers": [
+        "miruje ali se giblje enakomerno premo",
+        "se vedno ustavi",
+        "pospešuje"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "To je 1. Newtonov zakon.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_03_t2",
+      "type": "choice",
+      "prompt": "Zakaj se pri nenadnem zaviranju nagnemo naprej?",
+      "answers": [
+        "zaradi vztrajnosti",
+        "ker nas avto potisne",
+        "zaradi vzgona"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Telo hoče ohraniti hitrost, avto pa se ustavi.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_03_t3",
+      "type": "choice",
+      "prompt": "Avto vozi po ravni cesti s stalno hitrostjo 90 km/h. Kolikšna je rezultanta sil nanj?",
+      "answers": [
+        "0 N",
+        "90 N",
+        "odvisno od mase"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stalna hitrost v ravni črti pomeni ravnovesje sil: vlečna sila je enaka uporu in trenju.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_03_t4",
+      "type": "choice",
+      "prompt": "Katero telo je bolj vztrajno?",
+      "answers": [
+        "tovornjak",
+        "kolo",
+        "žoga"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Mera za vztrajnost je masa.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_03_t5",
+      "type": "drag",
+      "prompt": "Je primer posledica vztrajnosti?",
+      "categories": [
+        "Vztrajnost",
+        "Ni vztrajnost"
+      ],
+      "items": [
+        {
+          "text": "potnik se v avtobusu zaniha naprej",
+          "category": "Vztrajnost"
+        },
+        {
+          "text": "prt potegnemo izpod kozarca",
+          "category": "Vztrajnost"
+        },
+        {
+          "text": "kečap stresemo iz steklenice",
+          "category": "Vztrajnost"
+        },
+        {
+          "text": "pes se otrese vode",
+          "category": "Vztrajnost"
+        },
+        {
+          "text": "led se stali na soncu",
+          "category": "Ni vztrajnost"
+        },
+        {
+          "text": "balon se dvigne",
+          "category": "Ni vztrajnost"
+        }
+      ],
+      "explanation": "Vztrajnost: telo ohranja svoje stanje gibanja, dokler ga sila ne spremeni.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_03_t6",
+      "type": "choice",
+      "prompt": "Hokejski plošček drsi po ledu in se počasi ustavi. Zakaj?",
+      "answers": [
+        "ker deluje majhna sila trenja",
+        "ker mu zmanjka sile",
+        "zaradi vztrajnosti"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Brez trenja bi drsel naprej v nedogled. Za gibanje ni potrebna sila, za ustavljanje pa.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_03_t7",
+      "type": "choice",
+      "prompt": "Vesoljska sonda daleč od planetov ugasne motorje. Kaj se zgodi?",
+      "answers": [
+        "giblje se naprej s stalno hitrostjo",
+        "se ustavi",
+        "začne padati"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Na sondo ne deluje skoraj nobena sila, zato po 1. Newtonovem zakonu ohranja hitrost.",
+      "difficulty": 3
+    }
+  ]
+}
