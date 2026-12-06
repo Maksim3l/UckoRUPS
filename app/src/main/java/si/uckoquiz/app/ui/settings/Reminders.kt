@@ -23,6 +23,7 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import si.uckoquiz.app.MainActivity
 import si.uckoquiz.app.R
+import si.uckoquiz.app.data.FirebaseAuthRepository
 import si.uckoquiz.app.ui.onboarding.LocalProfileStore
 import java.time.Duration
 import java.time.LocalDate
@@ -88,7 +89,9 @@ object Reminders {
 class ReminderWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
         val context = applicationContext
-        val studiedToday = LocalProfileStore(context).load()?.lastActiveDate == LocalDate.now().toString()
+        // Brez prijavljenega uporabnika ni profila, zato tudi opomnika ni.
+        val uid = FirebaseAuthRepository().currentUser?.uid ?: return Result.success()
+        val studiedToday = LocalProfileStore(context, uid).load()?.lastActiveDate == LocalDate.now().toString()
         if (!studiedToday && Reminders.canNotify(context)) {
             runCatching { Reminders.show(context) }
         }
