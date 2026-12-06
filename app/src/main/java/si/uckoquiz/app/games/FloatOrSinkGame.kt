@@ -176,7 +176,7 @@ fun FloatOrSinkGame(task: Task, onFinish: (GameResult) -> Unit) {
                     .padding(16.dp),
             ) {
                 Text(
-                    (if (right) "Pravilno! " else "Ne čisto. ") + if (floats) "Plava." else "Potone.",
+                    (if (right) "Pravilno. " else "Napačno. ") + if (floats) "Plava." else "Potone.",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = dark,

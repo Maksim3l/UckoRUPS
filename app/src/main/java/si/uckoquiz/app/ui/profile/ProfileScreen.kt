@@ -197,6 +197,7 @@ private fun SettingsSection(
         HorizontalDivider(color = CardBorder)
 
         SwitchRow("Temni način", settings.darkMode) { onSettingsChange(settings.copy(darkMode = it)) }
+        SwitchRow("Prikaži maskoto Učko", settings.showMascot) { onSettingsChange(settings.copy(showMascot = it)) }
         HorizontalDivider(color = CardBorder)
 
         // Samo v debug buildu: za testiranje vsebine brez opravljanja prejšnjih nivojev

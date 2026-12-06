@@ -19,7 +19,7 @@ object SampleContent {
         Subject(id = "mat", name = "Matematika", order = 1, color = "#F7A04F", icon = "calculate"),
         Subject(id = "ang", name = "Angleščina", order = 2, color = "#4F8EF7", icon = "translate"),
         Subject(id = "nar", name = "Kemija", order = 3, color = "#4FBF7A", icon = "science"),
-        Subject(id = "fiz", name = "Fizika", order = 4, color = "#9C6ADE", icon = "bolt"),
+        Subject(id = "fiz", name = "Fizika", order = 4, color = "#C2477F", icon = "bolt"),
     )
 
     val chapters = listOf(

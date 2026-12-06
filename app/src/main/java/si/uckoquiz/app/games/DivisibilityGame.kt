@@ -164,7 +164,7 @@ fun DivisibilityGame(task: Task, onFinish: (GameResult) -> Unit) {
                     .background(if (isRight) Color(0xFFD7FFB8) else Color(0xFFFFDFE0))
                     .padding(16.dp),
             ) {
-                Text(if (isRight) "Odlično!" else "Skoraj!", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = dark)
+                Text(if (isRight) "Pravilno" else "Napačno", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = dark)
                 Text(divisibilityWhy(number), color = dark)
                 Spacer(Modifier.height(12.dp))
                 Button(
