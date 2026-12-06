@@ -113,7 +113,7 @@ private fun WelcomeStep() {
         Text("Živijo! Jaz sem Učko.", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))
         Text(
-            "Skupaj se bova učila matematiko, angleščino in naravoslovje. Najprej se spoznajva!",
+            "Skupaj se bova učila matematiko, angleščino, kemijo in fiziko. Najprej se spoznajva!",
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
         )

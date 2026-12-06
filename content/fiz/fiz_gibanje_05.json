@@ -1,0 +1,129 @@
+{
+  "id": "fiz_gibanje_05",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 5,
+  "title": "Prosti pad",
+  "boss": false,
+  "explanation": {
+    "title": "Vsa telesa padajo z istim pospeškom",
+    "steps": [
+      "Brez zračnega upora vsa telesa padajo z enakim pospeškom g ≈ 9,81 m/s² (za račun pogosto vzamemo 10 m/s²).",
+      "Za prosti pad iz mirovanja velja v = g · t in h = ½ · g · t².",
+      "Pero pada počasneje kot kamen samo zaradi zračnega upora. V vakuumu padeta hkrati."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_05_t1",
+      "type": "choice",
+      "prompt": "Kolikšen je težni pospešek na Zemlji?",
+      "answers": [
+        "približno 9,81 m/s²",
+        "približno 1 m/s²",
+        "približno 98 m/s²"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "g ≈ 9,81 m/s², v nalogah pogosto zaokrožimo na 10 m/s².",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_05_t2",
+      "type": "choice",
+      "prompt": "Kamen pade iz mirovanja. Kolikšna je hitrost po 3 s? (g = 10 m/s²)",
+      "answers": [
+        "30 m/s",
+        "45 m/s",
+        "3 m/s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "v = g · t = 10 · 3 = 30 m/s.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_05_t3",
+      "type": "choice",
+      "prompt": "Kako globoko pade kamen v 3 s? (g = 10 m/s²)",
+      "answers": [
+        "45 m",
+        "30 m",
+        "90 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "h = ½ · g · t² = ½ · 10 · 9 = 45 m.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_05_t4",
+      "type": "choice",
+      "prompt": "V vakuumu spustimo pero in kladivo. Kaj se zgodi?",
+      "answers": [
+        "padeta hkrati",
+        "kladivo pade prej",
+        "pero pade prej"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Brez zračnega upora imata enak pospešek g.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_05_t5",
+      "type": "choice",
+      "prompt": "Zakaj na Zemlji list pada počasneje kot kamen?",
+      "answers": [
+        "zaradi zračnega upora",
+        "ker je lažji, ga Zemlja manj privlači po pospešku",
+        "ker nima mase"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pospešek zaradi teže je za vsa telesa enak; razliko naredi upor zraka.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_05_t6",
+      "type": "choice",
+      "prompt": "Kamen spustimo z višine 20 m. Koliko časa pada? (g = 10 m/s²)",
+      "answers": [
+        "2 s",
+        "4 s",
+        "1 s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "t = √(2h / g) = √(40 / 10) = 2 s.",
+      "difficulty": 3
+    },
+    {
+      "id": "fiz_gibanje_05_t7",
+      "type": "match",
+      "prompt": "Poveži količino pri prostem padu z enačbo.",
+      "pairs": [
+        {
+          "left": "hitrost",
+          "right": "v = g · t"
+        },
+        {
+          "left": "višina",
+          "right": "h = ½ g t²"
+        },
+        {
+          "left": "pospešek",
+          "right": "a = g"
+        }
+      ],
+      "explanation": "Prosti pad je enakomerno pospešeno gibanje s pospeškom g.",
+      "difficulty": 2
+    }
+  ]
+}

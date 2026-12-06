@@ -3,6 +3,7 @@ package si.uckoquiz.app.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -14,22 +15,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Lesson
 import si.uckoquiz.app.domain.UserProfile
+import si.uckoquiz.app.ui.exam.ExamRoute
 import si.uckoquiz.app.ui.home.HomeRoute
 import si.uckoquiz.app.ui.lesson.LessonOutcome
 import si.uckoquiz.app.ui.lesson.LessonRoute
@@ -40,23 +42,27 @@ import si.uckoquiz.app.ui.profile.SettingsScreen
 import si.uckoquiz.app.ui.progress.NoHeartsScreen
 import si.uckoquiz.app.ui.progress.ProgressRules
 import si.uckoquiz.app.ui.result.ResultScreen
+import si.uckoquiz.app.ui.result.ReviewItem
+import si.uckoquiz.app.ui.result.reviewItems
+import si.uckoquiz.app.ui.components.UckoIcon
+import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.sample.SampleContentRepository
 import si.uckoquiz.app.ui.settings.AppSettings
 import si.uckoquiz.app.ui.settings.LocalAppSettings
 import si.uckoquiz.app.ui.settings.SettingsStore
 import si.uckoquiz.app.ui.subjects.SubjectsRoute
-import si.uckoquiz.app.ui.theme.UckoBlue
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.data.FirestoreContentRepository
 import si.uckoquiz.app.ui.settings.ReminderEffect
 import java.time.LocalDate
 
 
-enum class Tab(val label: String, val emoji: String) {
-    HOME("Domov", "🏠"),
-    SUBJECTS("Predmeti", "📚"),
-    PROFILE("Profil", "👤"),
-    SETTINGS("Nastavitve", "⚙️"),
+// Zavihki z narisanimi ikonami (namesto emojijev): enoten, bolj umirjen videz za srednješolce.
+enum class Tab(val label: String, val icon: UckoIconType) {
+    HOME("Domov", UckoIconType.HOME),
+    SUBJECTS("Predmeti", UckoIconType.BOOK),
+    PROFILE("Profil", UckoIconType.PERSON),
+    SETTINGS("Nastavitve", UckoIconType.GEAR),
 }
 
 // Vstop v aplikacijo: ob prvem zagonu uvod, nato zavihki. Nastavitve (temni način, zvok) veljajo za vse zaslone.
@@ -122,13 +128,16 @@ fun MainTabs(
     var noHearts by remember { mutableStateOf(false) }
     // Ponovitev napak (UQ-xx): lekcija, sestavljena iz nalog, ki jih je učenec zgrešil.
     var repeat by remember { mutableStateOf<AdaptiveRules.RepeatSession?>(null) }
+    // Priprava na test: id predmeta, dokler je test odprt.
+    var examSubjectId by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Odpre lekcijo, če ima učenec srčke ali če lekcijo samo ponavlja.
     val openLesson: (String) -> Unit = { id ->
         scope.launch {
             val done = (repository.getProgress()[id]?.stars ?: 0) > 0
-            if (ProgressRules.canStart(profile, lessonAlreadyDone = done)) {
-                practice = done
+            // Razvijalski način: lekcija se odpre vedno in ne porabi srčkov (kot vaja).
+            if (settings.devUnlockAll || ProgressRules.canStart(profile, lessonAlreadyDone = done)) {
+                practice = done || settings.devUnlockAll
                 openLessonId = id
             } else {
                 noHearts = true
@@ -139,12 +148,22 @@ fun MainTabs(
     val lessonId = openLessonId
     val finished = result
     val repeatSession = repeat
+    val examSubject = examSubjectId
     if (noHearts) {
         NoHeartsScreen(onBack = { noHearts = false })
+    } else if (examSubject != null) {
+        ExamRoute(subjectId = examSubject, repository = repository, onClose = { examSubjectId = null })
     } else if (finished != null) {
+        // Pregled napak: naloge iz lekcije, ki so bile v prvem poskusu napačne.
+        val review by produceState(emptyList<ReviewItem>(), finished) {
+            value = if (finished.second.mistakes.isEmpty()) emptyList() else runCatching {
+                reviewItems(repository.getLesson(finished.first), finished.second.mistakes)
+            }.getOrDefault(emptyList())
+        }
         ResultScreen(
             outcome = finished.second,
             streak = profile.streak,
+            review = review,
             onContinue = { result = null },
             onRetry = {
                 result = null
@@ -197,15 +216,18 @@ fun MainTabs(
             bottomBar = {
                 NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                     Tab.entries.forEach { tab ->
+                        val selected = currentTab == tab
+                        val primary = MaterialTheme.colorScheme.primary
+                        val muted = MaterialTheme.colorScheme.onSurfaceVariant
                         NavigationBarItem(
-                            selected = currentTab == tab,
+                            selected = selected,
                             onClick = { currentTab = tab },
-                            icon = { Text(tab.emoji, fontSize = 22.sp) },
-                            label = { Text(tab.label) },
+                            icon = { UckoIcon(tab.icon, Modifier.size(22.dp), color = if (selected) primary else muted) },
+                            label = { Text(tab.label, style = MaterialTheme.typography.labelSmall) },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedTextColor = UckoBlue,
-                                unselectedTextColor = Color.Gray,
-                                indicatorColor = UckoBlue.copy(alpha = 0.15f),
+                                selectedTextColor = primary,
+                                unselectedTextColor = muted,
+                                indicatorColor = primary.copy(alpha = 0.12f),
                             ),
                         )
                     }
@@ -221,6 +243,7 @@ fun MainTabs(
                         onSelectSubject = { subjectId = it },
                         onOpenLesson = openLesson,
                         onOpenRepeat = { repeat = it },
+                        onStartExam = { examSubjectId = it },
                     )
                     Tab.SUBJECTS -> SubjectsRoute(
                         repository = repository,

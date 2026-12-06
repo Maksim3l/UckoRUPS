@@ -1,0 +1,163 @@
+{
+  "id": "nar_atom_04",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 4,
+  "title": "Periodni sistem",
+  "boss": false,
+  "explanation": {
+    "title": "Periode in skupine",
+    "steps": [
+      "V periodnem sistemu so elementi urejeni po naraščajočem vrstnem številu. Vrstice so periode, stolpci so skupine.",
+      "Številka periode pove, koliko lupin ima atom. Elementi v isti glavni skupini imajo enako število valenčnih elektronov, zato so si podobni.",
+      "Levo so kovine, desno nekovine. 1. skupina so alkalijske kovine, 17. halogeni, 18. žlahtni plini – ti imajo polno zunanjo lupino in skoraj ne reagirajo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_04_t1",
+      "type": "choice",
+      "prompt": "Po čem so urejeni elementi v periodnem sistemu?",
+      "answers": [
+        "Po vrstnem številu",
+        "Po masnem številu",
+        "Po abecedi"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Elementi si sledijo po številu protonov: H (1), He (2), Li (3) ...",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_04_t2",
+      "type": "choice",
+      "prompt": "Element je v 3. periodi. Koliko lupin ima njegov atom?",
+      "answers": [
+        "3",
+        "2",
+        "8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Številka periode je enaka številu elektronskih lupin.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_04_t3",
+      "type": "match",
+      "prompt": "Poveži skupino z njenim imenom.",
+      "pairs": [
+        {
+          "left": "1. skupina",
+          "right": "alkalijske kovine"
+        },
+        {
+          "left": "2. skupina",
+          "right": "zemeljskoalkalijske kovine"
+        },
+        {
+          "left": "17. skupina",
+          "right": "halogeni"
+        },
+        {
+          "left": "18. skupina",
+          "right": "žlahtni plini"
+        }
+      ],
+      "explanation": "Imena skupin si je vredno zapomniti – pogosto se pojavijo na testih in maturi.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_04_t4",
+      "type": "drag",
+      "prompt": "Razvrsti elemente.",
+      "categories": [
+        "Kovina",
+        "Nekovina"
+      ],
+      "items": [
+        {
+          "text": "natrij",
+          "category": "Kovina"
+        },
+        {
+          "text": "magnezij",
+          "category": "Kovina"
+        },
+        {
+          "text": "aluminij",
+          "category": "Kovina"
+        },
+        {
+          "text": "kalcij",
+          "category": "Kovina"
+        },
+        {
+          "text": "kisik",
+          "category": "Nekovina"
+        },
+        {
+          "text": "klor",
+          "category": "Nekovina"
+        },
+        {
+          "text": "žveplo",
+          "category": "Nekovina"
+        },
+        {
+          "text": "dušik",
+          "category": "Nekovina"
+        }
+      ],
+      "explanation": "Kovine so na levi in v sredini periodnega sistema, nekovine desno zgoraj.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_04_t5",
+      "type": "choice",
+      "prompt": "Kateri element ima najbolj podobne lastnosti kot klor?",
+      "answers": [
+        "Fluor",
+        "Argon",
+        "Žveplo"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fluor je v isti skupini (halogeni) in ima prav tako 7 valenčnih elektronov.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_04_t6",
+      "type": "choice",
+      "prompt": "Zakaj neon skoraj ne reagira z drugimi snovmi?",
+      "answers": [
+        "Ima polno zunanjo lupino.",
+        "Ima samo eno lupino.",
+        "Je kovina."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Neon ima razporeditev 2, 8 – zunanja lupina je polna, zato elektronov ne oddaja in ne sprejema.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_04_t7",
+      "type": "choice",
+      "prompt": "Kje v periodnem sistemu je element z razporeditvijo elektronov 2, 8, 2?",
+      "answers": [
+        "3. perioda, 2. skupina",
+        "2. perioda, 3. skupina",
+        "2. perioda, 8. skupina"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tri lupine → 3. perioda, 2 valenčna elektrona → 2. skupina. To je magnezij.",
+      "difficulty": 3
+    }
+  ]
+}

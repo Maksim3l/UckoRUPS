@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,7 +50,6 @@ import si.uckoquiz.app.domain.Task
 import si.uckoquiz.app.ui.components.CorrectGreen
 import si.uckoquiz.app.ui.components.OptionCard
 import si.uckoquiz.app.ui.components.OptionState
-import si.uckoquiz.app.ui.theme.TextDark
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.UckoRed
@@ -58,9 +58,6 @@ import kotlin.math.roundToInt
 // Videz ploščic (Figma 09 in 10)
 private enum class TileLook { DEFAULT, SELECTED, DONE, CORRECT, WRONG }
 
-private val BorderGrey = Color(0xFFE0E0E0)
-private val DoneGrey = Color(0xFFEDEDED)
-private val DoneText = Color(0xFFB0B0B0)
 
 /** Ploščica z besedilom, ki se uporablja pri povezovanju in pri vlečenju. */
 @Composable
@@ -71,18 +68,22 @@ private fun Tile(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    // Barve iz teme, da ploščice delujejo tudi v temnem načinu (prej fiksno belo ozadje).
+    val shape = MaterialTheme.shapes.medium
+    val surface = MaterialTheme.colorScheme.surface
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val variant = MaterialTheme.colorScheme.surfaceVariant
     val (background, border, textColor) = when (look) {
-        TileLook.DEFAULT -> Triple(Color.White, BorderGrey, TextDark)
-        TileLook.SELECTED -> Triple(lerp(Color.White, color, 0.12f), color, TextDark)
-        TileLook.DONE -> Triple(DoneGrey, DoneGrey, DoneText)
-        TileLook.CORRECT -> Triple(Color(0xFFDDF7C8), CorrectGreen, Color(0xFF3A8A00))
-        TileLook.WRONG -> Triple(Color(0xFFFFE0E0), UckoRed, UckoRed)
+        TileLook.DEFAULT -> Triple(surface, MaterialTheme.colorScheme.outline, onSurface)
+        TileLook.SELECTED -> Triple(lerp(surface, color, 0.14f), color, onSurface)
+        TileLook.DONE -> Triple(variant, variant, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
+        TileLook.CORRECT -> Triple(lerp(surface, CorrectGreen, 0.14f), CorrectGreen, CorrectGreen)
+        TileLook.WRONG -> Triple(lerp(surface, UckoRed, 0.12f), UckoRed, UckoRed)
     }
     Box(
         modifier
             .background(background, shape)
-            .border(2.dp, border, shape)
+            .border(1.5.dp, border, shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 14.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
@@ -238,14 +239,14 @@ fun DragTask(
     }
 
     Column {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             task.categories.forEach { category ->
                 Column(
                     Modifier
                         .weight(1f)
                         .heightIn(min = 170.dp)
                         .onGloballyPositioned { boxBounds[category] = it.boundsInRoot() }
-                        .background(lerp(Color.White, color, 0.08f), RoundedCornerShape(16.dp))
+                        .background(lerp(MaterialTheme.colorScheme.surface, color, 0.08f), RoundedCornerShape(16.dp))
                         .drawBehind {
                             drawRoundRect(
                                 color = color,
@@ -260,8 +261,10 @@ fun DragTask(
                 ) {
                     Text(category, color = color, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     task.items.indices.filter { placed[it] == category }.forEach { item ->
+                        // V škatli ploščica zasede vso širino škatle, da se daljše besedilo lepo prelomi.
                         DraggableTile(task.items[item], lookFor(item), color, enabled = !checked, boxBounds = boxBounds,
-                            onTap = { place(item, null) }, onDrop = { target -> place(item, target) })
+                            onTap = { place(item, null) }, onDrop = { target -> place(item, target) },
+                            modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -271,13 +274,17 @@ fun DragTask(
         if (pool.isNotEmpty()) {
             Text("Povleci:", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
             Spacer(Modifier.height(8.dp))
-            pool.chunked(3).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
-                    row.forEach { item ->
-                        DraggableTile(task.items[item], lookFor(item), color, enabled = !checked, boxBounds = boxBounds,
-                            onTap = { selectedItem = if (selectedItem == item) null else item },
-                            onDrop = { target -> if (target != null) place(item, target) })
-                    }
+            // Ploščice se prelivajo v novo vrsto glede na dolžino besedila (prej vedno 3 v vrsti,
+            // zato so se pri daljših povedih zadnje stisnile ob desni rob na širino ene črke).
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                pool.forEach { item ->
+                    DraggableTile(task.items[item], lookFor(item), color, enabled = !checked, boxBounds = boxBounds,
+                        onTap = { selectedItem = if (selectedItem == item) null else item },
+                        onDrop = { target -> if (target != null) place(item, target) })
                 }
             }
         }
@@ -294,6 +301,7 @@ private fun DraggableTile(
     boxBounds: Map<String, Rect>,
     onTap: () -> Unit,
     onDrop: (String?) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     // Najnovejša onDrop (sicer bi gesta uporabila staro stanje odgovora).
     val currentOnDrop by rememberUpdatedState(onDrop)
@@ -305,7 +313,7 @@ private fun DraggableTile(
         look = look,
         color = color,
         onClick = if (enabled) onTap else null,
-        modifier = Modifier
+        modifier = modifier
             .onGloballyPositioned { origin = it.boundsInRoot() }
             .zIndex(if (dragging) 1f else 0f)
             .offset { IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }

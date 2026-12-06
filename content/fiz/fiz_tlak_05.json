@@ -1,0 +1,123 @@
+{
+  "id": "fiz_tlak_05",
+  "subjectId": "fiz",
+  "chapterId": "fiz_tlak",
+  "order": 5,
+  "title": "Vzgon in Arhimedov zakon",
+  "boss": false,
+  "explanation": {
+    "title": "Tekočina telo potiska navzgor",
+    "steps": [
+      "Na telo v tekočini deluje vzgon – sila navzgor, ki je posledica večjega tlaka spodaj kot zgoraj.",
+      "Arhimedov zakon: vzgon je enak teži izpodrinjene tekočine, Fvz = ρₜ · g · V.",
+      "Telo plava, če je vzgon enak teži, preden je potopljeno do konca. Če je teža večja od največjega vzgona, potone."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_tlak_05_t1",
+      "type": "choice",
+      "prompt": "Kam kaže sila vzgona?",
+      "answers": [
+        "navzgor",
+        "navzdol",
+        "vodoravno"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spodaj je tlak večji kot zgoraj, zato rezultanta tlakov kaže navzgor.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_05_t2",
+      "type": "choice",
+      "prompt": "Kateremu je enak vzgon po Arhimedovem zakonu?",
+      "answers": [
+        "teži izpodrinjene tekočine",
+        "teži telesa",
+        "masi telesa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fvz = ρ tekočine · g · V potopljenega dela.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_05_t3",
+      "type": "choice",
+      "prompt": "Kamen s prostornino 2 dm³ je potopljen v vodo. Vzgon? (g = 10 m/s²)",
+      "answers": [
+        "20 N",
+        "2 N",
+        "200 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Izpodrine 2 L = 2 kg vode, kar tehta 20 N.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_05_t4",
+      "type": "choice",
+      "prompt": "Zakaj jeklena ladja plava?",
+      "answers": [
+        "njena povprečna gostota (z zrakom) je manjša od vode",
+        "jeklo je lažje od vode",
+        "ker se premika"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ladja izpodrine veliko vode, zato je vzgon dovolj velik.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_05_t5",
+      "type": "choice",
+      "prompt": "Kje lažje plavaš: v morju ali v jezeru?",
+      "answers": [
+        "v morju",
+        "v jezeru",
+        "enako"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Morska voda ima večjo gostoto (≈ 1030 kg/m³), zato je vzgon večji.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_05_t6",
+      "type": "choice",
+      "prompt": "Kamen v zraku tehta 30 N, v vodi pa 20 N. Kolikšen je vzgon?",
+      "answers": [
+        "10 N",
+        "50 N",
+        "20 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vzgon je razlika: 30 − 20 = 10 N.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_05_t7",
+      "type": "choice",
+      "prompt": "Kolikšna je prostornina tega kamna? (ρ vode = 1000 kg/m³, g = 10 m/s²)",
+      "answers": [
+        "1 dm³",
+        "10 dm³",
+        "0,1 dm³"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "V = Fvz / (ρ g) = 10 / 10 000 = 0,001 m³ = 1 dm³.",
+      "difficulty": 3
+    }
+  ]
+}

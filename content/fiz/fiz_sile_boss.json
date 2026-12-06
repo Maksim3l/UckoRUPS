@@ -1,0 +1,31 @@
+{
+  "id": "fiz_sile_boss",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 7,
+  "title": "Baron Vztrajnost",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Barona Vztrajnost!",
+      "config": {
+        "bossName": "Baron Vztrajnost",
+        "bossIcon": "🪨",
+        "seconds": "30",
+        "questions": "Katera je enota za silo?|Sila je …|Teža telesa z maso 8 kg (g = 10 m/s²)?|Sili 40 N desno in 15 N levo. Rezultanta?|Pravokotni sili 9 N in 12 N. Rezultanta?|Rezultanta je 0 N. Telo …|Mera za vztrajnost je …|3 kg, rezultanta 12 N. Pospešek?|Kolikšna sila da 1200 kg pospešek 3 m/s²?|Potisneš voziček s 30 N. Voziček tebe …|Teža 500 N, koeficient trenja 0,2. Trenje?|Zakaj raketa leti v vesolju?",
+        "options": "newton;kilogram;joule|vektor;skalar;enota|80 N;8 N;0,8 N|25 N desno;55 N desno;25 N levo|15 N;21 N;3 N|miruje ali se giblje enakomerno;pospešuje;se vedno ustavi|masa;hitrost;teža|4 m/s²;36 m/s²;0,25 m/s²|3600 N;400 N;1203 N|s 30 N nazaj;z 0 N;s 60 N|100 N;500 N;2500 N|akcija in reakcija plinov;odriva se od zraka;zaradi vzgona",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "N = kg · m/s².|Ima velikost, smer in prijemališče.|Fg = m · g.|40 − 15 = 25 N.|√(81 + 144) = 15 N.|1. Newtonov zakon.|Večja masa, večja vztrajnost.|a = F / m.|F = m · a.|Akcija = reakcija.|0,2 · 500 = 100 N.|3. Newtonov zakon."
+      },
+      "explanation": "Boss level iz poglavja Sile in Newtonovi zakoni.",
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "nar_atom_02",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 2,
+  "title": "Vrstno in masno število, izotopi",
+  "boss": false,
+  "explanation": {
+    "title": "Z, A in izotopi",
+    "steps": [
+      "Vrstno število Z je število protonov v jedru. Določa element: vsi atomi z Z = 6 so ogljik.",
+      "Masno število A je vsota protonov in nevtronov: A = Z + N. Atom ²³Na ima Z = 11, torej 23 − 11 = 12 nevtronov.",
+      "Izotopi so atomi istega elementa z različnim številom nevtronov, npr. ¹²C in ¹⁴C. Kemijsko se obnašajo enako, razlikujejo se v masi."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_02_t1",
+      "type": "choice",
+      "prompt": "Kaj določa, za kateri element gre?",
+      "answers": [
+        "Število protonov",
+        "Število nevtronov",
+        "Masno število"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vrstno število (število protonov) je 'osebna izkaznica' elementa.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_02_t2",
+      "type": "choice",
+      "prompt": "Koliko nevtronov ima atom ²⁷Al (Z = 13)?",
+      "answers": [
+        "14",
+        "13",
+        "27"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "N = A − Z = 27 − 13 = 14.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_02_t3",
+      "type": "choice",
+      "prompt": "Atom ima 17 protonov in 20 nevtronov. Kakšno je njegovo masno število?",
+      "answers": [
+        "37",
+        "20",
+        "3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A = Z + N = 17 + 20 = 37. To je izotop ³⁷Cl.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_02_t4",
+      "type": "match",
+      "prompt": "Poveži atom s številom nevtronov.",
+      "pairs": [
+        {
+          "left": "¹H (Z = 1)",
+          "right": "0"
+        },
+        {
+          "left": "¹²C (Z = 6)",
+          "right": "6"
+        },
+        {
+          "left": "¹⁴N (Z = 7)",
+          "right": "7"
+        },
+        {
+          "left": "²³Na (Z = 11)",
+          "right": "12"
+        }
+      ],
+      "explanation": "Vedno računamo N = A − Z. Navadni vodik ¹H nima nobenega nevtrona.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_02_t5",
+      "type": "choice",
+      "prompt": "Kateri par sta izotopa?",
+      "answers": [
+        "³⁵Cl in ³⁷Cl",
+        "⁴⁰Ar in ⁴⁰Ca",
+        "¹⁴C in ¹⁴N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Izotopa imata enako število protonov (isti element) in različno masno število. ⁴⁰Ar in ⁴⁰Ca sta različna elementa.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_02_t6",
+      "type": "drag",
+      "prompt": "Kaj je pri izotopih istega elementa enako in kaj različno?",
+      "categories": [
+        "Enako",
+        "Različno"
+      ],
+      "items": [
+        {
+          "text": "število protonov",
+          "category": "Enako"
+        },
+        {
+          "text": "vrstno število",
+          "category": "Enako"
+        },
+        {
+          "text": "kemijske lastnosti",
+          "category": "Enako"
+        },
+        {
+          "text": "število nevtronov",
+          "category": "Različno"
+        },
+        {
+          "text": "masno število",
+          "category": "Različno"
+        },
+        {
+          "text": "masa atoma",
+          "category": "Različno"
+        }
+      ],
+      "explanation": "Izotopi se razlikujejo samo v številu nevtronov, zato tudi v masi.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_02_t7",
+      "type": "choice",
+      "prompt": "Ogljik-14 (¹⁴C) ima 6 protonov. Koliko nevtronov ima?",
+      "answers": [
+        "8",
+        "6",
+        "14"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "N = 14 − 6 = 8. Ta izotop uporabljamo za določanje starosti najdb (radiokarbonsko datiranje).",
+      "difficulty": 2
+    }
+  ]
+}

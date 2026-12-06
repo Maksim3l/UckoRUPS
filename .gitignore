@@ -15,3 +15,6 @@
 local.properties
 
 .idea/
+
+# Firebase ključi - vsak ima svojo kopijo, se ne commita
+/app/google-services.json

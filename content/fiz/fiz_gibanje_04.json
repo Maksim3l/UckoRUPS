@@ -1,0 +1,133 @@
+{
+  "id": "fiz_gibanje_04",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 4,
+  "title": "Grafi gibanja",
+  "boss": false,
+  "explanation": {
+    "title": "Iz grafa preberemo gibanje",
+    "steps": [
+      "Na grafu s(t) je enakomerno gibanje premica. Bolj ko je strma, večja je hitrost. Vodoravna črta pomeni mirovanje.",
+      "Na grafu v(t) je enakomerno gibanje vodoravna črta, enakomerno pospešeno pa naraščajoča premica. Strmina je pospešek.",
+      "Ploščina pod grafom v(t) je opravljena pot."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_04_t1",
+      "type": "choice",
+      "prompt": "Na grafu s(t) je vodoravna črta. Kaj počne telo?",
+      "answers": [
+        "miruje",
+        "giblje se enakomerno",
+        "pospešuje"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pot se s časom ne spreminja, torej telo stoji.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_04_t2",
+      "type": "choice",
+      "prompt": "Na grafu v(t) je vodoravna črta pri 10 m/s. Kakšno je gibanje?",
+      "answers": [
+        "enakomerno",
+        "pospešeno",
+        "mirovanje"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Hitrost je ves čas 10 m/s, torej stalna.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_04_t3",
+      "type": "choice",
+      "prompt": "Kaj pomeni strmina grafa v(t)?",
+      "answers": [
+        "pospešek",
+        "pot",
+        "čas"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Strmina je Δv / Δt, kar je ravno pospešek.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_04_t4",
+      "type": "choice",
+      "prompt": "Kaj pomeni ploščina pod grafom v(t)?",
+      "answers": [
+        "opravljeno pot",
+        "pospešek",
+        "maso telesa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pri stalni hitrosti je ploščina pravokotnika v · t = s.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_04_t5",
+      "type": "match",
+      "prompt": "Poveži graf z gibanjem.",
+      "pairs": [
+        {
+          "left": "s(t): naraščajoča premica",
+          "right": "enakomerno gibanje"
+        },
+        {
+          "left": "v(t): naraščajoča premica",
+          "right": "enakomerno pospešeno"
+        },
+        {
+          "left": "v(t): črta na 0",
+          "right": "mirovanje"
+        },
+        {
+          "left": "s(t): parabola",
+          "right": "pospešeno gibanje"
+        }
+      ],
+      "explanation": "Pri pospešenem gibanju je s(t) parabola, ker velja s = ½at².",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_04_t6",
+      "type": "choice",
+      "prompt": "Graf v(t) gre od 0 do 20 m/s v 10 s. Kolikšno pot je telo opravilo?",
+      "answers": [
+        "100 m",
+        "200 m",
+        "2 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ploščina trikotnika: ½ · 10 s · 20 m/s = 100 m.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_04_t7",
+      "type": "choice",
+      "prompt": "Dve premici na grafu s(t): A je bolj strma kot B. Kaj velja?",
+      "answers": [
+        "A ima večjo hitrost",
+        "B ima večjo hitrost",
+        "imata enako hitrost"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Strmina grafa s(t) je hitrost.",
+      "difficulty": 2
+    }
+  ]
+}

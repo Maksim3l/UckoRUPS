@@ -21,20 +21,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import si.uckoquiz.app.ui.theme.LockedGrey
-import si.uckoquiz.app.ui.theme.TextDark
-import si.uckoquiz.app.ui.theme.UckoOrange
+import si.uckoquiz.app.ui.theme.CorrectTone
 import si.uckoquiz.app.ui.theme.UckoRed
 
 // za gumb PREVERI in pravilni odgovor
-val CorrectGreen = Color(0xFF58CC02)
+val CorrectGreen = CorrectTone
 
-/** Velik zaobljen gumb (NAPREJ, PREVERI, ZAČNI). */
+/** Glavni gumb (Naprej, Preveri, Začni). Privzeto v glavni barvi teme; brez senc in brez velikih črk. */
 @Composable
 fun UckoButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    color: Color = UckoOrange,
+    color: Color = MaterialTheme.colorScheme.primary,
     enabled: Boolean = true,
 ) {
     Button(
@@ -48,9 +47,9 @@ fun UckoButton(
             disabledContainerColor = LockedGrey,
             disabledContentColor = Color.White,
         ),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 3.dp, pressedElevation = 0.dp),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp),
     ) {
-        Text(text.uppercase(), style = MaterialTheme.typography.labelLarge)
+        Text(text, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -62,7 +61,7 @@ fun OptionCard(
     state: OptionState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    selectedColor: Color = UckoOrange,
+    selectedColor: Color = MaterialTheme.colorScheme.primary,
     content: @Composable () -> Unit,
 ) {
     val background: Color
@@ -71,22 +70,22 @@ fun OptionCard(
     when (state) {
         OptionState.DEFAULT -> {
             background = MaterialTheme.colorScheme.surface
-            border = Color(0xFFE0E0E0)
+            border = MaterialTheme.colorScheme.outline
             textColor = MaterialTheme.colorScheme.onSurface
         }
         OptionState.SELECTED -> {
             // Figma: oranžna pri nalogah, modra pri izbiri dnevnega cilja
-            background = lerp(Color.White, selectedColor, 0.12f)
+            background = lerp(MaterialTheme.colorScheme.surface, selectedColor, 0.12f)
             border = selectedColor
-            textColor = if (selectedColor == UckoOrange) TextDark else selectedColor
+            textColor = MaterialTheme.colorScheme.onSurface
         }
         OptionState.CORRECT -> {
-            background = Color(0xFFDDF7C8)
-            border = CorrectGreen
-            textColor = Color(0xFF3A8A00)
+            background = lerp(MaterialTheme.colorScheme.surface, CorrectTone, 0.14f)
+            border = CorrectTone
+            textColor = CorrectTone
         }
         OptionState.WRONG -> {
-            background = Color(0xFFFFE0E0)
+            background = lerp(MaterialTheme.colorScheme.surface, UckoRed, 0.12f)
             border = UckoRed
             textColor = UckoRed
         }
@@ -95,7 +94,7 @@ fun OptionCard(
         modifier = modifier
             .clip(MaterialTheme.shapes.medium)
             .background(background)
-            .border(2.dp, border, MaterialTheme.shapes.medium)
+            .border(1.5.dp, border, MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
             .padding(16.dp),
         contentAlignment = Alignment.Center,

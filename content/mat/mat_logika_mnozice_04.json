@@ -1,0 +1,155 @@
+{
+  "id": "mat_logika_mnozice_04",
+  "subjectId": "mat",
+  "chapterId": "mat_logika_mnozice",
+  "order": 5,
+  "title": "Množice in operacije",
+  "boss": false,
+  "explanation": {
+    "title": "Množice in operacije",
+    "steps": [
+      "Množica je zbirka različnih elementov, npr. A = {1, 2, 3}. Zapis a ∈ A pomeni 'a je element množice A'.",
+      "Unija A ∪ B vsebuje elemente, ki so v A ali v B. Presek A ∩ B vsebuje elemente, ki so v A in v B.",
+      "Razlika A \\ B vsebuje elemente A, ki niso v B. Zapis A ⊆ B pomeni, da je vsak element A tudi element B."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_logika_mnozice_04_t1",
+      "type": "choice",
+      "prompt": "A = {1, 2, 3, 4}, B = {3, 4, 5}. Kaj je A ∪ B?",
+      "answers": [
+        "{1, 2, 3, 4, 5}",
+        "{3, 4}",
+        "{1, 2}"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Unija vsebuje vse elemente obeh množic (vsakega enkrat).",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_04_t2",
+      "type": "choice",
+      "prompt": "A = {1, 2, 3, 4}, B = {3, 4, 5}. Kaj je A ∩ B?",
+      "answers": [
+        "{3, 4}",
+        "{1, 2, 3, 4, 5}",
+        "{5}"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Presek vsebuje samo skupne elemente: 3 in 4.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_04_t3",
+      "type": "choice",
+      "prompt": "A = {1, 2, 3, 4}, B = {3, 4, 5}. Kaj je A \\ B?",
+      "answers": [
+        "{1, 2}",
+        "{5}",
+        "{3, 4}"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Iz A odstranimo elemente, ki so tudi v B (3 in 4).",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_04_t4",
+      "type": "match",
+      "prompt": "C = {a, b, c}, D = {b, c, d, e}. Poveži operacijo z rezultatom.",
+      "pairs": [
+        {
+          "left": "C ∪ D",
+          "right": "{a, b, c, d, e}"
+        },
+        {
+          "left": "C ∩ D",
+          "right": "{b, c}"
+        },
+        {
+          "left": "C \\ D",
+          "right": "{a}"
+        },
+        {
+          "left": "D \\ C",
+          "right": "{d, e}"
+        }
+      ],
+      "explanation": "Razlika ni zamenljiva: C \\ D in D \\ C sta različni množici.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_04_t5",
+      "type": "drag",
+      "prompt": "M = {2, 4, 6, 8}. Razvrsti števila.",
+      "categories": [
+        "Je element M",
+        "Ni element M"
+      ],
+      "items": [
+        {
+          "text": "4",
+          "category": "Je element M"
+        },
+        {
+          "text": "5",
+          "category": "Ni element M"
+        },
+        {
+          "text": "8",
+          "category": "Je element M"
+        },
+        {
+          "text": "1",
+          "category": "Ni element M"
+        },
+        {
+          "text": "6",
+          "category": "Je element M"
+        },
+        {
+          "text": "10",
+          "category": "Ni element M"
+        }
+      ],
+      "explanation": "M vsebuje samo števila 2, 4, 6 in 8.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_04_t6",
+      "type": "choice",
+      "prompt": "A = {1, 2}, B = {1, 2, 3}. Katera trditev je resnična?",
+      "answers": [
+        "A ⊆ B",
+        "B ⊆ A",
+        "A = B"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vsak element A (1 in 2) je tudi v B, zato je A podmnožica B.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_04_t7",
+      "type": "choice",
+      "prompt": "A ima 5 elementov, B ima 4 elemente, A ∩ B pa 2. Koliko elementov ima A ∪ B?",
+      "answers": [
+        "7",
+        "9",
+        "11"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "|A ∪ B| = |A| + |B| − |A ∩ B| = 5 + 4 − 2 = 7. Skupna elementa bi sicer šteli dvakrat.",
+      "difficulty": 3
+    }
+  ]
+}

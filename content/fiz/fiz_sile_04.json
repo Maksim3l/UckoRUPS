@@ -1,0 +1,133 @@
+{
+  "id": "fiz_sile_04",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 4,
+  "title": "2. Newtonov zakon",
+  "boss": false,
+  "explanation": {
+    "title": "F = m · a",
+    "steps": [
+      "Rezultanta sil na telo je enaka zmnožku mase in pospeška: F = m · a.",
+      "Večja sila da večji pospešek; pri isti sili ima težje telo manjši pospešek.",
+      "1 N = 1 kg · m/s². Teža je posebni primer: Fg = m · g."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_04_t1",
+      "type": "choice",
+      "prompt": "Na telo z maso 2 kg deluje rezultanta 10 N. Pospešek?",
+      "answers": [
+        "5 m/s²",
+        "20 m/s²",
+        "0,2 m/s²"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "a = F / m = 10 N / 2 kg = 5 m/s².",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_04_t2",
+      "type": "choice",
+      "prompt": "Kolikšna sila da avtu z maso 1000 kg pospešek 2 m/s²?",
+      "answers": [
+        "2000 N",
+        "500 N",
+        "1002 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "F = m · a = 1000 · 2 = 2000 N.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_04_t3",
+      "type": "choice",
+      "prompt": "Isto silo uporabimo na dvakrat težjem telesu. Pospešek je …",
+      "answers": [
+        "polovičen",
+        "dvakraten",
+        "enak"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "a = F / m: če m podvojimo, se a razpolovi.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_04_t4",
+      "type": "match",
+      "prompt": "Poveži količino z enačbo.",
+      "pairs": [
+        {
+          "left": "sila",
+          "right": "F = m · a"
+        },
+        {
+          "left": "pospešek",
+          "right": "a = F / m"
+        },
+        {
+          "left": "masa",
+          "right": "m = F / a"
+        },
+        {
+          "left": "teža",
+          "right": "Fg = m · g"
+        }
+      ],
+      "explanation": "Vse sledi iz 2. Newtonovega zakona.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_04_t5",
+      "type": "choice",
+      "prompt": "Na voziček z maso 4 kg vlečemo z 20 N, trenje je 8 N. Pospešek?",
+      "answers": [
+        "3 m/s²",
+        "5 m/s²",
+        "7 m/s²"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rezultanta je 20 − 8 = 12 N, a = 12 / 4 = 3 m/s².",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_04_t6",
+      "type": "choice",
+      "prompt": "Dvigalo z maso 500 kg dvigamo s silo 6000 N. Kolikšen je pospešek? (g = 10 m/s²)",
+      "answers": [
+        "2 m/s² gor",
+        "12 m/s² gor",
+        "0 m/s²"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Teža je 5000 N, rezultanta 1000 N gor, a = 1000 / 500 = 2 m/s².",
+      "difficulty": 3
+    },
+    {
+      "id": "fiz_sile_04_t7",
+      "type": "choice",
+      "prompt": "Kaj pomeni 1 N?",
+      "answers": [
+        "sila, ki 1 kg da pospešek 1 m/s²",
+        "teža 1 kg",
+        "sila, ki 1 g dvigne za 1 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 N = 1 kg · m/s². Teža 1 kg je približno 10 N.",
+      "difficulty": 1
+    }
+  ]
+}

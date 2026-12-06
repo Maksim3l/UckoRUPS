@@ -52,8 +52,11 @@ import si.uckoquiz.app.domain.UserProfile
 import si.uckoquiz.app.ui.components.UckoIcon
 import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.components.UckoMascot
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.ui.sample.SampleContent
+import si.uckoquiz.app.ui.settings.LocalAppSettings
 import si.uckoquiz.app.ui.theme.LockedGrey
+import si.uckoquiz.app.ui.theme.UckoHighSchool
 import si.uckoquiz.app.ui.theme.UckoGold
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
@@ -64,7 +67,6 @@ import si.uckoquiz.app.ui.theme.subjectColor
 private val ZIGZAG = listOf(0, 40, 70, 40, 0, -40, -70, -40)
 
 private val StarText = Color(0xFFD99A00)
-private val PillGrey = Color(0xFFF0F0F0)
 private val NodeSize = 64.dp
 private val BossSize = 80.dp
 private val SideSlot = 64.dp
@@ -80,19 +82,21 @@ fun HomeRoute(
     onSelectSubject: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
     onOpenRepeat: (AdaptiveRules.RepeatSession) -> Unit = {},
+    onStartExam: (String) -> Unit = {},
 ) {
 
     val subjects by produceState(initialValue = emptyList<Subject>(), repository) {
         value = runCatching { repository.getSubjects() }.getOrDefault(emptyList())
     }
-    val data by produceState<HomeData?>(initialValue = null, repository, subjectId) {
+    val unlockAll = LocalAppSettings.current.devUnlockAll
+    val data by produceState<HomeData?>(initialValue = null, repository, subjectId, unlockAll) {
         value = null
         value = runCatching {
             val chapters = repository.getChapters(subjectId)
             val lessons = chapters.associate { it.id to repository.getLessons(it.id) }
             val progress = repository.getProgress()
             HomeData(
-                sections = buildPath(chapters, lessons, progress),
+                sections = buildPath(chapters, lessons, progress, unlockAll),
                 repeat = AdaptiveRules.repeatSession(subjectId, lessons.values.flatten(), progress),
             )
         }.getOrDefault(HomeData(emptyList(), null))
@@ -107,6 +111,7 @@ fun HomeRoute(
         onOpenLesson = onOpenLesson,
         repeat = data?.repeat,
         onOpenRepeat = onOpenRepeat,
+        onStartExam = { onStartExam(subjectId) },
     )
 }
 
@@ -120,11 +125,16 @@ fun HomeScreen(
     onOpenLesson: (String) -> Unit,
     repeat: AdaptiveRules.RepeatSession? = null,
     onOpenRepeat: (AdaptiveRules.RepeatSession) -> Unit = {},
+    onStartExam: () -> Unit = {},
 ) {
     val color = subjectColor(selectedSubjectId)
     Column(Modifier.fillMaxSize()) {
         StatsBar(profile)
-        SubjectPicker(subjects, selectedSubjectId, onSelectSubject)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SubjectPicker(subjects, selectedSubjectId, onSelectSubject)
+            Spacer(Modifier.weight(1f))
+            if (!sections.isNullOrEmpty()) ExamButton(color, onStartExam)
+        }
         if (repeat != null) RepeatCard(repeat.lesson.tasks.size, color) { onOpenRepeat(repeat) }
         when {
             sections == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -206,15 +216,15 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
         Row(
             Modifier
                 .clip(RoundedCornerShape(50))
-                .background(PillGrey)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .clickable { expanded = true }
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(10.dp).clip(CircleShape).background(subjectColor(selectedId)))
             Spacer(Modifier.width(8.dp))
-            Text(selectedName, fontWeight = FontWeight.Bold, color = Color(0xFF1F2933))
-            Text("  ▾", color = Color(0xFF1F2933))
+            Text(selectedName, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            Text("  ▾", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             subjects.forEach { subject ->
@@ -228,6 +238,25 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
                 )
             }
         }
+    }
+}
+
+/** Gumb "Priprava na test": mešan test iz vseh poglavij izbranega predmeta z oceno 1–5. */
+@Composable
+private fun ExamButton(color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(50))
+            .border(1.5.dp, color, RoundedCornerShape(50))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .semantics(mergeDescendants = true) { contentDescription = "Priprava na test" },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("📝", fontSize = 14.sp)
+        Spacer(Modifier.width(6.dp))
+        Text("Priprava na test", fontWeight = FontWeight.SemiBold, color = color)
     }
 }
 
@@ -253,6 +282,10 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
         val current = rows.indexOfFirst { it is PathRow.Node && it.node.state == NodeState.CURRENT }
         if (current > 0) listState.scrollToItem(current - 1)
     }
+    // Učko in "ZAČNI" samo pri prvi lekciji na vrsti (v razvijalskem načinu je odklenjenih več hkrati).
+    val highlightedId = remember(rows) {
+        rows.firstNotNullOfOrNull { row -> (row as? PathRow.Node)?.node?.takeIf { it.state == NodeState.CURRENT }?.lessonId }
+    }
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
@@ -265,11 +298,12 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
             }
         }) { row ->
             when (row) {
-                is PathRow.Header -> ChapterHeader(row.number, row.chapter.title, color)
+                is PathRow.Header -> ChapterHeader(row.number, row.chapter.title, color, row.chapter.highSchool)
                 is PathRow.Node -> PathNodeItem(
                     node = row.node,
                     offsetDp = ZIGZAG[row.position % ZIGZAG.size],
                     color = color,
+                    highlighted = row.node.lessonId == highlightedId,
                     onClick = { onOpenLesson(row.node.lessonId) },
                 )
             }
@@ -278,22 +312,39 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
 }
 
 @Composable
-private fun ChapterHeader(number: Int, title: String, color: Color) {
+private fun ChapterHeader(number: Int, title: String, color: Color, highSchool: Boolean = false) {
+    val background = if (highSchool) UckoHighSchool else color
     Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .clip(MaterialTheme.shapes.medium)
-            .background(color)
+            .background(background)
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
+        if (highSchool) {
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Color.White.copy(alpha = 0.22f))
+                    .padding(horizontal = 10.dp, vertical = 3.dp)
+            ) {
+                Text(
+                    "SREDNJA ŠOLA",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+        }
         Text("POGLAVJE $number", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelSmall)
         Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge)
     }
 }
 
 @Composable
-private fun PathNodeItem(node: PathNode, offsetDp: Int, color: Color, onClick: () -> Unit) {
+private fun PathNodeItem(node: PathNode, offsetDp: Int, color: Color, highlighted: Boolean = true, onClick: () -> Unit) {
     val fill = when (node.state) {
         NodeState.LOCKED -> LockedGrey
         NodeState.CURRENT -> color
@@ -313,12 +364,12 @@ private fun PathNodeItem(node: PathNode, offsetDp: Int, color: Color, onClick: (
         NodeState.CURRENT -> "na vrsti"
         NodeState.DONE -> "opravljeno, ${node.stars} od 3 zvezdic"
     }
-    val isCurrent = node.state == NodeState.CURRENT
+    val isCurrent = node.state == NodeState.CURRENT && highlighted
     // "ZAČNI" je na strani, ki je bližje sredini; Učko pa na nasprotni strani zaslona.
     val bubbleOnRight = offsetDp >= 0
 
     Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
-        if (isCurrent) {
+        if (isCurrent && mascotEnabled()) {
             UckoMascot(
                 Modifier
                     .align(if (bubbleOnRight) Alignment.CenterStart else Alignment.CenterEnd)
@@ -356,21 +407,21 @@ private fun StartBubble(color: Color) {
     Box(
         Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(Color.White)
-            .border(1.dp, Color(0xFFE0E0E0), RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(10.dp))
             .padding(horizontal = 10.dp, vertical = 6.dp)
     ) {
-        Text("ZAČNI", color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+        Text("Začni", color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
     }
 }
 
 @Composable
 private fun NodeCircle(fill: Color, icon: UckoIconType, size: Dp, enabled: Boolean, onClick: () -> Unit) {
-    Box(Modifier.size(width = size, height = size + 6.dp)) {
+    Box(Modifier.size(width = size, height = size + 3.dp)) {
         Box(
             Modifier
                 .size(size)
-                .offset(y = 6.dp)
+                .offset(y = 3.dp)
                 .clip(CircleShape)
                 .background(fill.darker())
         )

@@ -1,0 +1,31 @@
+{
+  "id": "nar_vezi_boss",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 7,
+  "title": "Baron Vez",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Barona Veza!",
+      "config": {
+        "bossName": "Baron Vez",
+        "bossIcon": "🔗",
+        "seconds": "25",
+        "questions": "Kakšna vez je v NaCl?|Kakšna vez je v molekuli H₂O?|Formula spojine iz Ca²⁺ in Cl⁻ je …|Formula aluminijevega oksida je …|Kako se imenuje Na₂CO₃?|Koliko pik ima Lewisov simbol dušika?|Kakšna vez je v molekuli O₂?|Kateri par atomov tvori ionsko vez?|Formula amonijevega sulfata je …|Kateri atom v vezi H–F močneje privlači elektronski par?|Zakaj talina ionske spojine prevaja tok?|Koliko elektronov sprejme atom žvepla (2, 8, 6) za oktet?",
+        "options": "ionska;kovalentna;vodikova|polarna kovalentna;ionska;nepolarna kovalentna|CaCl₂;CaCl;Ca₂Cl|Al₂O₃;AlO₃;Al₃O₂|natrijev karbonat;natrijev oksid;natrijev karbid|5;7;3|dvojna;enojna;trojna|K in F;C in H;N in O|(NH₄)₂SO₄;NH₄SO₄;NH₄(SO₄)₂|F;H;oba enako|Ioni se prosto gibljejo.;Ima proste protone.;Ker je trdna.|2;6;8",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "Natrij (kovina) odda elektron kloru (nekovina).|Kisik je bolj elektronegativen od vodika.|+2 potrebuje dva naboja −1.|2 · (+3) = 3 · (−2) po absolutni vrednosti.|CO₃²⁻ je karbonat.|Dušik je v 15. skupini in ima 5 valenčnih elektronov.|Kisik potrebuje 2 elektrona, zato 2 skupna para.|Kalij je kovina, fluor nekovina.|Dva NH₄⁺ (+2) izničita en SO₄²⁻ (−2).|Fluor je najbolj elektronegativen element.|Tok prevajajo gibljivi nabiti delci.|6 + 2 = 8."
+      },
+      "explanation": "Boss level iz poglavja Kemijske vezi.",
+      "difficulty": 3
+    }
+  ]
+}

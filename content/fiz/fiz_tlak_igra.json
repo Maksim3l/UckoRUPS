@@ -1,0 +1,67 @@
+{
+  "id": "fiz_tlak_igra",
+  "subjectId": "fiz",
+  "chapterId": "fiz_tlak",
+  "order": 6,
+  "title": "Plava ali potone",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "fiz_tlak_igra_t1",
+      "type": "game",
+      "game": "plava_potone",
+      "prompt": "Primerjaj gostoto predmeta z gostoto vode (1000 kg/m³).",
+      "config": {
+        "why": "Les (smreka) ima gostoto okoli 500 kg/m³, manj kot voda.|Železo ima gostoto 7900 kg/m³, skoraj 8-krat več kot voda.|Led ima gostoto okoli 920 kg/m³, zato plava – a 9/10 ga je pod gladino.|Aluminij ima gostoto 2700 kg/m³.|Jeklena ladja plava, ker je v njej veliko zraka – povprečna gostota je manjša od vode.|Olje ima gostoto okoli 900 kg/m³.|Zlato ima gostoto 19 300 kg/m³ – eno najgostejših kovin.|Pluta ima gostoto le okoli 200 kg/m³.|Steklo ima gostoto okoli 2500 kg/m³.|Svinec ima gostoto 11 300 kg/m³."
+      },
+      "explanation": "Mini igra iz poglavja Tlak in vzgon.",
+      "difficulty": 2,
+      "items": [
+        {
+          "text": "🪵 smrekov hlod",
+          "category": "plava"
+        },
+        {
+          "text": "🔩 železni vijak",
+          "category": "potone"
+        },
+        {
+          "text": "🧊 kocka ledu",
+          "category": "plava"
+        },
+        {
+          "text": "⚙️ aluminijast zobnik",
+          "category": "potone"
+        },
+        {
+          "text": "🚢 jeklena ladja",
+          "category": "plava"
+        },
+        {
+          "text": "🫒 kapljica olja",
+          "category": "plava"
+        },
+        {
+          "text": "🥇 zlati prstan",
+          "category": "potone"
+        },
+        {
+          "text": "🍾 plutovinast zamašek",
+          "category": "plava"
+        },
+        {
+          "text": "🔮 steklena krogla",
+          "category": "potone"
+        },
+        {
+          "text": "🎣 svinčena utež",
+          "category": "potone"
+        }
+      ]
+    }
+  ]
+}

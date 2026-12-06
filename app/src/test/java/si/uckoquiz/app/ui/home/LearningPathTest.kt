@@ -56,4 +56,10 @@ class LearningPathTest {
         assertEquals(listOf("a", "b", "c"), nodes.map { it.lessonId })
         assertEquals(listOf(NodeKind.LESSON, NodeKind.GAME, NodeKind.BOSS), nodes.map { it.kind })
     }
+
+    @Test
+    fun devUnlockAllOpensEveryLesson() {
+        val nodes = buildPath(chapters, lessons, mapOf("a" to LessonProgress(stars = 2)), unlockAll = true).flatMap { it.nodes }
+        assertEquals(listOf(DONE, CURRENT, CURRENT), nodes.map { it.state })
+    }
 }
