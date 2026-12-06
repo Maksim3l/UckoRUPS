@@ -1,0 +1,163 @@
+{
+  "id": "fiz_gibanje_01",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 1,
+  "title": "Fizikalne količine in enote",
+  "boss": false,
+  "explanation": {
+    "title": "Količina = število × enota",
+    "steps": [
+      "Fizikalna količina ima vedno število in enoto: s = 120 m. Brez enote rezultat nima pomena.",
+      "Osnovne enote SI: meter (m), kilogram (kg), sekunda (s), amper (A), kelvin (K), mol in kandela (cd). Iz njih sestavimo izpeljane enote, npr. m/s.",
+      "Predpone: k (kilo) = 10³, c (centi) = 10⁻², m (mili) = 10⁻³, µ (mikro) = 10⁻⁶, M (mega) = 10⁶."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_01_t1",
+      "type": "choice",
+      "prompt": "Katera je osnovna enota SI za maso?",
+      "answers": [
+        "kilogram",
+        "gram",
+        "newton"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Osnovna enota za maso je kilogram (kg) – edina osnovna enota s predpono.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_01_t2",
+      "type": "match",
+      "prompt": "Poveži predpono z vrednostjo.",
+      "pairs": [
+        {
+          "left": "k (kilo)",
+          "right": "10³"
+        },
+        {
+          "left": "c (centi)",
+          "right": "10⁻²"
+        },
+        {
+          "left": "m (mili)",
+          "right": "10⁻³"
+        },
+        {
+          "left": "M (mega)",
+          "right": "10⁶"
+        }
+      ],
+      "explanation": "Predpona pove, s čim pomnožimo enoto: 1 km = 10³ m, 1 mm = 10⁻³ m.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_01_t3",
+      "type": "choice",
+      "prompt": "Koliko metrov je 3,5 km?",
+      "answers": [
+        "3500 m",
+        "350 m",
+        "35 000 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 km = 1000 m, zato 3,5 · 1000 = 3500 m.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_01_t4",
+      "type": "drag",
+      "prompt": "Je enota osnovna ali izpeljana?",
+      "categories": [
+        "Osnovna",
+        "Izpeljana"
+      ],
+      "items": [
+        {
+          "text": "m",
+          "category": "Osnovna"
+        },
+        {
+          "text": "kg",
+          "category": "Osnovna"
+        },
+        {
+          "text": "s",
+          "category": "Osnovna"
+        },
+        {
+          "text": "K",
+          "category": "Osnovna"
+        },
+        {
+          "text": "m/s",
+          "category": "Izpeljana"
+        },
+        {
+          "text": "N",
+          "category": "Izpeljana"
+        },
+        {
+          "text": "Pa",
+          "category": "Izpeljana"
+        },
+        {
+          "text": "m³",
+          "category": "Izpeljana"
+        }
+      ],
+      "explanation": "Izpeljane enote sestavimo iz osnovnih: N = kg·m/s², Pa = N/m².",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_01_t5",
+      "type": "choice",
+      "prompt": "Koliko sekund je 2 h?",
+      "answers": [
+        "7200 s",
+        "120 s",
+        "3600 s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 h = 60 min = 3600 s, zato 2 h = 7200 s.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_01_t6",
+      "type": "choice",
+      "prompt": "Kako zapišemo 0,000 5 m z eksponentom?",
+      "answers": [
+        "5 · 10⁻⁴ m",
+        "5 · 10⁴ m",
+        "5 · 10⁻³ m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Decimalno vejico premaknemo za 4 mesta v desno, zato je eksponent −4.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_01_t7",
+      "type": "choice",
+      "prompt": "Koliko cm² je 1 m²?",
+      "answers": [
+        "10 000 cm²",
+        "100 cm²",
+        "1000 cm²"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 m = 100 cm, zato 1 m² = 100 cm · 100 cm = 10 000 cm². Pri ploščini kvadriramo tudi faktor!",
+      "difficulty": 2
+    }
+  ]
+}
