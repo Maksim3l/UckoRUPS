@@ -1,0 +1,155 @@
+{
+  "id": "nar_atom_05",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 5,
+  "title": "Ioni",
+  "boss": false,
+  "explanation": {
+    "title": "Kationi in anioni",
+    "steps": [
+      "Ion je delec z nabojem. Nastane, ko atom odda ali sprejme elektrone – število protonov ostane enako.",
+      "Kovine elektrone oddajajo, nastanejo kationi (pozitivni): Na → Na⁺ + e⁻. Nekovine elektrone sprejemajo, nastanejo anioni (negativni): Cl + e⁻ → Cl⁻.",
+      "Pri tem atomi dosežejo razporeditev žlahtnega plina (oktet): Na⁺ ima tako kot neon razporeditev 2, 8."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_05_t1",
+      "type": "choice",
+      "prompt": "Kaj nastane, ko atom odda elektron?",
+      "answers": [
+        "Kation",
+        "Anion",
+        "Izotop"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ko atom izgubi negativni elektron, prevladajo protoni in delec postane pozitiven – kation.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_05_t2",
+      "type": "choice",
+      "prompt": "Koliko elektronov ima ion Mg²⁺ (Z = 12)?",
+      "answers": [
+        "10",
+        "12",
+        "14"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Magnezij je oddal 2 elektrona: 12 − 2 = 10.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_05_t3",
+      "type": "choice",
+      "prompt": "Koliko elektronov ima ion O²⁻ (Z = 8)?",
+      "answers": [
+        "10",
+        "6",
+        "8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kisik je sprejel 2 elektrona: 8 + 2 = 10.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_05_t4",
+      "type": "match",
+      "prompt": "Poveži atom z ionom, ki ga najpogosteje tvori.",
+      "pairs": [
+        {
+          "left": "natrij",
+          "right": "Na⁺"
+        },
+        {
+          "left": "magnezij",
+          "right": "Mg²⁺"
+        },
+        {
+          "left": "klor",
+          "right": "Cl⁻"
+        },
+        {
+          "left": "kisik",
+          "right": "O²⁻"
+        }
+      ],
+      "explanation": "Naboj iona glavnih skupin lahko razberemo iz števila valenčnih elektronov: odda ali sprejme toliko, da doseže oktet.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_05_t5",
+      "type": "drag",
+      "prompt": "Razvrsti ione.",
+      "categories": [
+        "Kation",
+        "Anion"
+      ],
+      "items": [
+        {
+          "text": "Na⁺",
+          "category": "Kation"
+        },
+        {
+          "text": "Ca²⁺",
+          "category": "Kation"
+        },
+        {
+          "text": "Al³⁺",
+          "category": "Kation"
+        },
+        {
+          "text": "Cl⁻",
+          "category": "Anion"
+        },
+        {
+          "text": "S²⁻",
+          "category": "Anion"
+        },
+        {
+          "text": "F⁻",
+          "category": "Anion"
+        }
+      ],
+      "explanation": "Kationi imajo pozitiven naboj (kovine), anioni negativnega (nekovine).",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_05_t6",
+      "type": "choice",
+      "prompt": "Kateri ion ima enako razporeditev elektronov kot argon (2, 8, 8)?",
+      "answers": [
+        "Cl⁻",
+        "Na⁺",
+        "F⁻"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cl⁻ ima 17 + 1 = 18 elektronov, tako kot argon. Na⁺ in F⁻ imata po 10 elektronov, kot neon.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_05_t7",
+      "type": "choice",
+      "prompt": "Ion ima 16 protonov in 18 elektronov. Kateri ion je to?",
+      "answers": [
+        "S²⁻",
+        "S²⁺",
+        "Cl⁻"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "16 protonov je žveplo. Ima 2 elektrona več kot protonov, zato je naboj 2−.",
+      "difficulty": 3
+    }
+  ]
+}

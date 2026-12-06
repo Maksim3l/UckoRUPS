@@ -77,6 +77,7 @@ fun HomeRoute(
     subjectId: String,
     onSelectSubject: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
+    onStartExam: (String) -> Unit = {},
 ) {
 
     val subjects by produceState(initialValue = emptyList<Subject>(), repository) {
@@ -99,6 +100,7 @@ fun HomeRoute(
         onSelectSubject = onSelectSubject,
         sections = sections,
         onOpenLesson = onOpenLesson,
+        onStartExam = { onStartExam(subjectId) },
     )
 }
 
@@ -110,11 +112,16 @@ fun HomeScreen(
     onSelectSubject: (String) -> Unit,
     sections: List<PathSection>?,
     onOpenLesson: (String) -> Unit,
+    onStartExam: () -> Unit = {},
 ) {
     val color = subjectColor(selectedSubjectId)
     Column(Modifier.fillMaxSize()) {
         StatsBar(profile)
-        SubjectPicker(subjects, selectedSubjectId, onSelectSubject)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SubjectPicker(subjects, selectedSubjectId, onSelectSubject)
+            Spacer(Modifier.weight(1f))
+            if (!sections.isNullOrEmpty()) ExamButton(color, onStartExam)
+        }
         when {
             sections == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = color)
@@ -181,6 +188,25 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
                 )
             }
         }
+    }
+}
+
+/** Gumb "Priprava na test": mešan test iz vseh poglavij izbranega predmeta z oceno 1–5. */
+@Composable
+private fun ExamButton(color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(50))
+            .border(1.5.dp, color, RoundedCornerShape(50))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .semantics(mergeDescendants = true) { contentDescription = "Priprava na test" },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("📝", fontSize = 14.sp)
+        Spacer(Modifier.width(6.dp))
+        Text("Priprava na test", fontWeight = FontWeight.SemiBold, color = color)
     }
 }
 

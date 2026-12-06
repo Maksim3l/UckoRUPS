@@ -1,0 +1,163 @@
+{
+  "id": "fiz_sile_01",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 1,
+  "title": "Sila in njene lastnosti",
+  "boss": false,
+  "explanation": {
+    "title": "Sila je vektor",
+    "steps": [
+      "Sila telo pospeši, upočasni, mu spremeni smer ali ga deformira. Enota je newton (N).",
+      "Sila je vektor: ima velikost, smer in prijemališče. Rišemo jo s puščico.",
+      "Silo merimo z vzmetno tehtnico (silomerom). Teža telesa z maso 1 kg je na Zemlji približno 10 N."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_01_t1",
+      "type": "choice",
+      "prompt": "Katera je enota za silo?",
+      "answers": [
+        "newton (N)",
+        "kilogram (kg)",
+        "pascal (Pa)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 N je sila, ki telesu z maso 1 kg da pospešek 1 m/s².",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_01_t2",
+      "type": "choice",
+      "prompt": "Kaj vse določa silo?",
+      "answers": [
+        "velikost, smer in prijemališče",
+        "samo velikost",
+        "masa in hitrost"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sila je vektor, zato ni dovolj samo število.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_01_t3",
+      "type": "choice",
+      "prompt": "Kolikšna je teža telesa z maso 5 kg? (g = 10 m/s²)",
+      "answers": [
+        "50 N",
+        "5 N",
+        "0,5 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fg = m · g = 5 kg · 10 m/s² = 50 N.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_01_t4",
+      "type": "drag",
+      "prompt": "Je to sila ali kaj drugega?",
+      "categories": [
+        "Sila",
+        "Ni sila"
+      ],
+      "items": [
+        {
+          "text": "teža",
+          "category": "Sila"
+        },
+        {
+          "text": "trenje",
+          "category": "Sila"
+        },
+        {
+          "text": "sila vzmeti",
+          "category": "Sila"
+        },
+        {
+          "text": "vzgon",
+          "category": "Sila"
+        },
+        {
+          "text": "masa",
+          "category": "Ni sila"
+        },
+        {
+          "text": "hitrost",
+          "category": "Ni sila"
+        },
+        {
+          "text": "prostornina",
+          "category": "Ni sila"
+        },
+        {
+          "text": "gostota",
+          "category": "Ni sila"
+        }
+      ],
+      "explanation": "Sile merimo v N. Masa (kg) in hitrost (m/s) nista sili.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_01_t5",
+      "type": "choice",
+      "prompt": "S čim merimo silo?",
+      "answers": [
+        "s silomerom (vzmetno tehtnico)",
+        "s termometrom",
+        "z barometrom"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Raztezek vzmeti je sorazmeren s silo.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_01_t6",
+      "type": "match",
+      "prompt": "Poveži silo z opisom.",
+      "pairs": [
+        {
+          "left": "teža",
+          "right": "privlak Zemlje"
+        },
+        {
+          "left": "trenje",
+          "right": "zavira drsenje"
+        },
+        {
+          "left": "sila podlage",
+          "right": "deluje pravokotno na podlago"
+        },
+        {
+          "left": "upor",
+          "right": "deluje v tekočini ali zraku"
+        }
+      ],
+      "explanation": "Vsaka sila ima svoj izvor in smer.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_01_t7",
+      "type": "choice",
+      "prompt": "Masa astronavta je 70 kg. Kolikšna je na Luni (g = 1,6 m/s²)?",
+      "answers": [
+        "70 kg",
+        "112 kg",
+        "11,2 kg"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Masa se ne spremeni. Spremeni se teža: na Luni je 70 · 1,6 = 112 N.",
+      "difficulty": 2
+    }
+  ]
+}

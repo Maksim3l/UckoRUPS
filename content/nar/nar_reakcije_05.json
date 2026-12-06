@@ -1,0 +1,129 @@
+{
+  "id": "nar_reakcije_05",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 5,
+  "title": "Računanje z enačbami",
+  "boss": false,
+  "explanation": {
+    "title": "Koliko produkta nastane?",
+    "steps": [
+      "Koeficienti v urejeni enačbi povedo razmerje množin: 2 H₂ + O₂ → 2 H₂O pomeni 2 mol H₂ + 1 mol O₂ → 2 mol H₂O.",
+      "Postopek: masa → množina (n = m / M) → razmerje iz enačbe → množina produkta → masa (m = n · M).",
+      "Primer: iz 4 g H₂ je n = 4 g : 2 g/mol = 2 mol, zato nastaneta 2 mol H₂O, kar je 2 mol · 18 g/mol = 36 g vode."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_05_t1",
+      "type": "choice",
+      "prompt": "2 H₂ + O₂ → 2 H₂O. Koliko molov O₂ potrebujemo za 4 mol H₂?",
+      "answers": [
+        "2 mol",
+        "4 mol",
+        "1 mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Razmerje H₂ : O₂ je 2 : 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_05_t2",
+      "type": "choice",
+      "prompt": "N₂ + 3 H₂ → 2 NH₃. Koliko molov NH₃ nastane iz 3 mol H₂?",
+      "answers": [
+        "2 mol",
+        "3 mol",
+        "6 mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Razmerje H₂ : NH₃ je 3 : 2.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_05_t3",
+      "type": "choice",
+      "prompt": "Koliko molov je 8 g kisika O₂ (M = 32 g/mol)?",
+      "answers": [
+        "0,25 mol",
+        "4 mol",
+        "0,5 mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "n = 8 g : 32 g/mol = 0,25 mol.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_05_t4",
+      "type": "choice",
+      "prompt": "2 Mg + O₂ → 2 MgO. Koliko MgO nastane iz 2 mol Mg?",
+      "answers": [
+        "2 mol",
+        "1 mol",
+        "4 mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Razmerje Mg : MgO je 1 : 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_05_t5",
+      "type": "match",
+      "prompt": "Poveži korak s formulo.",
+      "pairs": [
+        {
+          "left": "iz mase v množino",
+          "right": "n = m / M"
+        },
+        {
+          "left": "iz množine v maso",
+          "right": "m = n · M"
+        },
+        {
+          "left": "iz množine v število delcev",
+          "right": "N = n · N_A"
+        }
+      ],
+      "explanation": "Te tri formule zadoščajo za večino nalog.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_05_t6",
+      "type": "choice",
+      "prompt": "C + O₂ → CO₂. Koliko gramov CO₂ (M = 44 g/mol) nastane iz 12 g ogljika (M = 12 g/mol)?",
+      "answers": [
+        "44 g",
+        "12 g",
+        "32 g"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "12 g C = 1 mol → 1 mol CO₂ = 44 g.",
+      "difficulty": 3
+    },
+    {
+      "id": "nar_reakcije_05_t7",
+      "type": "choice",
+      "prompt": "CH₄ + 2 O₂ → CO₂ + 2 H₂O. Koliko molov vode nastane iz 3 mol CH₄?",
+      "answers": [
+        "6 mol",
+        "3 mol",
+        "2 mol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Razmerje CH₄ : H₂O je 1 : 2.",
+      "difficulty": 2
+    }
+  ]
+}

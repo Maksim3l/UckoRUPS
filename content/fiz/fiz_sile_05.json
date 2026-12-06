@@ -1,0 +1,155 @@
+{
+  "id": "fiz_sile_05",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 5,
+  "title": "3. Newtonov zakon in trenje",
+  "boss": false,
+  "explanation": {
+    "title": "Akcija in reakcija",
+    "steps": [
+      "Če telo A deluje na telo B s silo, deluje B na A z enako veliko, nasprotno usmerjeno silo.",
+      "Sili akcije in reakcije delujeta na različni telesi, zato se ne izničita.",
+      "Trenje nasprotuje drsenju. Sila trenja je Ftr = kₜᵣ · Fₚ (koeficient trenja krat sila podlage)."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_05_t1",
+      "type": "choice",
+      "prompt": "Z roko potisneš steno s silo 50 N. S kolikšno silo stena potiska tebe?",
+      "answers": [
+        "50 N",
+        "0 N",
+        "100 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "3. Newtonov zakon: sili sta enako veliki in nasprotni.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_05_t2",
+      "type": "choice",
+      "prompt": "Zakaj se sili akcije in reakcije ne izničita?",
+      "answers": [
+        "ker delujeta na različni telesi",
+        "ker sta različno veliki",
+        "ker kažeta v isto smer"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Izniči se lahko le sile, ki delujejo na isto telo.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_05_t3",
+      "type": "choice",
+      "prompt": "Kako deluje raketa?",
+      "answers": [
+        "izpuh potiska nazaj, plini potiskajo raketo naprej",
+        "odriva se od zraka",
+        "privlači jo Luna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Raketa deluje tudi v vakuumu – zaradi akcije in reakcije.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_05_t4",
+      "type": "drag",
+      "prompt": "Kje si trenje želimo in kje ne?",
+      "categories": [
+        "Koristno",
+        "Škodljivo"
+      ],
+      "items": [
+        {
+          "text": "zavore kolesa",
+          "category": "Koristno"
+        },
+        {
+          "text": "hoja po tleh",
+          "category": "Koristno"
+        },
+        {
+          "text": "pnevmatike na cesti",
+          "category": "Koristno"
+        },
+        {
+          "text": "vžigalica",
+          "category": "Koristno"
+        },
+        {
+          "text": "obraba ležajev",
+          "category": "Škodljivo"
+        },
+        {
+          "text": "segrevanje motorja",
+          "category": "Škodljivo"
+        },
+        {
+          "text": "drsanje omare po tleh",
+          "category": "Škodljivo"
+        }
+      ],
+      "explanation": "Na ledu (malo trenja) težko hodimo in zaviramo.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_05_t5",
+      "type": "choice",
+      "prompt": "Zaboj s težo 200 N vlečemo po tleh, koeficient trenja je 0,3. Sila trenja?",
+      "answers": [
+        "60 N",
+        "200 N",
+        "600 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ftr = kₜᵣ · Fₚ = 0,3 · 200 N = 60 N.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_05_t6",
+      "type": "choice",
+      "prompt": "Zemlja te privlači s silo 600 N. S kolikšno silo ti privlačiš Zemljo?",
+      "answers": [
+        "600 N",
+        "skoraj 0 N",
+        "6000 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sili sta enaki, a Zemljin pospešek je zaradi ogromne mase zanemarljiv.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_05_t7",
+      "type": "match",
+      "prompt": "Poveži zakon z vsebino.",
+      "pairs": [
+        {
+          "left": "1. Newtonov zakon",
+          "right": "vztrajnost"
+        },
+        {
+          "left": "2. Newtonov zakon",
+          "right": "F = m · a"
+        },
+        {
+          "left": "3. Newtonov zakon",
+          "right": "akcija = reakcija"
+        }
+      ],
+      "explanation": "Trije Newtonovi zakoni so osnova mehanike.",
+      "difficulty": 2
+    }
+  ]
+}

@@ -215,7 +215,7 @@ fun ResultScreen(
 
 /** Kartica v pregledu napak: vprašanje, pravilni odgovor (zeleno) in razlaga. */
 @Composable
-private fun ReviewCard(item: ReviewItem) {
+internal fun ReviewCard(item: ReviewItem) {
     val shape = MaterialTheme.shapes.medium
     Row(
         Modifier

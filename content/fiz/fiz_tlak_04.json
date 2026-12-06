@@ -1,0 +1,163 @@
+{
+  "id": "fiz_tlak_04",
+  "subjectId": "fiz",
+  "chapterId": "fiz_tlak",
+  "order": 4,
+  "title": "Gostota",
+  "boss": false,
+  "explanation": {
+    "title": "Koliko mase je v prostornini",
+    "steps": [
+      "Gostota pove, koliko mase je v enoti prostornine: ρ = m / V.",
+      "Enota je kg/m³ ali g/cm³; 1 g/cm³ = 1000 kg/m³. Voda ima gostoto 1000 kg/m³.",
+      "Telo z manjšo gostoto, kot jo ima tekočina, v njej plava; z večjo gostoto potone."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_tlak_04_t1",
+      "type": "choice",
+      "prompt": "Kolikšna je gostota vode?",
+      "answers": [
+        "1000 kg/m³",
+        "1 kg/m³",
+        "100 kg/m³"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 L vode ima maso 1 kg, 1 m³ pa 1000 kg.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_04_t2",
+      "type": "choice",
+      "prompt": "Kocka z maso 270 g ima prostornino 100 cm³. Gostota?",
+      "answers": [
+        "2,7 g/cm³",
+        "27 000 g/cm³",
+        "0,37 g/cm³"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ρ = m / V = 270 g / 100 cm³ = 2,7 g/cm³ – to je aluminij.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_04_t3",
+      "type": "choice",
+      "prompt": "Koliko kg/m³ je 7,9 g/cm³?",
+      "answers": [
+        "7900 kg/m³",
+        "79 kg/m³",
+        "0,0079 kg/m³"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 g/cm³ = 1000 kg/m³ – to je gostota železa.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_04_t4",
+      "type": "match",
+      "prompt": "Poveži snov z gostoto.",
+      "pairs": [
+        {
+          "left": "zrak",
+          "right": "1,3 kg/m³"
+        },
+        {
+          "left": "les (smreka)",
+          "right": "500 kg/m³"
+        },
+        {
+          "left": "voda",
+          "right": "1000 kg/m³"
+        },
+        {
+          "left": "železo",
+          "right": "7900 kg/m³"
+        }
+      ],
+      "explanation": "Gostote se med snovmi zelo razlikujejo.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_04_t5",
+      "type": "drag",
+      "prompt": "Ali snov v vodi plava ali potone?",
+      "categories": [
+        "Plava",
+        "Potone"
+      ],
+      "items": [
+        {
+          "text": "les",
+          "category": "Plava"
+        },
+        {
+          "text": "led",
+          "category": "Plava"
+        },
+        {
+          "text": "olje",
+          "category": "Plava"
+        },
+        {
+          "text": "pluta",
+          "category": "Plava"
+        },
+        {
+          "text": "železo",
+          "category": "Potone"
+        },
+        {
+          "text": "kamen",
+          "category": "Potone"
+        },
+        {
+          "text": "steklo",
+          "category": "Potone"
+        },
+        {
+          "text": "zlato",
+          "category": "Potone"
+        }
+      ],
+      "explanation": "Primerjaj gostoto snovi z gostoto vode (1000 kg/m³).",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_04_t6",
+      "type": "choice",
+      "prompt": "Kolikšna je masa 2 m³ betona z gostoto 2400 kg/m³?",
+      "answers": [
+        "4800 kg",
+        "1200 kg",
+        "2402 kg"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "m = ρ · V = 2400 · 2 = 4800 kg.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_04_t7",
+      "type": "choice",
+      "prompt": "Zakaj led plava na vodi?",
+      "answers": [
+        "ima manjšo gostoto kot voda",
+        "ker je hladen",
+        "ker je trden"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gostota ledu je okoli 920 kg/m³. Zato jezera zamrznejo od zgoraj navzdol.",
+      "difficulty": 2
+    }
+  ]
+}
