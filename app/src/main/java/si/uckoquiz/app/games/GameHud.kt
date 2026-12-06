@@ -10,22 +10,30 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import si.uckoquiz.app.ui.theme.CorrectTone
+import si.uckoquiz.app.ui.theme.LockedGrey
+import si.uckoquiz.app.ui.theme.UckoBlue
+import si.uckoquiz.app.ui.theme.UckoGold
+import si.uckoquiz.app.ui.theme.UckoGreen
+import si.uckoquiz.app.ui.theme.UckoOrange
+import si.uckoquiz.app.ui.theme.UckoRed
 
-/** Colours used by the games (same as the Figma wireframes). */
+/** Colours used by the games: the same palette as the app theme (ui/theme/Color.kt). */
 object GameColors {
-    val Mat = Color(0xFFF7A04F)
-    val Ang = Color(0xFF4F8EF7)
-    val Nar = Color(0xFF4FBF7A)
-    val Correct = Color(0xFF58CC02)
-    val Wrong = Color(0xFFFF4B4B)
-    val Gold = Color(0xFFFFC800)
-    val Locked = Color(0xFFC4C4C4)
+    val Mat = UckoOrange
+    val Ang = UckoBlue
+    val Nar = UckoGreen
+    val Correct = CorrectTone
+    val Wrong = UckoRed
+    val Gold = UckoGold
+    val Locked = LockedGrey
     val Surface = Color(0xFFF2F2F2)
 
     /** Picks the subject colour from a task id like "mat_ulomki_01_t4". */
@@ -35,6 +43,13 @@ object GameColors {
         else -> Mat
     }
 }
+
+/**
+ * Kadar igra teče znotraj lekcije, LessonScreen sem da svoj "zapri lekcijo".
+ * X v vrstici igre takrat zapre lekcijo (kot X v vrstici lekcije, ki je pri igri skrita),
+ * namesto da bi igro zaključil z delnim rezultatom.
+ */
+val LocalGameExit = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 /**
  * Top bar shared by every game: close button, game name, hearts, score and an optional timer.
@@ -48,6 +63,7 @@ fun GameHud(
     secondsLeft: Int? = null,
     onClose: (() -> Unit)? = null,
 ) {
+    val close = LocalGameExit.current ?: onClose
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -57,8 +73,8 @@ fun GameHud(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (onClose != null) {
-                TextButton(onClick = onClose) {
+            if (close != null) {
+                TextButton(onClick = close) {
                     Text("✕", color = Color.White, fontSize = 20.sp)
                 }
             } else {

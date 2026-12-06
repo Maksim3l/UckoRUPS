@@ -1,0 +1,153 @@
+{
+  "id": "mat_logika_mnozice_03",
+  "subjectId": "mat",
+  "chapterId": "mat_logika_mnozice",
+  "order": 3,
+  "title": "Implikacija, ekvivalenca, De Morgan",
+  "boss": false,
+  "explanation": {
+    "title": "Implikacija, ekvivalenca, De Morgan",
+    "steps": [
+      "Implikacija A ⇒ B ('če A, potem B') je neresnična samo takrat, ko je A resnična in B neresnična.",
+      "Ekvivalenca A ⇔ B ('A natanko tedaj, ko B') je resnična, ko imata A in B enako logično vrednost.",
+      "De Morganova zakona: ¬(A ∧ B) je enakovredno ¬A ∨ ¬B, ¬(A ∨ B) pa je enakovredno ¬A ∧ ¬B."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_logika_mnozice_03_t1",
+      "type": "choice",
+      "prompt": "Kdaj je implikacija A ⇒ B neresnična?",
+      "answers": [
+        "A je resnična, B je neresnična.",
+        "A je neresnična, B je resnična.",
+        "A in B sta obe neresnični."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Iz resnične predpostavke ne sme slediti neresnična posledica – samo takrat je implikacija neresnična.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_03_t2",
+      "type": "choice",
+      "prompt": "Kakšna je logična vrednost izjave 'Če je 2 + 2 = 5, potem je Luna iz sira.'?",
+      "answers": [
+        "Resnična",
+        "Neresnična"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Predpostavka 2 + 2 = 5 je neresnična, zato je implikacija resnična ne glede na posledico.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_03_t3",
+      "type": "choice",
+      "prompt": "A je resnična, B je neresnična. Kakšna je logična vrednost A ⇔ B?",
+      "answers": [
+        "Neresnična",
+        "Resnična"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ekvivalenca je resnična samo, ko imata obe izjavi enako logično vrednost.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_03_t4",
+      "type": "choice",
+      "prompt": "Po De Morganovem zakonu je ¬(A ∧ B) enakovredno …",
+      "answers": [
+        "¬A ∨ ¬B",
+        "¬A ∧ ¬B",
+        "A ∨ B"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Negacija konjunkcije je disjunkcija negacij: ¬(A ∧ B) ⇔ ¬A ∨ ¬B.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_03_t5",
+      "type": "match",
+      "prompt": "Poveži enakovredni izjavi.",
+      "pairs": [
+        {
+          "left": "¬(A ∨ B)",
+          "right": "¬A ∧ ¬B"
+        },
+        {
+          "left": "¬(A ∧ B)",
+          "right": "¬A ∨ ¬B"
+        },
+        {
+          "left": "¬(¬A)",
+          "right": "A"
+        },
+        {
+          "left": "A ⇒ B",
+          "right": "¬A ∨ B"
+        }
+      ],
+      "explanation": "Dvojna negacija se izniči, implikacija A ⇒ B pa ima vedno enako logično vrednost kot ¬A ∨ B.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_logika_mnozice_03_t6",
+      "type": "drag",
+      "prompt": "A je neresnična, B je resnična. Razvrsti izjave.",
+      "categories": [
+        "Resnična",
+        "Neresnična"
+      ],
+      "items": [
+        {
+          "text": "A ⇒ B",
+          "category": "Resnična"
+        },
+        {
+          "text": "B ⇒ A",
+          "category": "Neresnična"
+        },
+        {
+          "text": "A ⇔ B",
+          "category": "Neresnična"
+        },
+        {
+          "text": "¬A ⇔ B",
+          "category": "Resnična"
+        },
+        {
+          "text": "¬(A ∨ B)",
+          "category": "Neresnična"
+        },
+        {
+          "text": "¬A ∧ B",
+          "category": "Resnična"
+        }
+      ],
+      "explanation": "B ⇒ A je neresnična, ker iz resnične B sledi neresnična A.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_logika_mnozice_03_t7",
+      "type": "choice",
+      "prompt": "Katera je negacija izjave 'Danes dežuje in je hladno.'?",
+      "answers": [
+        "Danes ne dežuje ali ni hladno.",
+        "Danes ne dežuje in ni hladno.",
+        "Danes dežuje ali je hladno."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "De Morgan: negacija konjunkcije je disjunkcija negacij – 'ne dežuje ALI ni hladno'.",
+      "difficulty": 2
+    }
+  ]
+}

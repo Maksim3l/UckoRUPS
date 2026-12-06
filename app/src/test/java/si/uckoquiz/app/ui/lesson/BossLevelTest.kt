@@ -5,9 +5,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import si.uckoquiz.app.ui.sample.SampleContent
 
-/** Boss level matematike iz vzorčne vsebine: 3 srčki, brez razlage, brez namigov, brez ponovitev. */
+/**
+ * Pravila boss levela: 3 srčki, brez razlage, brez namigov, brez ponovitev.
+ * Stari matematični boss (osnovna šola) je odstranjen, zato pravila preverjamo na SŠ lekciji, označeni kot boss.
+ */
 class BossLevelTest {
-    private val boss = SampleContent.lessons.first { it.id == "mat_obseg_boss" }
+    private val boss = SampleContent.lessons.first { it.id == "mat_logika_mnozice_01" }.copy(boss = true)
 
     @Test
     fun bossLessonHasTasksAndIsMarked() {

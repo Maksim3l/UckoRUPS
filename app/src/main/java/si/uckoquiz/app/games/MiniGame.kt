@@ -59,9 +59,11 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "hitro_razvrsti" -> SortRushGame(task, finishOnce)            // naravoslovje: Raziskujemo snovi
         "boss_fight" -> BossFightGame(task, finishOnce)               // boss level na koncu predmeta
         "spomin" -> MemoryGame(task, finishOnce)                      // angleščina: Food, Animals & Home
-        "graf_funkcije" -> GraphGame(task, finishOnce)                // matematika: Linearna funkcija
-        "doseci_cilj" -> TargetGame(task, finishOnce)                 // matematika: Računski izrazi
-        "delez_lika" -> PercentGame(task, finishOnce)                 // matematika: Deleži in odstotki
+        "detektor_izjav" -> StatementDetectorGame(task, finishOnce)   // matematika SŠ: Logika in množice
+        "vennov_diagram" -> VennGame(task, finishOnce)                // matematika SŠ: Logika in množice
+        "graf_funkcije" -> GraphGame(task, finishOnce)                // matematika SŠ: Linearna funkcija
+        "doseci_cilj" -> TargetGame(task, finishOnce)                 // matematika SŠ: Računski izrazi
+        "delez_lika" -> PercentGame(task, finishOnce)                 // matematika SŠ: Deleži in odstotki
         else -> DemoGame(task, finishOnce)
     }
 }

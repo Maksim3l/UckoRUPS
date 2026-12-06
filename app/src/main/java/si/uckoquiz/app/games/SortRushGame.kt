@@ -137,7 +137,7 @@ fun SortRushGame(task: Task, onFinish: (GameResult) -> Unit) {
             Text(
                 when (right) {
                     null -> " "
-                    true -> "Pravilno!"
+                    true -> "Pravilno"
                     false -> "Napačno: ${card.category}"
                 },
                 color = if (right == false) GameColors.Wrong else GameColors.Correct,

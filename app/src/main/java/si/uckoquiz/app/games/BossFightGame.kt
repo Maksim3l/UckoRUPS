@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -30,7 +32,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import si.uckoquiz.app.domain.Task
+import si.uckoquiz.app.ui.components.UckoIcon
+import si.uckoquiz.app.ui.components.UckoIconType
 
 /**
  * Boss fight (game id "boss_fight"): the game behind the castle at the end of a subject.
@@ -54,7 +62,8 @@ import si.uckoquiz.app.domain.Task
  *   "why":       optional short explanations, same order
  *   "seconds":   optional time per question, default 20
  *   "bossName":  optional, e.g. "Profesor Zmešnjava"
- *   "bossIcon":  optional emoji, e.g. "🧪"
+ *   "bossIcon":  ni več v uporabi (emojiji in posebni znaki se na nekaterih telefonih niso prikazali);
+ *                boss je narisan z ikono gradu, stanje pokaže barva.
  */
 @Composable
 fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
@@ -63,7 +72,6 @@ fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
     // Options are shuffled once, so the right answer is not always in the same place.
     val shuffled = remember(task.id) { rounds.map { it.shuffled() } }
     val bossName = task.config["bossName"]?.ifBlank { null } ?: "Boss"
-    val bossIcon = task.config["bossIcon"]?.ifBlank { null } ?: "👾"
     val secondsPerQuestion = remember(task.id) { task.config["seconds"]?.toIntOrNull()?.coerceIn(5, 120) ?: 20 }
 
     val session = rememberGameSession(total = rounds.size, maxLives = 3)
@@ -97,7 +105,6 @@ fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
         BossEnd(
             won = session.lives > 0 && result.correct >= hitsToWin,
             bossName = bossName,
-            bossIcon = bossIcon,
             result = result,
             onContinue = { onFinish(result) },
         )
@@ -125,12 +132,13 @@ fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val mood = when {
-                bossDown -> "😵"
-                picked == current.correct -> "💥"
-                answered -> "😈"
-                else -> bossIcon
+                bossDown -> BossMood.DOWN
+                picked == current.correct -> BossMood.HIT
+                answered -> BossMood.ATTACKS
+                else -> BossMood.IDLE
             }
-            Text(mood, fontSize = 56.sp)
+            BossAvatar(mood)
+            Spacer(Modifier.height(6.dp))
             Text(bossName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             Spacer(Modifier.height(8.dp))
             Box(
@@ -204,9 +212,9 @@ fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
             ) {
                 Text(
                     when {
-                        right -> "Zadetek!"
-                        p == -1 -> "Zmanjkalo je časa!"
-                        else -> "Skoraj! Boss te je zadel."
+                        right -> "Zadetek"
+                        p == -1 -> "Zmanjkalo je časa"
+                        else -> "Napačno. Boss te je zadel."
                     },
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
@@ -224,14 +232,14 @@ fun BossFightGame(task: Task, onFinish: (GameResult) -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
-                ) { Text("NAPREJ", fontWeight = FontWeight.Bold) }
+                ) { Text("Naprej", fontWeight = FontWeight.SemiBold) }
             }
         }
     }
 }
 
 @Composable
-private fun BossEnd(won: Boolean, bossName: String, bossIcon: String, result: GameResult, onContinue: () -> Unit) {
+private fun BossEnd(won: Boolean, bossName: String, result: GameResult, onContinue: () -> Unit) {
     val stars = starsFor(result)
     Column(
         Modifier
@@ -240,7 +248,11 @@ private fun BossEnd(won: Boolean, bossName: String, bossIcon: String, result: Ga
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(if (won) "🏆" else bossIcon, fontSize = 72.sp)
+        if (won) {
+            UckoIcon(UckoIconType.STAR, Modifier.size(80.dp), color = GameColors.Gold)
+        } else {
+            BossAvatar(BossMood.ATTACKS, size = 96.dp)
+        }
         Spacer(Modifier.height(16.dp))
         Text(
             if (won) "$bossName je premagan!" else "$bossName je tokrat zmagal.",
@@ -248,12 +260,20 @@ private fun BossEnd(won: Boolean, bossName: String, bossIcon: String, result: Ga
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
-        if (!won) Text("Nič hudega, poskusi znova. Zmoreš!", textAlign = TextAlign.Center)
+        if (!won) Text("Ponovi boss level, ko utrdiš snov poglavja.", textAlign = TextAlign.Center)
         Spacer(Modifier.height(16.dp))
         Text("${result.correct} / ${result.total} pravilnih", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = GameColors.Correct)
         Text("Čas ${formatTime(result.seconds)}", color = Color.Gray)
         Spacer(Modifier.height(16.dp))
-        Text("★".repeat(stars) + "☆".repeat(3 - stars), fontSize = 40.sp, color = GameColors.Gold)
+        Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "$stars od 3 zvezdic" }) {
+            repeat(3) { i ->
+                UckoIcon(
+                    UckoIconType.STAR,
+                    Modifier.padding(horizontal = 3.dp).size(36.dp),
+                    color = if (i < stars) GameColors.Gold else Color.White.copy(alpha = 0.25f),
+                )
+            }
+        }
         Spacer(Modifier.height(32.dp))
         Button(
             onClick = onContinue,
@@ -261,7 +281,38 @@ private fun BossEnd(won: Boolean, bossName: String, bossIcon: String, result: Ga
                 .fillMaxWidth()
                 .height(52.dp),
             colors = ButtonDefaults.buttonColors(containerColor = GameColors.Correct),
-        ) { Text("NADALJUJ", fontWeight = FontWeight.Bold) }
+        ) { Text("Nadaljuj", fontWeight = FontWeight.SemiBold) }
+    }
+}
+
+/** Stanje bossa: barva kroga okoli gradu. */
+private enum class BossMood { IDLE, HIT, ATTACKS, DOWN }
+
+/** Boss kot narisan grad v krogu (deluje na vseh telefonih, brez emojijev). */
+@Composable
+private fun BossAvatar(mood: BossMood, size: Dp = 72.dp) {
+    val ring = when (mood) {
+        BossMood.IDLE -> Color(0xFF8B7CF6)
+        BossMood.HIT -> GameColors.Gold
+        BossMood.ATTACKS -> GameColors.Wrong
+        BossMood.DOWN -> Color(0xFF6B7280)
+    }
+    val label = when (mood) {
+        BossMood.IDLE -> "Boss"
+        BossMood.HIT -> "Boss je zadet"
+        BossMood.ATTACKS -> "Boss te je zadel"
+        BossMood.DOWN -> "Boss je premagan"
+    }
+    Box(
+        Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(ring.copy(alpha = 0.22f))
+            .border(3.dp, ring, CircleShape)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        UckoIcon(UckoIconType.CASTLE, Modifier.size(size * 0.55f), color = ring, cutout = Color(0xFF1B2A4A))
     }
 }
 

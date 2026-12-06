@@ -2,24 +2,44 @@ package si.uckoquiz.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+/*
+ * Barvna shema za srednješolce: manj nasičene, "resnejše" barve in nevtralno ozadje.
+ * Barva predmeta je samo poudarek (glava poglavja, krogci na poti), glavni gumbi so v barvi UckoInk.
+ */
+
+// Glavna barva aplikacije (gumbi, izbrani zavihek)
+val UckoInk = Color(0xFF3A4BC8)
+
 // Barve predmetov
-val UckoOrange = Color(0xFFF7A04F)   // Matematika
-val UckoBlue = Color(0xFF4F8EF7)     // Angleščina
-val UckoGreen = Color(0xFF4FBF7A)    // Naravoslovje
+val UckoOrange = Color(0xFFE07A3F)   // Matematika
+val UckoBlue = Color(0xFF3B6FD8)     // Angleščina
+val UckoGreen = Color(0xFF2E9E6A)    // Naravoslovje
 
 // Barve za igro in učno pot
-val UckoGold = Color(0xFFFFC83D)     // opravljene lekcije, zvezdice
-val UckoRed = Color(0xFFE5484D)      // napačen odgovor, srčki
-val LockedGrey = Color(0xFFBDBDBD)   // zaklenjene lekcije
+val UckoGold = Color(0xFFE3A81B)     // opravljene lekcije, zvezdice
+val UckoRed = Color(0xFFD64545)      // napačen odgovor, srčki
+val LockedGrey = Color(0xFFC3C8D0)   // zaklenjene lekcije
+val UckoHighSchool = Color(0xFF5B45B8) // naslov poglavja za srednješolsko vsebino
+
+// Pravilno / napačno (povratna informacija pri nalogah)
+val CorrectTone = Color(0xFF2E9E6A)
+val CorrectSoft = Color(0xFFE3F4EB)
+val WrongSoft = Color(0xFFFBE7E7)
 
 // Ozadje in besedilo
-val BackgroundLight = Color(0xFFFFFBF5)
+val BackgroundLight = Color(0xFFF5F6F8)
 val SurfaceLight = Color(0xFFFFFFFF)
-val TextDark = Color(0xFF1F2933)
+val SurfaceVariantLight = Color(0xFFECEEF2)
+val OutlineLight = Color(0xFFDDE1E7)
+val TextDark = Color(0xFF1A1D23)
+val TextMutedLight = Color(0xFF5F6673)
 
-val BackgroundDark = Color(0xFF15171C)
-val SurfaceDark = Color(0xFF1F2229)
-val TextLight = Color(0xFFF1F3F5)
+val BackgroundDark = Color(0xFF111318)
+val SurfaceDark = Color(0xFF1B1E25)
+val SurfaceVariantDark = Color(0xFF252932)
+val OutlineDark = Color(0xFF353A45)
+val TextLight = Color(0xFFEDEFF3)
+val TextMutedDark = Color(0xFFA3AAB6)
 
 /** Barva predmeta po njegovem id-ju (mat, ang, nar). */
 fun subjectColor(subjectId: String): Color = when (subjectId) {

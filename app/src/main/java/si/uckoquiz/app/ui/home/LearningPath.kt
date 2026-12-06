@@ -30,11 +30,13 @@ fun Lesson.isGame(): Boolean = tasks.isNotEmpty() && tasks.all { it.type == "gam
  * Iz poglavij, lekcij in napredka sestavi učno pot.
  * Pravila: prva lekcija je odklenjena; naslednja se odklene, ko ima prejšnja vsaj 1 zvezdico;
  * prva lekcija novega poglavja se odklene, ko ima zadnja lekcija (mini igra) prejšnjega poglavja vsaj 2 zvezdici.
+ * [unlockAll] (razvijalski način) odklene vse lekcije ne glede na napredek.
  */
 fun buildPath(
     chapters: List<Chapter>,
     lessonsByChapter: Map<String, List<Lesson>>,
     progress: Map<String, LessonProgress>,
+    unlockAll: Boolean = false,
 ): List<PathSection> {
     var previousStars: Int? = null // null = se ni bilo nobene lekcije
     return chapters.sortedBy { it.order }.map { chapter ->
@@ -43,7 +45,7 @@ fun buildPath(
             val stars = progress[lesson.id]?.stars ?: 0
             val needed = if (index == 0) STARS_TO_UNLOCK_CHAPTER else 1
             val before = previousStars
-            val unlocked = before == null || before >= needed
+            val unlocked = unlockAll || before == null || before >= needed
             previousStars = stars
             PathNode(
                 lessonId = lesson.id,

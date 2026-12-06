@@ -2,6 +2,8 @@ package si.uckoquiz.app.ui.result
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import si.uckoquiz.app.domain.Lesson
+import si.uckoquiz.app.domain.Task
 import si.uckoquiz.app.ui.lesson.LessonOutcome
 
 class ResultLogicTest {
@@ -23,16 +25,39 @@ class ResultLogicTest {
 
     @Test
     fun titleDependsOnResult() {
-        assertEquals("Lekcija končana!", resultTitle(outcome(4, 5, stars = 2)))
+        assertEquals("Lekcija končana", resultTitle(outcome(4, 5, stars = 2)))
         assertEquals("Zmanjkalo je srčkov", resultTitle(outcome(1, 5, hearts = 0)))
-        assertEquals("Boss premagan!", resultTitle(outcome(5, 5, stars = 3, boss = true)))
+        assertEquals("Boss premagan", resultTitle(outcome(5, 5, stars = 3, boss = true)))
     }
 
     @Test
     fun oneStarExplainsTheUnlockRule() {
         assertEquals(
-            "Za odklep naslednjega poglavja potrebuješ vsaj 2 zvezdici. Ponovi lekcijo!",
+            "Za odklep naslednjega poglavja potrebuješ vsaj 2 zvezdici.",
             resultMessage(outcome(2, 5, stars = 1)),
         )
+    }
+
+    @Test
+    fun reviewListsWrongTasksInLessonOrder() {
+        val lesson = Lesson(
+            id = "l",
+            tasks = listOf(
+                Task(id = "t1", prompt = "A", answers = listOf("x", "y"), correct = listOf(1), explanation = "Ker y."),
+                Task(id = "t2", prompt = "B", answers = listOf("x"), correct = listOf(0)),
+                Task(id = "t3", type = "game", game = "spomin"),
+            ),
+        )
+        val items = reviewItems(lesson, mistakes = listOf("t3", "t1"))
+        assertEquals(listOf("A", "Mini igra"), items.map { it.prompt })
+        assertEquals("y", items[0].answer)
+        assertEquals("Ker y.", items[0].explanation)
+        assertEquals("", items[1].answer)
+    }
+
+    @Test
+    fun noMistakesMeansEmptyReview() {
+        val lesson = Lesson(id = "l", tasks = listOf(Task(id = "t1")))
+        assertEquals(emptyList<ReviewItem>(), reviewItems(lesson, emptyList()))
     }
 }
