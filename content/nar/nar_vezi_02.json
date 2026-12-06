@@ -1,0 +1,163 @@
+{
+  "id": "nar_vezi_02",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 2,
+  "title": "Ionska vez",
+  "boss": false,
+  "explanation": {
+    "title": "Kationi in anioni se privlačijo",
+    "steps": [
+      "Ionska vez nastane med kovino in nekovino: kovina elektrone odda (nastane kation), nekovina jih sprejme (nastane anion).",
+      "Nasprotno nabiti ioni se močno privlačijo. Tako nastane ionski kristal – v kristalu NaCl je vsak Na⁺ obdan s šestimi Cl⁻.",
+      "Ionske spojine imajo visoko tališče in so pri sobni temperaturi trdne. Električni tok prevajajo samo v talini ali vodni raztopini, ko se ioni lahko gibljejo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_02_t1",
+      "type": "choice",
+      "prompt": "Med katerima elementoma nastane ionska vez?",
+      "answers": [
+        "Natrijem in klorom",
+        "Ogljikom in kisikom",
+        "Vodikom in vodikom"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ionska vez nastane med kovino (Na) in nekovino (Cl).",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_02_t2",
+      "type": "choice",
+      "prompt": "Kaj drži ione v ionskem kristalu skupaj?",
+      "answers": [
+        "Privlak med nasprotno nabitimi ioni",
+        "Skupni elektronski pari",
+        "Gravitacija"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pozitivni in negativni ioni se privlačijo z električno silo.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_02_t3",
+      "type": "choice",
+      "prompt": "Kalcij (2, 8, 8, 2) reagira s kisikom. Koliko elektronov odda atom kalcija?",
+      "answers": [
+        "2",
+        "1",
+        "6"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kalcij odda oba valenčna elektrona in postane Ca²⁺.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_02_t4",
+      "type": "match",
+      "prompt": "Kateri spojini se ioni povežejo?",
+      "pairs": [
+        {
+          "left": "Na⁺ in Cl⁻",
+          "right": "NaCl"
+        },
+        {
+          "left": "Mg²⁺ in O²⁻",
+          "right": "MgO"
+        },
+        {
+          "left": "K⁺ in Br⁻",
+          "right": "KBr"
+        },
+        {
+          "left": "Ca²⁺ in S²⁻",
+          "right": "CaS"
+        }
+      ],
+      "explanation": "Če imata iona enako velik naboj, se povežeta v razmerju 1 : 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_02_t5",
+      "type": "drag",
+      "prompt": "Razvrsti snovi.",
+      "categories": [
+        "Ionska spojina",
+        "Ni ionska spojina"
+      ],
+      "items": [
+        {
+          "text": "NaCl",
+          "category": "Ionska spojina"
+        },
+        {
+          "text": "MgO",
+          "category": "Ionska spojina"
+        },
+        {
+          "text": "CaF₂",
+          "category": "Ionska spojina"
+        },
+        {
+          "text": "K₂S",
+          "category": "Ionska spojina"
+        },
+        {
+          "text": "H₂O",
+          "category": "Ni ionska spojina"
+        },
+        {
+          "text": "CO₂",
+          "category": "Ni ionska spojina"
+        },
+        {
+          "text": "CH₄",
+          "category": "Ni ionska spojina"
+        },
+        {
+          "text": "O₂",
+          "category": "Ni ionska spojina"
+        }
+      ],
+      "explanation": "Ionske spojine vsebujejo kovino in nekovino. Spojine samih nekovin imajo kovalentne vezi.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_02_t6",
+      "type": "choice",
+      "prompt": "Kakšno tališče imajo ionske spojine?",
+      "answers": [
+        "Visoko",
+        "Nizko",
+        "Nimajo tališča"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Za taljenje je treba premagati močan privlak med ioni – NaCl se tali pri 801 °C.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_02_t7",
+      "type": "choice",
+      "prompt": "Zakaj trdna kuhinjska sol ne prevaja električnega toka, njena talina pa ga?",
+      "answers": [
+        "V talini se ioni lahko prosto gibljejo.",
+        "V talini nastanejo novi elektroni.",
+        "Trdna sol nima ionov."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ioni so tudi v trdni soli, a so ujeti v kristalu. Tok prevajajo le gibljivi nabiti delci.",
+      "difficulty": 3
+    }
+  ]
+}

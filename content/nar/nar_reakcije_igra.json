@@ -1,0 +1,26 @@
+{
+  "id": "nar_reakcije_igra",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 6,
+  "title": "Uravnoteži enačbo",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_igra_t1",
+      "type": "game",
+      "game": "uravnotezi_enacbo",
+      "prompt": "Nastavi koeficiente, da bo na obeh straneh enako atomov.",
+      "config": {
+        "equations": "H2 + O2 -> H2O|N2 + H2 -> NH3|Mg + O2 -> MgO|Na + Cl2 -> NaCl|H2O2 -> H2O + O2|Al + O2 -> Al2O3|Fe + Cl2 -> FeCl3|CH4 + O2 -> CO2 + H2O|C3H8 + O2 -> CO2 + H2O|Ca(OH)2 + HCl -> CaCl2 + H2O",
+        "seconds": "420"
+      },
+      "explanation": "Mini igra iz poglavja Kemijske reakcije.",
+      "difficulty": 2
+    }
+  ]
+}

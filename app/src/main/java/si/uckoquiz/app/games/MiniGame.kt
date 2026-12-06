@@ -61,6 +61,9 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "spomin" -> MemoryGame(task, finishOnce)                      // angleščina: Food, Animals & Home
         "detektor_izjav" -> StatementDetectorGame(task, finishOnce)   // matematika SŠ: Logika in množice
         "vennov_diagram" -> VennGame(task, finishOnce)                // matematika SŠ: Logika in množice
+        "sestavi_atom" -> AtomBuilderGame(task, finishOnce)           // kemija SŠ: Zgradba atoma in periodni sistem
+        "sestavi_spojino" -> IonicCompoundGame(task, finishOnce)      // kemija SŠ: Kemijske vezi
+        "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
         else -> DemoGame(task, finishOnce)
     }
 }

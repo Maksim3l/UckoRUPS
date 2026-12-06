@@ -1,0 +1,155 @@
+{
+  "id": "nar_reakcije_03",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 3,
+  "title": "Vrste reakcij",
+  "boss": false,
+  "explanation": {
+    "title": "Spajanje, razkroj, gorenje, nevtralizacija",
+    "steps": [
+      "Spajanje (sinteza): iz več snovi nastane ena, npr. 2 Mg + O₂ → 2 MgO. Razkroj: ena snov razpade na več snovi, npr. CaCO₃ → CaO + CO₂.",
+      "Gorenje je reakcija s kisikom. Pri popolnem gorenju ogljikovodikov nastaneta CO₂ in H₂O: CH₄ + 2 O₂ → CO₂ + 2 H₂O.",
+      "Nevtralizacija: kislina + baza → sol + voda, npr. HCl + NaOH → NaCl + H₂O."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_03_t1",
+      "type": "match",
+      "prompt": "Poveži reakcijo z njeno vrsto.",
+      "pairs": [
+        {
+          "left": "N₂ + 3 H₂ → 2 NH₃",
+          "right": "spajanje"
+        },
+        {
+          "left": "CaCO₃ → CaO + CO₂",
+          "right": "razkroj"
+        },
+        {
+          "left": "CH₄ + 2 O₂ → CO₂ + 2 H₂O",
+          "right": "gorenje"
+        },
+        {
+          "left": "HCl + NaOH → NaCl + H₂O",
+          "right": "nevtralizacija"
+        }
+      ],
+      "explanation": "Poglej, koliko snovi je levo in desno ter ali sodeluje kisik ali kislina z bazo.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_03_t2",
+      "type": "choice",
+      "prompt": "Katera reakcija je razkroj?",
+      "answers": [
+        "2 HgO → 2 Hg + O₂",
+        "C + O₂ → CO₂",
+        "2 Na + Cl₂ → 2 NaCl"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Iz ene snovi (HgO) nastaneta dve.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_03_t3",
+      "type": "choice",
+      "prompt": "Kaj nastane pri popolnem gorenju metana?",
+      "answers": [
+        "CO₂ in H₂O",
+        "C in H₂",
+        "CO in H₂"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ogljik se poveže s kisikom v CO₂, vodik v H₂O.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_03_t4",
+      "type": "choice",
+      "prompt": "Kaj nastane pri nevtralizaciji?",
+      "answers": [
+        "Sol in voda",
+        "Kislina in baza",
+        "Kisik in vodik"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kislina in baza se izničita – ostaneta sol in voda.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_03_t5",
+      "type": "drag",
+      "prompt": "Spajanje ali razkroj?",
+      "categories": [
+        "Spajanje",
+        "Razkroj"
+      ],
+      "items": [
+        {
+          "text": "2 Mg + O₂ → 2 MgO",
+          "category": "Spajanje"
+        },
+        {
+          "text": "S + O₂ → SO₂",
+          "category": "Spajanje"
+        },
+        {
+          "text": "2 Na + Cl₂ → 2 NaCl",
+          "category": "Spajanje"
+        },
+        {
+          "text": "2 H₂O → 2 H₂ + O₂",
+          "category": "Razkroj"
+        },
+        {
+          "text": "CaCO₃ → CaO + CO₂",
+          "category": "Razkroj"
+        },
+        {
+          "text": "2 KClO₃ → 2 KCl + 3 O₂",
+          "category": "Razkroj"
+        }
+      ],
+      "explanation": "Pri spajanju je na desni ena snov, pri razkroju na levi.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_03_t6",
+      "type": "choice",
+      "prompt": "Katera snov je nujna za gorenje?",
+      "answers": [
+        "Kisik",
+        "Dušik",
+        "Vodik"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gorenje je reakcija s kisikom – brez njega ogenj ugasne.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_03_t7",
+      "type": "choice",
+      "prompt": "Kakšna reakcija je HNO₃ + KOH → KNO₃ + H₂O?",
+      "answers": [
+        "Nevtralizacija",
+        "Razkroj",
+        "Gorenje"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kislina (HNO₃) in baza (KOH) dasta sol (KNO₃) in vodo.",
+      "difficulty": 2
+    }
+  ]
+}
