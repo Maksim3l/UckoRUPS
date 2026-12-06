@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.UserProfile
+import si.uckoquiz.app.ui.exam.ExamRoute
 import si.uckoquiz.app.ui.home.HomeRoute
 import si.uckoquiz.app.ui.lesson.LessonOutcome
 import si.uckoquiz.app.ui.lesson.LessonRoute
@@ -123,6 +124,8 @@ fun MainTabs(
     // Vaja = ponavljanje že opravljene lekcije (srčki iz profila se ne porabijo).
     var practice by rememberSaveable { mutableStateOf(false) }
     var noHearts by remember { mutableStateOf(false) }
+    // Priprava na test: id predmeta, dokler je test odprt.
+    var examSubjectId by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Odpre lekcijo, če ima učenec srčke ali če lekcijo samo ponavlja.
     val openLesson: (String) -> Unit = { id ->
@@ -140,8 +143,11 @@ fun MainTabs(
 
     val lessonId = openLessonId
     val finished = result
+    val examSubject = examSubjectId
     if (noHearts) {
         NoHeartsScreen(onBack = { noHearts = false })
+    } else if (examSubject != null) {
+        ExamRoute(subjectId = examSubject, repository = repository, onClose = { examSubjectId = null })
     } else if (finished != null) {
         // Pregled napak: naloge iz lekcije, ki so bile v prvem poskusu napačne.
         val review by produceState(emptyList<ReviewItem>(), finished) {
@@ -207,6 +213,7 @@ fun MainTabs(
                         subjectId = subjectId,
                         onSelectSubject = { subjectId = it },
                         onOpenLesson = openLesson,
+                        onStartExam = { examSubjectId = it },
                     )
                     Tab.SUBJECTS -> SubjectsRoute(
                         repository = repository,

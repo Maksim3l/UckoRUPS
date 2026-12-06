@@ -1,0 +1,151 @@
+{
+  "id": "nar_atom_01",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 1,
+  "title": "Osnovni delci atoma",
+  "boss": false,
+  "explanation": {
+    "title": "Iz česa je atom?",
+    "steps": [
+      "Atom ima jedro in elektronsko ovojnico. V jedru so protoni (p⁺) in nevtroni (n⁰), v ovojnici se gibljejo elektroni (e⁻).",
+      "Proton ima naboj 1+, elektron 1−, nevtron je brez naboja. Proton in nevtron imata skoraj enako maso, elektron je približno 1840-krat lažji.",
+      "Skoraj vsa masa atoma je v jedru, ki je zelo majhno. Nevtralen atom ima enako število protonov in elektronov."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_01_t1",
+      "type": "choice",
+      "prompt": "Kateri delec ima pozitiven naboj?",
+      "answers": [
+        "Proton",
+        "Elektron",
+        "Nevtron"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Proton ima naboj 1+, elektron 1−, nevtron pa je brez naboja.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_01_t2",
+      "type": "choice",
+      "prompt": "Kje v atomu so elektroni?",
+      "answers": [
+        "V elektronski ovojnici",
+        "V jedru",
+        "Med protoni in nevtroni v jedru"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Jedro sestavljajo protoni in nevtroni, elektroni so v ovojnici okoli jedra.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_01_t3",
+      "type": "match",
+      "prompt": "Poveži delec z njegovim nabojem.",
+      "pairs": [
+        {
+          "left": "proton",
+          "right": "1+"
+        },
+        {
+          "left": "elektron",
+          "right": "1−"
+        },
+        {
+          "left": "nevtron",
+          "right": "0"
+        }
+      ],
+      "explanation": "Naboj protona je nasproten naboju elektrona, nevtron pa je nevtralen – od tod tudi ime.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_01_t4",
+      "type": "drag",
+      "prompt": "Kam spada?",
+      "categories": [
+        "Jedro",
+        "Elektronska ovojnica"
+      ],
+      "items": [
+        {
+          "text": "proton",
+          "category": "Jedro"
+        },
+        {
+          "text": "nevtron",
+          "category": "Jedro"
+        },
+        {
+          "text": "skoraj vsa masa atoma",
+          "category": "Jedro"
+        },
+        {
+          "text": "elektron",
+          "category": "Elektronska ovojnica"
+        },
+        {
+          "text": "negativni naboj",
+          "category": "Elektronska ovojnica"
+        },
+        {
+          "text": "največji del prostornine atoma",
+          "category": "Elektronska ovojnica"
+        }
+      ],
+      "explanation": "Jedro je majhno in težko, ovojnica pa zavzema skoraj ves prostor atoma.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_01_t5",
+      "type": "choice",
+      "prompt": "Kateri delec ima najmanjšo maso?",
+      "answers": [
+        "Elektron",
+        "Proton",
+        "Nevtron"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Elektron je približno 1840-krat lažji od protona, zato maso atoma skoraj v celoti določa jedro.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_01_t6",
+      "type": "choice",
+      "prompt": "Nevtralen atom ima 9 protonov. Koliko elektronov ima?",
+      "answers": [
+        "9",
+        "10",
+        "18"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "V nevtralnem atomu se pozitivni in negativni naboji izničijo: število elektronov = število protonov.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_01_t7",
+      "type": "choice",
+      "prompt": "Zakaj je atom kot celota nevtralen?",
+      "answers": [
+        "Ima enako število protonov in elektronov.",
+        "Ima enako število protonov in nevtronov.",
+        "Nevtroni izničijo naboj protonov."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vsak proton (1+) ima svoj par v elektronu (1−). Nevtroni na naboj ne vplivajo.",
+      "difficulty": 2
+    }
+  ]
+}

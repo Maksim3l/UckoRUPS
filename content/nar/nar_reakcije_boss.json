@@ -1,0 +1,31 @@
+{
+  "id": "nar_reakcije_boss",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 7,
+  "title": "Mojster Mol",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Mojstra Mola!",
+      "config": {
+        "bossName": "Mojster Mol",
+        "bossIcon": "⚗️",
+        "seconds": "25",
+        "questions": "Kaj so reaktanti?|Kateri je znak kemijske reakcije?|Kaj smemo spreminjati pri urejanju enačbe?|Kateri koeficienti uredijo Al + O₂ → Al₂O₃?|Koliko atomov kisika je v 2 CO₂?|Kakšna reakcija je CaCO₃ → CaO + CO₂?|Kislina + baza → …|Koliko delcev je v 1 molu?|Molska masa O₂ (Ar(O) = 16) je …|Koliko molov je 88 g CO₂ (M = 44 g/mol)?|2 H₂ + O₂ → 2 H₂O. Koliko molov vode nastane iz 1 mol O₂?|Zakon o ohranitvi mase pravi …",
+        "options": "snovi, ki vstopajo v reakcijo;snovi, ki nastanejo;katalizatorji|nastanek plina;taljenje;mešanje|koeficiente;indekse;simbole|4, 3, 2;2, 3, 1;4, 3, 4|4;2;3|razkroj;spajanje;gorenje|sol + voda;kisik + vodik;samo voda|6,02 · 10²³;1000;100|32 g/mol;16 g/mol;8 g/mol|2 mol;0,5 mol;44 mol|2 mol;1 mol;4 mol|masa reaktantov = masa produktov;masa se pri reakciji poveča;masa produktov je vedno manjša",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "Reaktanti so na levi strani enačbe.|Taljenje in mešanje sta fizikalni spremembi.|Z indeksi bi spremenili snov.|4 Al + 3 O₂ → 2 Al₂O₃: 4 Al in 6 O na vsaki strani.|2 · 2 = 4.|Iz ene snovi nastaneta dve.|To je nevtralizacija.|Avogadrova konstanta.|2 · 16 = 32.|88 : 44 = 2.|Razmerje O₂ : H₂O je 1 : 2.|Atomi se pri reakciji samo preuredijo."
+      },
+      "explanation": "Boss level iz poglavja Kemijske reakcije.",
+      "difficulty": 3
+    }
+  ]
+}

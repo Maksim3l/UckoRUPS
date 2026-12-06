@@ -1,0 +1,159 @@
+{
+  "id": "nar_vezi_05",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 5,
+  "title": "Elektronegativnost in polarnost",
+  "boss": false,
+  "explanation": {
+    "title": "Kdo bolj vleče elektrone?",
+    "steps": [
+      "Elektronegativnost pove, kako močno atom privlači skupni elektronski par. Najbolj elektronegativen je fluor, sledita kisik in dušik.",
+      "Med enakima atomoma (H₂, Cl₂) je par na sredini – nepolarna vez. Če je en atom bolj elektronegativen (H–Cl), je par bližje njemu – polarna kovalentna vez.",
+      "Ko je razlika v elektronegativnosti zelo velika (Na in Cl), elektron preide na drug atom in nastane ionska vez."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_05_t1",
+      "type": "choice",
+      "prompt": "Kateri element je najbolj elektronegativen?",
+      "answers": [
+        "Fluor",
+        "Natrij",
+        "Vodik"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fluor ima največjo elektronegativnost od vseh elementov (4,0).",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_05_t2",
+      "type": "choice",
+      "prompt": "Kakšna je vez v molekuli Cl₂?",
+      "answers": [
+        "Nepolarna kovalentna",
+        "Polarna kovalentna",
+        "Ionska"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Atoma sta enaka, zato par vlečeta enako močno.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_05_t3",
+      "type": "choice",
+      "prompt": "V molekuli HCl je skupni elektronski par bližje …",
+      "answers": [
+        "kloru",
+        "vodiku",
+        "na sredini"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Klor je bolj elektronegativen od vodika.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_05_t4",
+      "type": "drag",
+      "prompt": "Je vez polarna?",
+      "categories": [
+        "Nepolarna vez",
+        "Polarna vez"
+      ],
+      "items": [
+        {
+          "text": "H–H",
+          "category": "Nepolarna vez"
+        },
+        {
+          "text": "O=O",
+          "category": "Nepolarna vez"
+        },
+        {
+          "text": "Cl–Cl",
+          "category": "Nepolarna vez"
+        },
+        {
+          "text": "N≡N",
+          "category": "Nepolarna vez"
+        },
+        {
+          "text": "H–Cl",
+          "category": "Polarna vez"
+        },
+        {
+          "text": "H–O",
+          "category": "Polarna vez"
+        },
+        {
+          "text": "H–F",
+          "category": "Polarna vez"
+        },
+        {
+          "text": "C=O",
+          "category": "Polarna vez"
+        }
+      ],
+      "explanation": "Vez med enakima atomoma je nepolarna, med različnima nekovinama pa polarna.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_05_t5",
+      "type": "match",
+      "prompt": "Poveži vez z njeno vrsto.",
+      "pairs": [
+        {
+          "left": "Na–Cl",
+          "right": "ionska"
+        },
+        {
+          "left": "H–Cl",
+          "right": "polarna kovalentna"
+        },
+        {
+          "left": "H–H",
+          "right": "nepolarna kovalentna"
+        }
+      ],
+      "explanation": "Večja kot je razlika v elektronegativnosti, bolj je vez polarna – vse do ionske.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_05_t6",
+      "type": "choice",
+      "prompt": "Kakšen naboj ima kisik v molekuli vode?",
+      "answers": [
+        "delno negativen",
+        "delno pozitiven",
+        "brez naboja"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kisik je bolj elektronegativen od vodika in elektrone vleče k sebi (δ−).",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_05_t7",
+      "type": "choice",
+      "prompt": "Kaj se zgodi, ko je razlika v elektronegativnosti zelo velika?",
+      "answers": [
+        "Nastane ionska vez.",
+        "Nastane nepolarna vez.",
+        "Vez ne nastane."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Elektron v celoti preide na bolj elektronegativen atom – nastaneta iona.",
+      "difficulty": 3
+    }
+  ]
+}

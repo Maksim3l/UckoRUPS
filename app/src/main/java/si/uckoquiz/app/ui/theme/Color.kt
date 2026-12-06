@@ -13,7 +13,8 @@ val UckoInk = Color(0xFF3A4BC8)
 // Barve predmetov
 val UckoOrange = Color(0xFFE07A3F)   // Matematika
 val UckoBlue = Color(0xFF3B6FD8)     // Angleščina
-val UckoGreen = Color(0xFF2E9E6A)    // Naravoslovje
+val UckoGreen = Color(0xFF2E9E6A)    // Kemija
+val UckoRose = Color(0xFFC2477F)     // Fizika
 
 // Barve za igro in učno pot
 val UckoGold = Color(0xFFE3A81B)     // opravljene lekcije, zvezdice
@@ -41,10 +42,11 @@ val OutlineDark = Color(0xFF353A45)
 val TextLight = Color(0xFFEDEFF3)
 val TextMutedDark = Color(0xFFA3AAB6)
 
-/** Barva predmeta po njegovem id-ju (mat, ang, nar). */
+/** Barva predmeta po njegovem id-ju (mat, ang, nar, fiz). */
 fun subjectColor(subjectId: String): Color = when (subjectId) {
     "mat" -> UckoOrange
     "ang" -> UckoBlue
     "nar" -> UckoGreen
+    "fiz" -> UckoRose
     else -> Color.Gray
 }

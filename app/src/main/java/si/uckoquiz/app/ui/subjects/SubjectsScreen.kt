@@ -45,7 +45,7 @@ import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.subjectColor
 
 /** Predmeti iz načrta, ki jih v tem projektu še ne izdelamo. */
-private const val COMING_SOON = "Kmalu: Zgodovina, Geografija, Glasba"
+private const val COMING_SOON = "Kmalu: Biologija, Zgodovina, Informatika"
 private val SoonGrey = Color(0xFF8A8F98)
 
 /** Naloži napredek vseh predmetov iz repozitorija in pokaže zaslon Predmeti. */

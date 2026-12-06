@@ -1,0 +1,159 @@
+{
+  "id": "nar_vezi_04",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 4,
+  "title": "Kovalentna vez",
+  "boss": false,
+  "explanation": {
+    "title": "Skupni elektronski pari",
+    "steps": [
+      "Kovalentna vez nastane med atomi nekovin: atoma si delita elektronski par. Tako oba dosežeta oktet (vodik 2 elektrona).",
+      "En skupni par je enojna vez (H–H, H–Cl), dva para dvojna vez (O=O), trije pari trojna vez (N≡N).",
+      "Delci iz atomov, povezanih s kovalentnimi vezmi, so molekule, na primer H₂O, CO₂, CH₄ in NH₃."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_04_t1",
+      "type": "choice",
+      "prompt": "Kaj si atoma delita pri kovalentni vezi?",
+      "answers": [
+        "Par elektronov",
+        "Proton",
+        "Nevtron"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Skupni elektronski par pripada obema atomoma hkrati.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_04_t2",
+      "type": "choice",
+      "prompt": "Kakšna vez je v molekuli dušika N₂?",
+      "answers": [
+        "Trojna",
+        "Enojna",
+        "Dvojna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dušik ima 5 valenčnih elektronov – do okteta potrebuje 3 skupne pare.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_04_t3",
+      "type": "match",
+      "prompt": "Poveži molekulo z vezjo med atomoma.",
+      "pairs": [
+        {
+          "left": "H₂",
+          "right": "enojna"
+        },
+        {
+          "left": "O₂",
+          "right": "dvojna"
+        },
+        {
+          "left": "N₂",
+          "right": "trojna"
+        }
+      ],
+      "explanation": "Vodik potrebuje 1 elektron, kisik 2, dušik 3 – toliko skupnih parov nastane.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_04_t4",
+      "type": "drag",
+      "prompt": "Kakšna vez je v snovi?",
+      "categories": [
+        "Kovalentna",
+        "Ionska"
+      ],
+      "items": [
+        {
+          "text": "H₂O",
+          "category": "Kovalentna"
+        },
+        {
+          "text": "CO₂",
+          "category": "Kovalentna"
+        },
+        {
+          "text": "CH₄",
+          "category": "Kovalentna"
+        },
+        {
+          "text": "Cl₂",
+          "category": "Kovalentna"
+        },
+        {
+          "text": "NaCl",
+          "category": "Ionska"
+        },
+        {
+          "text": "MgO",
+          "category": "Ionska"
+        },
+        {
+          "text": "KF",
+          "category": "Ionska"
+        },
+        {
+          "text": "CaCl₂",
+          "category": "Ionska"
+        }
+      ],
+      "explanation": "Nekovina + nekovina → kovalentna vez. Kovina + nekovina → ionska vez.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_04_t5",
+      "type": "choice",
+      "prompt": "Koliko skupnih elektronskih parov tvori atom ogljika v molekuli CH₄?",
+      "answers": [
+        "4",
+        "2",
+        "1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ogljik ima 4 valenčne elektrone in z vsakim od 4 vodikov deli en par.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_04_t6",
+      "type": "choice",
+      "prompt": "Koliko vezi navadno tvori atom kisika?",
+      "answers": [
+        "2",
+        "1",
+        "4"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kisik ima 6 valenčnih elektronov, do okteta mu manjkata 2 – zato tvori 2 vezi (npr. v H₂O).",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_04_t7",
+      "type": "choice",
+      "prompt": "Kateri delec je molekula?",
+      "answers": [
+        "CO₂",
+        "Na⁺",
+        "Cl⁻"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CO₂ je iz atomov, povezanih s kovalentnimi vezmi. Na⁺ in Cl⁻ sta iona.",
+      "difficulty": 1
+    }
+  ]
+}

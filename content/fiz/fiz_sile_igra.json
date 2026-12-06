@@ -1,0 +1,26 @@
+{
+  "id": "fiz_sile_igra",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 6,
+  "title": "Rezultanta sil",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_igra_t1",
+      "type": "game",
+      "game": "rezultanta_sil",
+      "prompt": "Kolikšna je rezultanta sil in kam kaže?",
+      "config": {
+        "forces": "30:D,10:L|20:G,50:S|25:D,25:L|40:D,30:G|60:L,80:S|10:D,20:D,15:L|30:D,10:L,25:G,10:S|50:G,20:D,50:S|90:D,50:L,30:S|12:L,5:G",
+        "seconds": "300"
+      },
+      "explanation": "Mini igra iz poglavja Sile in Newtonovi zakoni.",
+      "difficulty": 2
+    }
+  ]
+}

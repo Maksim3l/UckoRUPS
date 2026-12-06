@@ -24,12 +24,14 @@ import si.uckoquiz.app.ui.theme.UckoGold
 import si.uckoquiz.app.ui.theme.UckoGreen
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoRed
+import si.uckoquiz.app.ui.theme.UckoRose
 
 /** Colours used by the games: the same palette as the app theme (ui/theme/Color.kt). */
 object GameColors {
     val Mat = UckoOrange
     val Ang = UckoBlue
     val Nar = UckoGreen
+    val Fiz = UckoRose
     val Correct = CorrectTone
     val Wrong = UckoRed
     val Gold = UckoGold
@@ -40,6 +42,7 @@ object GameColors {
     fun forTaskId(taskId: String): Color = when (taskId.substringBefore('_')) {
         "ang" -> Ang
         "nar" -> Nar
+        "fiz" -> Fiz
         else -> Mat
     }
 }

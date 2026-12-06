@@ -1,0 +1,159 @@
+{
+  "id": "nar_atom_03",
+  "subjectId": "nar",
+  "chapterId": "nar_atom",
+  "order": 3,
+  "title": "Elektronska ovojnica",
+  "boss": false,
+  "explanation": {
+    "title": "Lupine in valenčni elektroni",
+    "steps": [
+      "Elektroni so razporejeni po lupinah (energijskih nivojih). Prva lupina sprejme največ 2 elektrona, druga največ 8.",
+      "Pri prvih 20 elementih ima tretja lupina največ 8 elektronov, ostali gredo v četrto: Na ima 2, 8, 1, Ca pa 2, 8, 8, 2.",
+      "Elektroni v zunanji lupini so valenčni elektroni. Od njih je odvisno, kako se element kemijsko obnaša."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_atom_03_t1",
+      "type": "choice",
+      "prompt": "Koliko elektronov največ sprejme prva lupina?",
+      "answers": [
+        "2",
+        "8",
+        "18"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Prva lupina je najmanjša in ima prostor samo za 2 elektrona.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_03_t2",
+      "type": "choice",
+      "prompt": "Kakšna je razporeditev elektronov v atomu kisika (Z = 8)?",
+      "answers": [
+        "2, 6",
+        "2, 8",
+        "6, 2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kisik ima 8 elektronov: 2 v prvi lupini, preostalih 6 v drugi.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_atom_03_t3",
+      "type": "match",
+      "prompt": "Poveži element z razporeditvijo elektronov.",
+      "pairs": [
+        {
+          "left": "Li (Z = 3)",
+          "right": "2, 1"
+        },
+        {
+          "left": "Mg (Z = 12)",
+          "right": "2, 8, 2"
+        },
+        {
+          "left": "Cl (Z = 17)",
+          "right": "2, 8, 7"
+        },
+        {
+          "left": "K (Z = 19)",
+          "right": "2, 8, 8, 1"
+        }
+      ],
+      "explanation": "Lupine polnimo od znotraj navzven: 2, nato 8, nato 8, ostalo v naslednjo.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_03_t4",
+      "type": "choice",
+      "prompt": "Koliko valenčnih elektronov ima žveplo (Z = 16)?",
+      "answers": [
+        "6",
+        "16",
+        "2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Razporeditev je 2, 8, 6 – v zunanji lupini je 6 elektronov.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_03_t5",
+      "type": "drag",
+      "prompt": "Razvrsti elemente po številu valenčnih elektronov.",
+      "categories": [
+        "1 valenčni elektron",
+        "7 valenčnih elektronov"
+      ],
+      "items": [
+        {
+          "text": "vodik (H)",
+          "category": "1 valenčni elektron"
+        },
+        {
+          "text": "litij (Li)",
+          "category": "1 valenčni elektron"
+        },
+        {
+          "text": "natrij (Na)",
+          "category": "1 valenčni elektron"
+        },
+        {
+          "text": "kalij (K)",
+          "category": "1 valenčni elektron"
+        },
+        {
+          "text": "fluor (F)",
+          "category": "7 valenčnih elektronov"
+        },
+        {
+          "text": "klor (Cl)",
+          "category": "7 valenčnih elektronov"
+        },
+        {
+          "text": "brom (Br)",
+          "category": "7 valenčnih elektronov"
+        }
+      ],
+      "explanation": "H, Li, Na in K imajo v zunanji lupini 1 elektron, halogeni (F, Cl, Br) pa 7.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_03_t6",
+      "type": "choice",
+      "prompt": "Atom ima razporeditev elektronov 2, 8, 3. Kateri element je to?",
+      "answers": [
+        "Aluminij",
+        "Bor",
+        "Natrij"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2 + 8 + 3 = 13 elektronov, torej Z = 13 – aluminij.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_atom_03_t7",
+      "type": "choice",
+      "prompt": "Zakaj imata natrij in kalij podobne kemijske lastnosti?",
+      "answers": [
+        "Imata enako število valenčnih elektronov.",
+        "Imata enako število lupin.",
+        "Imata enako masno število."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Oba imata 1 valenčni elektron, ki ga zlahka oddata – zato oba burno reagirata z vodo.",
+      "difficulty": 2
+    }
+  ]
+}

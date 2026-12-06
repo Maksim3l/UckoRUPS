@@ -1,0 +1,26 @@
+{
+  "id": "nar_vezi_igra",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 6,
+  "title": "Sestavi spojino",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_igra_t1",
+      "type": "game",
+      "game": "sestavi_spojino",
+      "prompt": "Koliko kationov in anionov potrebuješ, da je spojina nevtralna?",
+      "config": {
+        "pairs": "Na:Cl|K:O|Mg:Cl|Ca:O|Al:Cl|Al:O|Ca:OH|NH4:Cl|Mg:NO3|Al:SO4",
+        "seconds": "300"
+      },
+      "explanation": "Mini igra iz poglavja Kemijske vezi.",
+      "difficulty": 2
+    }
+  ]
+}
