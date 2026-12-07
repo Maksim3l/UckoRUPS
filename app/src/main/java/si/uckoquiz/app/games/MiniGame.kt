@@ -60,6 +60,7 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "vennov_diagram" -> VennGame(task, finishOnce)                // matematika SŠ: Logika in množice
         "sestavi_atom" -> AtomBuilderGame(task, finishOnce)           // kemija SŠ: Zgradba atoma in periodni sistem
         "sestavi_spojino" -> IonicCompoundGame(task, finishOnce)      // kemija SŠ: Kemijske vezi
+        "sestavi_molekulo" -> MoleculeGame(task, finishOnce)          // kemija SŠ: Kemijske vezi
         "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
         "pretvori_enote" -> UnitConverterGame(task, finishOnce)       // fizika SŠ: Gibanje
         "rezultanta_sil" -> ForceGame(task, finishOnce)               // fizika SŠ: Sile in Newtonovi zakoni
