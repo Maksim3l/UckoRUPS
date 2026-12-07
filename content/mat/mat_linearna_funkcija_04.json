@@ -1,0 +1,133 @@
+{
+  "id": "mat_linearna_funkcija_04",
+  "subjectId": "mat",
+  "chapterId": "mat_linearna_funkcija",
+  "order": 5,
+  "title": "Enačba premice",
+  "boss": false,
+  "explanation": {
+    "title": "Premica skozi točko in skozi dve točki",
+    "steps": [
+      "Premica s smernim koeficientom k skozi točko T(x₁, y₁) ima enačbo y − y₁ = k(x − x₁).",
+      "Premica skozi dve točki: najprej izračunamo k = (y₂ − y₁) / (x₂ − x₁), nato vstavimo eno od točk.",
+      "Vzporedni premici imata enak smerni koeficient (k₁ = k₂). Pravokotni premici: k₁ · k₂ = −1, npr. k = 2 in k = −½."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_linearna_funkcija_04_t1",
+      "type": "choice",
+      "prompt": "Katera je enačba premice s k = 2 skozi točko T(1, 5)?",
+      "answers": [
+        "y = 2x + 3",
+        "y = 2x + 5",
+        "y = 2x − 3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "y − 5 = 2(x − 1), y = 2x − 2 + 5 = 2x + 3.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_04_t2",
+      "type": "choice",
+      "prompt": "Katera je enačba premice skozi A(0, −1) in B(2, 3)?",
+      "answers": [
+        "y = ½x − 1",
+        "y = 2x − 1",
+        "y = 2x + 3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "k = (3 − (−1)) / (2 − 0) = 2, A leži na osi y, zato n = −1.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_04_t3",
+      "type": "choice",
+      "prompt": "Katera premica je vzporedna premici y = 3x − 2?",
+      "answers": [
+        "y = −3x + 1",
+        "y = 3x + 7",
+        "y = ⅓x − 2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vzporedni premici imata enak k = 3; n je lahko poljuben.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_04_t4",
+      "type": "choice",
+      "prompt": "Katera premica je pravokotna na premico y = 2x + 1?",
+      "answers": [
+        "y = −½x + 4",
+        "y = −2x + 1",
+        "y = ½x + 1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "k₁ · k₂ = −1, zato k₂ = −1/2.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_04_t5",
+      "type": "match",
+      "prompt": "Poveži par premic z njuno lego.",
+      "pairs": [
+        {
+          "left": "y = 2x + 1 in y = 2x − 3",
+          "right": "vzporedni"
+        },
+        {
+          "left": "y = 3x in y = −⅓x + 2",
+          "right": "pravokotni"
+        },
+        {
+          "left": "y = 4x − 1 in y = x + 5",
+          "right": "se sekata, nista pravokotni"
+        },
+        {
+          "left": "y = x + 1 in y = −x + 1",
+          "right": "pravokotni"
+        }
+      ],
+      "explanation": "Pri y = x + 1 in y = −x + 1 je 1 · (−1) = −1, zato sta pravokotni.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_04_t6",
+      "type": "choice",
+      "prompt": "Premica gre skozi točki A(−1, 4) in B(3, −4). Kolikšen je k?",
+      "answers": [
+        "−2",
+        "2",
+        "−½"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "k = (−4 − 4) / (3 − (−1)) = −8 / 4 = −2.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_04_t7",
+      "type": "choice",
+      "prompt": "Premica gre skozi A(2, 1) in je vzporedna premici y = −x + 7. Katera je njena enačba?",
+      "answers": [
+        "y = −x + 1",
+        "y = x − 1",
+        "y = −x + 3"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Vzporedna, zato k = −1. y − 1 = −(x − 2), y = −x + 3.",
+      "difficulty": 3
+    }
+  ]
+}

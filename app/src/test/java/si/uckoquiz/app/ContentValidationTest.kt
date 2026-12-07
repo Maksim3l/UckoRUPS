@@ -8,6 +8,8 @@ import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseEquation
 import si.uckoquiz.app.games.parseForceSet
 import si.uckoquiz.app.games.parseIonPairs
+import si.uckoquiz.app.games.parseLinearEquation
+import si.uckoquiz.app.games.parseLineTarget
 import si.uckoquiz.app.games.solveEquation
 import java.io.File
 
@@ -22,6 +24,7 @@ class ContentValidationTest {
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
         "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
+        "resi_enacbo", "nastavi_premico",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -244,6 +247,26 @@ class ContentValidationTest {
                         conversions.forEachIndexed { i, text ->
                             if (parseConversion(text) == null) {
                                 err("conversion ${i + 1} '$text' must look like '72 km/h -> m/s' with known units of the same quantity")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "resi_enacbo" -> {
+                        val equations = cfg["equations"]?.split("|").orEmpty()
+                        if (equations.size < 3) err("needs at least 3 rounds in config.equations")
+                        equations.forEachIndexed { i, text ->
+                            if (parseLinearEquation(text) == null) {
+                                err("equation ${i + 1} '$text' must be linear like '5x − 3 = 2x + 9' with x on the left, a whole-number solution and at most 3 steps")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "nastavi_premico" -> {
+                        val lines = cfg["lines"]?.split("|").orEmpty()
+                        if (lines.size < 3) err("needs at least 3 rounds in config.lines")
+                        lines.forEachIndexed { i, text ->
+                            if (parseLineTarget(text) == null) {
+                                err("line ${i + 1} '$text' must look like '-1/2;3' (k from SLOPES, n a whole number from -5 to 5)")
                             }
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
