@@ -66,6 +66,7 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
         "pretvori_enote" -> UnitConverterGame(task, finishOnce)       // fizika SŠ: Gibanje
         "rezultanta_sil" -> ForceGame(task, finishOnce)               // fizika SŠ: Sile in Newtonovi zakoni
+        "resi_enacbo" -> EquationSolverGame(task, finishOnce)         // matematika SŠ: Algebrski izrazi in enačbe
         else -> DemoGame(task, finishOnce)
     }
 }

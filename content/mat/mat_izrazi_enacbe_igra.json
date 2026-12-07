@@ -1,0 +1,26 @@
+{
+  "id": "mat_izrazi_enacbe_igra",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 4,
+  "title": "Reši enačbo",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_enacbe_igra_t1",
+      "type": "game",
+      "game": "resi_enacbo",
+      "prompt": "Kaj narediš na obeh straneh enačbe?",
+      "config": {
+        "equations": "x + 7 = 12|4x = 28|x − 9 = −4|3x + 5 = 20|2x − 7 = 9|−4x + 3 = 23|6 − x = 10|5x − 3 = 2x + 9|7x + 4 = 3x − 12|2x + 11 = 5x − 4|x + 8 = 3x",
+        "seconds": "300"
+      },
+      "explanation": "Mini igra iz poglavja Algebrski izrazi in enačbe.",
+      "difficulty": 2
+    }
+  ]
+}
