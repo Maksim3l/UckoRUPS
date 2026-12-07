@@ -68,6 +68,7 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "graf_funkcije" -> GraphGame(task, finishOnce)                // matematika SŠ: Linearna funkcija
         "doseci_cilj" -> TargetGame(task, finishOnce)                 // matematika SŠ: Računski izrazi
         "delez_lika" -> PercentGame(task, finishOnce)                 // matematika SŠ: Deleži in odstotki
+        "narisi_premico" -> DrawLineGame(task, finishOnce)            // matematika SŠ: Linearna funkcija
         else -> DemoGame(task, finishOnce)
     }
 }
