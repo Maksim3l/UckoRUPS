@@ -44,7 +44,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import si.uckoquiz.app.ui.components.mascotEnabled
+import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.Chapter
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Subject
@@ -52,6 +52,7 @@ import si.uckoquiz.app.domain.UserProfile
 import si.uckoquiz.app.ui.components.UckoIcon
 import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.components.UckoMascot
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.ui.sample.SampleContent
 import si.uckoquiz.app.ui.settings.LocalAppSettings
 import si.uckoquiz.app.ui.theme.LockedGrey
@@ -70,6 +71,9 @@ private val NodeSize = 64.dp
 private val BossSize = 80.dp
 private val SideSlot = 64.dp
 
+/** Učna pot predmeta in ponovitev napak, oboje iz istega branja napredka. */
+data class HomeData(val sections: List<PathSection>, val repeat: AdaptiveRules.RepeatSession?)
+
 @Composable
 fun HomeRoute(
     profile: UserProfile,
@@ -77,6 +81,7 @@ fun HomeRoute(
     subjectId: String,
     onSelectSubject: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
+    onOpenRepeat: (AdaptiveRules.RepeatSession) -> Unit = {},
     onStartExam: (String) -> Unit = {},
 ) {
 
@@ -84,13 +89,17 @@ fun HomeRoute(
         value = runCatching { repository.getSubjects() }.getOrDefault(emptyList())
     }
     val unlockAll = LocalAppSettings.current.devUnlockAll
-    val sections by produceState<List<PathSection>?>(initialValue = null, repository, subjectId, unlockAll) {
+    val data by produceState<HomeData?>(initialValue = null, repository, subjectId, unlockAll) {
         value = null
         value = runCatching {
             val chapters = repository.getChapters(subjectId)
             val lessons = chapters.associate { it.id to repository.getLessons(it.id) }
-            buildPath(chapters, lessons, repository.getProgress(), unlockAll)
-        }.getOrDefault(emptyList())
+            val progress = repository.getProgress()
+            HomeData(
+                sections = buildPath(chapters, lessons, progress, unlockAll),
+                repeat = AdaptiveRules.repeatSession(subjectId, lessons.values.flatten(), progress),
+            )
+        }.getOrDefault(HomeData(emptyList(), null))
     }
 
     HomeScreen(
@@ -98,8 +107,10 @@ fun HomeRoute(
         subjects = subjects,
         selectedSubjectId = subjectId,
         onSelectSubject = onSelectSubject,
-        sections = sections,
+        sections = data?.sections,
         onOpenLesson = onOpenLesson,
+        repeat = data?.repeat,
+        onOpenRepeat = onOpenRepeat,
         onStartExam = { onStartExam(subjectId) },
     )
 }
@@ -112,6 +123,8 @@ fun HomeScreen(
     onSelectSubject: (String) -> Unit,
     sections: List<PathSection>?,
     onOpenLesson: (String) -> Unit,
+    repeat: AdaptiveRules.RepeatSession? = null,
+    onOpenRepeat: (AdaptiveRules.RepeatSession) -> Unit = {},
     onStartExam: () -> Unit = {},
 ) {
     val color = subjectColor(selectedSubjectId)
@@ -122,6 +135,7 @@ fun HomeScreen(
             Spacer(Modifier.weight(1f))
             if (!sections.isNullOrEmpty()) ExamButton(color, onStartExam)
         }
+        if (repeat != null) RepeatCard(repeat.lesson.tasks.size, color) { onOpenRepeat(repeat) }
         when {
             sections == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = color)
@@ -131,6 +145,42 @@ fun HomeScreen(
             }
             else -> LearningPathList(sections, color, onOpenLesson)
         }
+    }
+}
+
+/** Vabilo k ponovitvi nalog, ki jih je učenec zgrešil; pokaže se samo, kadar je kaj ponavljati. */
+@Composable
+private fun RepeatCard(taskCount: Int, color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(color.copy(alpha = 0.12f))
+            .border(2.dp, color.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        UckoMascot(Modifier.size(40.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text("Ponovi, kar ti ne gre", fontWeight = FontWeight.Bold)
+            Text(
+                if (taskCount == 1) "1 naloga iz tvojih napak" else "$taskCount nalog iz tvojih napak",
+                fontSize = 13.sp,
+                color = LockedGrey,
+            )
+        }
+        Text("PONOVI", color = color, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+    }
+}
+
+@Preview(showBackground = true, widthDp = 412)
+@Composable
+private fun RepeatCardPreview() {
+    UckoQuizTheme {
+        RepeatCard(taskCount = 5, color = UckoOrange, onClick = {})
     }
 }
 

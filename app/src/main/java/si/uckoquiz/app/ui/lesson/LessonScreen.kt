@@ -73,6 +73,24 @@ fun LessonRoute(
     }
 }
 
+/**
+ * Enako, a za lekcijo, ki je ni v repozitoriju (ponovitev napak).
+ * Lekcija je že sestavljena, zato se nič ne nalaga.
+ */
+@Composable
+fun LessonRoute(
+    lesson: Lesson,
+    onClose: () -> Unit,
+    onFinished: (LessonOutcome) -> Unit,
+    startHearts: Int = LESSON_HEARTS,
+) {
+    BackHandler(onBack = onClose)
+    val sessionKey = rememberSaveable(lesson.id) { "${lesson.id}-${System.nanoTime()}" }
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        LessonSession(lesson, sessionKey, startHearts, onClose, onFinished)
+    }
+}
+
 /** Poveže zaslon z LessonViewModel; ko je lekcije konec, pošlje izid naprej. */
 @Composable
 private fun LessonSession(
