@@ -1,0 +1,155 @@
+{
+  "id": "mat_izrazi_enacbe_05",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 6,
+  "title": "Linearne neenačbe",
+  "boss": false,
+  "explanation": {
+    "title": "Neenačbe in intervali",
+    "steps": [
+      "Neenačbo rešujemo kot enačbo, z eno razliko: ko obe strani pomnožimo ali delimo z negativnim številom, se znak neenakosti obrne (npr. −2x < 6 da x > −3).",
+      "Rešitev je navadno interval: x > 2 zapišemo kot (2, ∞), x ≤ 2 pa kot (−∞, 2].",
+      "Okrogli oklepaj pomeni, da krajišče ni vključeno (<, >), oglati, da je vključeno (≤, ≥). Pri ∞ je oklepaj vedno okrogel."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_enacbe_05_t1",
+      "type": "choice",
+      "prompt": "Reši: 2x − 3 > 7",
+      "answers": [
+        "x > 5",
+        "x < 5",
+        "x > 2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2x > 10, delimo s pozitivnim 2, zato znak ostane: x > 5.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_05_t2",
+      "type": "choice",
+      "prompt": "Reši: −3x ≤ 12",
+      "answers": [
+        "x ≤ −4",
+        "x ≥ −4",
+        "x ≥ 4"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Delimo z −3, zato se znak obrne: x ≥ −4.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_05_t3",
+      "type": "match",
+      "prompt": "Poveži neenačbo z intervalom.",
+      "pairs": [
+        {
+          "left": "x > 3",
+          "right": "(3, ∞)"
+        },
+        {
+          "left": "x ≥ 3",
+          "right": "[3, ∞)"
+        },
+        {
+          "left": "x < 3",
+          "right": "(−∞, 3)"
+        },
+        {
+          "left": "x ≤ 3",
+          "right": "(−∞, 3]"
+        }
+      ],
+      "explanation": "Oglati oklepaj pomeni, da je 3 vključena v rešitev.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_05_t4",
+      "type": "choice",
+      "prompt": "Reši: 5 − x < 2",
+      "answers": [
+        "(−∞, 3)",
+        "(3, ∞)",
+        "[3, ∞)"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "−x < −3, pomnožimo z −1 in obrnemo znak: x > 3, torej (3, ∞).",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_05_t5",
+      "type": "drag",
+      "prompt": "Ali je x = −2 rešitev neenačbe?",
+      "categories": [
+        "Je rešitev",
+        "Ni rešitev"
+      ],
+      "items": [
+        {
+          "text": "x + 5 > 0",
+          "category": "Je rešitev"
+        },
+        {
+          "text": "2x ≥ −4",
+          "category": "Je rešitev"
+        },
+        {
+          "text": "3x > −6",
+          "category": "Ni rešitev"
+        },
+        {
+          "text": "−x < 1",
+          "category": "Ni rešitev"
+        },
+        {
+          "text": "4 − x ≥ 6",
+          "category": "Je rešitev"
+        },
+        {
+          "text": "x − 1 > −2",
+          "category": "Ni rešitev"
+        }
+      ],
+      "explanation": "Vstavimo x = −2. Pri 3x > −6 dobimo −6 > −6, kar ni res – pri ≥ bi bilo res.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_05_t6",
+      "type": "choice",
+      "prompt": "Katero je največje celo število, ki reši neenačbo 3x + 1 < 14?",
+      "answers": [
+        "4",
+        "5",
+        "13"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "3x < 13, x < 13/3 ≈ 4,33. Največje celo število pod tem je 4.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_05_t7",
+      "type": "choice",
+      "prompt": "Reši: 2(x − 1) ≥ 4x + 6",
+      "answers": [
+        "[−4, ∞)",
+        "(−∞, −4]",
+        "(−∞, −4)"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2x − 2 ≥ 4x + 6, −2x ≥ 8, delimo z −2 in obrnemo znak: x ≤ −4, torej (−∞, −4].",
+      "difficulty": 3
+    }
+  ]
+}

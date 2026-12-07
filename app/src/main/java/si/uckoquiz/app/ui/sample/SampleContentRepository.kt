@@ -24,6 +24,8 @@ object SampleContent {
 
     val chapters = listOf(
         Chapter(id = "mat_logika_mnozice", subjectId = "mat", order = 1, title = "Logika in množice", highSchool = true),
+        Chapter(id = "mat_izrazi_enacbe", subjectId = "mat", order = 2, title = "Algebrski izrazi in enačbe", highSchool = true),
+        Chapter(id = "mat_linearna_funkcija", subjectId = "mat", order = 3, title = "Linearna funkcija", highSchool = true),
         Chapter(id = "ang_family", subjectId = "ang", order = 1, title = "Hello & Family"),
         Chapter(id = "ang_school", subjectId = "ang", order = 2, title = "School & Daily Routine"),
         Chapter(id = "ang_home", subjectId = "ang", order = 3, title = "Food, Animals & Home"),
@@ -258,6 +260,10 @@ object SampleContent {
     val lessons: List<Lesson> = buildList {
         add(logikaMnozice01)
         add(logikaMnoziceIgra)
+        addChapter("mat", "mat_izrazi_enacbe", listOf("Računanje z algebrskimi izrazi", "Kvadrat dvočlenika in razlika kvadratov", "Razstavljanje izrazov", "Linearne enačbe", "Linearne neenačbe"),
+            "resi_enacbo", "Reši enačbo", boss = "Grof Neznanka")
+        addChapter("mat", "mat_linearna_funkcija", listOf("Funkcija in koordinatni sistem", "Linearna funkcija y = kx + n", "Ničla in presečišča z osema", "Enačba premice", "Sistem dveh linearnih enačb"),
+            "nastavi_premico", "Nastavi premico", boss = "Baron Naklon")
         addChapter("ang", "ang_family", listOf("Pozdravi", "to be", "Družina", "my / your / his / her", "Have got"),
             "sentence_builder", "Sentence Builder")
         addChapter("ang", "ang_school", listOf("Šolske potrebščine", "Ura in dnevi", "Present simple", "Moj dan", "Šolski predmeti"),

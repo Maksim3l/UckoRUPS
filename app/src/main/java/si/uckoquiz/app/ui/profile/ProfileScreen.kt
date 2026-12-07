@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -26,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +55,7 @@ import si.uckoquiz.app.ui.theme.UckoBlue
 import si.uckoquiz.app.ui.theme.UckoGold
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
+import si.uckoquiz.app.ui.theme.UckoRed
 
 private val HintGrey = Color(0xFF8A8F98)
 private val CardBorder = Color(0xFFE6E6E6)
@@ -131,14 +134,16 @@ fun ProfileScreen(
     }
 }
 
-/** Zavihek Nastavitve: samo nastavitve (isti seznam kot na profilu). */
+/** Zavihek Nastavitve: nastavitve (isti seznam kot na profilu) in odjava. */
 @Composable
 fun SettingsScreen(
     profile: UserProfile,
     settings: AppSettings,
     onSettingsChange: (AppSettings) -> Unit,
     onProfileChange: (UserProfile) -> Unit,
+    onSignOut: () -> Unit = {},
 ) {
+    var confirmSignOut by remember { mutableStateOf(false) }
     Column(
         Modifier
             .fillMaxSize()
@@ -148,6 +153,33 @@ fun SettingsScreen(
         Text("Nastavitve", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
         SettingsSection(profile, settings, onSettingsChange, onProfileChange)
+        HorizontalDivider(color = CardBorder)
+        Text(
+            "Odjava",
+            style = MaterialTheme.typography.bodyLarge,
+            color = UckoRed,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { confirmSignOut = true }
+                .padding(vertical = 14.dp),
+        )
+    }
+    if (confirmSignOut) {
+        AlertDialog(
+            onDismissRequest = { confirmSignOut = false },
+            title = { Text("Odjava") },
+            text = { Text("Se res želiš odjaviti? Tvoj napredek ostane shranjen v računu.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmSignOut = false
+                    onSignOut()
+                }) { Text("Odjavi me", color = UckoRed) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmSignOut = false }) { Text("Prekliči") }
+            },
+        )
     }
 }
 

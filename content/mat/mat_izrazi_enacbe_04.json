@@ -1,0 +1,133 @@
+{
+  "id": "mat_izrazi_enacbe_04",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 5,
+  "title": "Linearne enačbe",
+  "boss": false,
+  "explanation": {
+    "title": "Reševanje linearne enačbe",
+    "steps": [
+      "Rešitev enačbe je vrednost neznanke, pri kateri je enakost resnična. Enačbo preoblikujemo tako, da na obeh straneh naredimo isto: prištejemo ali odštejemo isto število, ali obe strani pomnožimo oz. delimo z istim neničelnim številom.",
+      "Vrstni red: odpravimo oklepaje in ulomke (pomnožimo z najmanjšim skupnim večkratnikom imenovalcev), člene z x zberemo na eni strani, števila na drugi, nato delimo s koeficientom pred x.",
+      "Če dobimo 0 · x = 5, enačba nima rešitve. Če dobimo 0 · x = 0, je rešitev vsako realno število."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_enacbe_04_t1",
+      "type": "choice",
+      "prompt": "Reši: 3x − 4 = 11",
+      "answers": [
+        "x = 5",
+        "x = 7/3",
+        "x = 15"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "3x = 15, zato x = 5. Preizkus: 3 · 5 − 4 = 11.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_04_t2",
+      "type": "choice",
+      "prompt": "Reši: 2(x − 3) = x + 4",
+      "answers": [
+        "x = 7",
+        "x = 10",
+        "x = 1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2x − 6 = x + 4, zato x = 10. x = 7 dobiš, če pozabiš pomnožiti tudi −3 z 2.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_04_t3",
+      "type": "choice",
+      "prompt": "Reši: x/2 + x/3 = 5",
+      "answers": [
+        "x = 6",
+        "x = 1",
+        "x = 30"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pomnožimo s 6: 3x + 2x = 30, 5x = 30, x = 6.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_04_t4",
+      "type": "choice",
+      "prompt": "Koliko rešitev ima enačba 2(x + 1) = 2x + 5?",
+      "answers": [
+        "Nobene",
+        "Eno",
+        "Neskončno mnogo"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2x + 2 = 2x + 5 da 0 · x = 3, kar ni res za noben x.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_04_t5",
+      "type": "choice",
+      "prompt": "Koliko rešitev ima enačba 3(x − 2) = 3x − 6?",
+      "answers": [
+        "Eno",
+        "Nobene",
+        "Neskončno mnogo"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Obe strani sta enaki izraz, dobimo 0 · x = 0, kar velja za vsak x.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_04_t6",
+      "type": "match",
+      "prompt": "Poveži enačbo z rešitvijo.",
+      "pairs": [
+        {
+          "left": "x + 5 = 2",
+          "right": "x = −3"
+        },
+        {
+          "left": "4x = −20",
+          "right": "x = −5"
+        },
+        {
+          "left": "2x − 1 = x + 3",
+          "right": "x = 4"
+        },
+        {
+          "left": "5 − 2x = 1",
+          "right": "x = 2"
+        }
+      ],
+      "explanation": "Pri 5 − 2x = 1: −2x = −4, delimo z −2 in dobimo x = 2.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_04_t7",
+      "type": "choice",
+      "prompt": "Vsota treh zaporednih naravnih števil je 72. Katero je najmanjše?",
+      "answers": [
+        "24",
+        "23",
+        "22"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "n + (n + 1) + (n + 2) = 72, 3n + 3 = 72, n = 23. Števila so 23, 24 in 25.",
+      "difficulty": 3
+    }
+  ]
+}

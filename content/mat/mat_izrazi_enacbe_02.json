@@ -1,0 +1,160 @@
+{
+  "id": "mat_izrazi_enacbe_02",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 2,
+  "title": "Kvadrat dvočlenika in razlika kvadratov",
+  "boss": false,
+  "explanation": {
+    "title": "Pravila za hitro množenje",
+    "steps": [
+      "Kvadrat vsote: (a + b)² = a² + 2ab + b². Kvadrat razlike: (a − b)² = a² − 2ab + b².",
+      "Razlika kvadratov: (a − b)(a + b) = a² − b² – srednja člena se odštejeta.",
+      "Pogosta napaka: (a + b)² ni enako a² + b², ker manjka dvojni produkt 2ab."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_enacbe_02_t1",
+      "type": "choice",
+      "prompt": "(x + 3)² = ?",
+      "answers": [
+        "x² + 9",
+        "x² + 6x + 9",
+        "x² + 3x + 9"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "a² + 2ab + b² = x² + 2 · x · 3 + 9 = x² + 6x + 9.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_02_t2",
+      "type": "choice",
+      "prompt": "(2a − 5)² = ?",
+      "answers": [
+        "4a² − 20a + 25",
+        "4a² − 10a + 25",
+        "4a² + 25",
+        "2a² − 20a + 25"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "(2a)² − 2 · 2a · 5 + 5² = 4a² − 20a + 25.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_02_t3",
+      "type": "choice",
+      "prompt": "(x − 4)(x + 4) = ?",
+      "answers": [
+        "x² − 8x − 16",
+        "x² − 16",
+        "x² + 16"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "To je razlika kvadratov: x² − 4² = x² − 16.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_02_t4",
+      "type": "match",
+      "prompt": "Poveži produkt z rezultatom.",
+      "pairs": [
+        {
+          "left": "(a + 1)²",
+          "right": "a² + 2a + 1"
+        },
+        {
+          "left": "(a − 1)²",
+          "right": "a² − 2a + 1"
+        },
+        {
+          "left": "(a − 1)(a + 1)",
+          "right": "a² − 1"
+        },
+        {
+          "left": "(3a + 2)²",
+          "right": "9a² + 12a + 4"
+        }
+      ],
+      "explanation": "Pri (3a + 2)² je dvojni produkt 2 · 3a · 2 = 12a.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_02_t5",
+      "type": "choice",
+      "prompt": "Izračunaj na pamet 51² s kvadratom vsote.",
+      "answers": [
+        "2501",
+        "2601",
+        "2551"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "51² = (50 + 1)² = 2500 + 100 + 1 = 2601.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_02_t6",
+      "type": "choice",
+      "prompt": "Izračunaj 49 · 51 z razliko kvadratov.",
+      "answers": [
+        "2499",
+        "2501",
+        "2450"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "49 · 51 = (50 − 1)(50 + 1) = 50² − 1² = 2499.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_02_t7",
+      "type": "drag",
+      "prompt": "Ali enakost velja za vsak x?",
+      "categories": [
+        "Velja",
+        "Ne velja"
+      ],
+      "items": [
+        {
+          "text": "(x + 2)² = x² + 4x + 4",
+          "category": "Velja"
+        },
+        {
+          "text": "(x + 2)² = x² + 4",
+          "category": "Ne velja"
+        },
+        {
+          "text": "(x − 3)² = x² − 6x + 9",
+          "category": "Velja"
+        },
+        {
+          "text": "(x − 3)² = x² − 9",
+          "category": "Ne velja"
+        },
+        {
+          "text": "(2x)² = 4x²",
+          "category": "Velja"
+        },
+        {
+          "text": "(x − 5)(x + 5) = x² − 25",
+          "category": "Velja"
+        },
+        {
+          "text": "(x − 1)² = x² − 2x − 1",
+          "category": "Ne velja"
+        }
+      ],
+      "explanation": "Pri kvadratu razlike je zadnji člen vedno pozitiven: (x − 1)² = x² − 2x + 1.",
+      "difficulty": 3
+    }
+  ]
+}
