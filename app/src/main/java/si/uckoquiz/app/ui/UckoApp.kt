@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -13,6 +14,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -28,11 +30,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import si.uckoquiz.app.data.FirebaseAuthRepository
+import si.uckoquiz.app.data.FirestoreProfileRepository
 import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.AuthRepository
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Lesson
 import si.uckoquiz.app.domain.UserProfile
+import si.uckoquiz.app.domain.newerProfile
 import si.uckoquiz.app.ui.auth.SignInRoute
 import si.uckoquiz.app.ui.exam.ExamRoute
 import si.uckoquiz.app.ui.home.HomeRoute
@@ -79,9 +83,31 @@ fun UckoApp() {
     val uid = user?.uid
     val store = remember(uid) { uid?.let { LocalProfileStore(context, it) } }
     val settingsStore = remember { SettingsStore(context) }
+    val cloud = remember(uid) { uid?.let { FirestoreProfileRepository(it) } }
+    val scope = rememberCoroutineScope()
     // Ob odprtju: nov dan napolni srčke, niz se prekine, če včeraj ni bilo učenja (UQ-38).
     var profile by remember(uid) {
         mutableStateOf(store?.load()?.let { ProgressRules.refreshForToday(it, LocalDate.now()) }?.also { store?.save(it) })
+    }
+    // Profil je tudi v oblaku (users/{uid}), da ga uporabnik ima na vsakem telefonu.
+    // Brez profila na telefonu se uvod pokaže šele, ko je jasno, da ga ni niti v oblaku.
+    var cloudChecked by remember(uid) { mutableStateOf(false) }
+    LaunchedEffect(uid) {
+        if (cloud == null) return@LaunchedEffect
+        val remote = runCatching { cloud.load() }
+        val chosen = newerProfile(profile, remote.getOrNull())?.let { ProgressRules.refreshForToday(it, LocalDate.now()) }
+        if (chosen != null) {
+            store?.save(chosen)
+            profile = chosen
+            // Če branje ni uspelo (brez povezave), telefon ne sme prepisati morda novejšega profila v oblaku.
+            if (remote.isSuccess && chosen != remote.getOrNull()) runCatching { cloud.save(chosen) }
+        }
+        cloudChecked = true
+    }
+    fun saveProfile(newProfile: UserProfile) {
+        store?.save(newProfile)
+        profile = newProfile
+        scope.launch { runCatching { cloud?.save(newProfile) } }
     }
     var settings by remember { mutableStateOf(settingsStore.load()) }
     ReminderEffect(profileReady = user != null && profile != null, settings = settings)
@@ -92,11 +118,10 @@ fun UckoApp() {
                 val current = profile
                 if (user == null) {
                     SignInRoute(auth, onSignedIn = { user = it })
+                } else if (current == null && !cloudChecked) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 } else if (current == null) {
-                    OnboardingScreen(onFinish = { newProfile ->
-                        store?.save(newProfile)
-                        profile = newProfile
-                    })
+                    OnboardingScreen(onFinish = { saveProfile(it) })
                 } else {
                     MainTabs(
                         profile = current,
@@ -105,10 +130,7 @@ fun UckoApp() {
                             settingsStore.save(it)
                             settings = it
                         },
-                        onProfileChange = {
-                            store?.save(it)
-                            profile = it
-                        },
+                        onProfileChange = { saveProfile(it) },
                         // Odjava: profil in stanje zavihkov sta vezana na uid, zato se ob tem pozabita.
                         onSignOut = {
                             auth.signOut()

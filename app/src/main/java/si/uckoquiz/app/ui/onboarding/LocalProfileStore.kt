@@ -6,9 +6,9 @@ import androidx.core.content.edit
 import si.uckoquiz.app.domain.UserProfile
 
 /**
- * Začasno lokalno shranjevanje profila (SharedPreferences), da se uvod pokaže samo ob prvem zagonu.
+ * Kopija profila na telefonu (SharedPreferences): aplikacija se odpre takoj, tudi brez povezave.
  * Vsak uporabnik (uid) ima svojo datoteko, zato več računov na istem telefonu ne deli profila.
- * kasneje shranjevanje profila v Firestore (UQ-15, Nikita M)
+ * Glavni profil je v Firestore (FirestoreProfileRepository, users/{uid}).
  */
 class LocalProfileStore(context: Context, uid: String) {
     private val prefs = context.applicationContext
