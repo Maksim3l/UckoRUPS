@@ -11,7 +11,7 @@ object ContentSeeder {
     suspend fun seed(context: Context, db: FirebaseFirestore = FirebaseFirestore.getInstance()) {
         uploadArray(context, db, "subjects.json", "subjects")
         uploadArray(context, db, "chapters.json", "chapters")
-        for (dir in listOf("mat", "ang", "nar", "fiz")) {
+        for (dir in listOf("mat", "nar", "fiz")) {
             val files = context.assets.list(dir)?.filter { it.endsWith(".json") } ?: emptyList()
             for (file in files) {
                 val lesson = JSONObject(read(context, "$dir/$file"))
