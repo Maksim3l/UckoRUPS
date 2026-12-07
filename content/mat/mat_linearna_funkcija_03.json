@@ -1,0 +1,156 @@
+{
+  "id": "mat_linearna_funkcija_03",
+  "subjectId": "mat",
+  "chapterId": "mat_linearna_funkcija",
+  "order": 3,
+  "title": "Ničla in presečišča z osema",
+  "boss": false,
+  "explanation": {
+    "title": "Kje graf seka osi?",
+    "steps": [
+      "Ničla x₀ je tisti x, pri katerem je f(x) = 0. Tam graf seka os x, v točki (x₀, 0).",
+      "Za f(x) = kx + n (k ≠ 0) rešimo kx + n = 0 in dobimo x₀ = −n / k. Graf seka os y v točki (0, n).",
+      "Na eni strani ničle so vrednosti funkcije pozitivne, na drugi negativne. Konstantna funkcija f(x) = c (c ≠ 0) ničle nima."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_linearna_funkcija_03_t1",
+      "type": "choice",
+      "prompt": "Ničla funkcije f(x) = 2x − 8 je …",
+      "answers": [
+        "x₀ = −4",
+        "x₀ = 4",
+        "x₀ = 8"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2x − 8 = 0, 2x = 8, x₀ = 4.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_03_t2",
+      "type": "choice",
+      "prompt": "V kateri točki graf funkcije f(x) = −3x + 6 seka os x?",
+      "answers": [
+        "(0, 6)",
+        "(2, 0)",
+        "(−2, 0)"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "−3x + 6 = 0, x = 2. (0, 6) je presečišče z osjo y.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_03_t3",
+      "type": "match",
+      "prompt": "Poveži funkcijo z njeno ničlo.",
+      "pairs": [
+        {
+          "left": "f(x) = x + 5",
+          "right": "x₀ = −5"
+        },
+        {
+          "left": "f(x) = 4x − 2",
+          "right": "x₀ = ½"
+        },
+        {
+          "left": "f(x) = −2x − 6",
+          "right": "x₀ = −3"
+        },
+        {
+          "left": "f(x) = ½x − 1",
+          "right": "x₀ = 2"
+        }
+      ],
+      "explanation": "Vsakič rešiš enačbo f(x) = 0, npr. 4x − 2 = 0 da x = 2/4 = ½.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_03_t4",
+      "type": "choice",
+      "prompt": "Katera funkcija nima ničle?",
+      "answers": [
+        "f(x) = 3x",
+        "f(x) = 5",
+        "f(x) = −x + 1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Graf f(x) = 5 je vodoravna premica nad osjo x in je nikoli ne seka.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_03_t5",
+      "type": "choice",
+      "prompt": "f(x) = 2x − 4. Za katere x je f(x) > 0?",
+      "answers": [
+        "x > 2",
+        "x < 2",
+        "x > −4"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2x − 4 > 0, 2x > 4, x > 2. Funkcija narašča, zato je desno od ničle pozitivna.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_03_t6",
+      "type": "drag",
+      "prompt": "f(x) = −x + 3. Kakšna je vrednost funkcije pri danem x?",
+      "categories": [
+        "Pozitivna",
+        "Nič",
+        "Negativna"
+      ],
+      "items": [
+        {
+          "text": "x = 0",
+          "category": "Pozitivna"
+        },
+        {
+          "text": "x = 3",
+          "category": "Nič"
+        },
+        {
+          "text": "x = 5",
+          "category": "Negativna"
+        },
+        {
+          "text": "x = −1",
+          "category": "Pozitivna"
+        },
+        {
+          "text": "x = 4",
+          "category": "Negativna"
+        },
+        {
+          "text": "x = 2",
+          "category": "Pozitivna"
+        }
+      ],
+      "explanation": "Ničla je x₀ = 3. Funkcija pada, zato je levo od 3 pozitivna, desno negativna.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_03_t7",
+      "type": "choice",
+      "prompt": "Kolikšna je ploščina trikotnika, ki ga graf funkcije f(x) = −2x + 4 oklepa s koordinatnima osema?",
+      "answers": [
+        "8",
+        "4",
+        "2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Graf seka osi v (0, 4) in (2, 0). Trikotnik je pravokoten s katetama 2 in 4: p = 2 · 4 / 2 = 4.",
+      "difficulty": 3
+    }
+  ]
+}

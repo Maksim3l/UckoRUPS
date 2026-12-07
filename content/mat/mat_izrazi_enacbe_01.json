@@ -1,0 +1,158 @@
+{
+  "id": "mat_izrazi_enacbe_01",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 1,
+  "title": "Računanje z algebrskimi izrazi",
+  "boss": false,
+  "explanation": {
+    "title": "Algebrski izrazi",
+    "steps": [
+      "Podobni členi imajo enake spremenljivke z enakimi potencami (npr. 3x²y in −x²y). Seštevamo jih tako, da seštejemo koeficiente: 3a + 5a = 8a.",
+      "Pri množenju potenc z isto osnovo eksponente seštejemo: aᵐ · aⁿ = aᵐ⁺ⁿ. Pri potenciranju potence jih zmnožimo: (aᵐ)ⁿ = aᵐⁿ.",
+      "Vsoto množimo člen za členom: a(b + c) = ab + ac in (a + b)(c + d) = ac + ad + bc + bd. Nato združimo podobne člene."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_enacbe_01_t1",
+      "type": "choice",
+      "prompt": "Poenostavi 3a + 5b − a + 2b.",
+      "answers": [
+        "2a + 7b",
+        "4a + 7b",
+        "9ab",
+        "2a + 3b"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Združimo podobne člene: 3a − a = 2a in 5b + 2b = 7b. Členov z a in b ne moremo sešteti med sabo.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_01_t2",
+      "type": "choice",
+      "prompt": "Koliko je x³ · x⁴?",
+      "answers": [
+        "x¹²",
+        "x⁷",
+        "2x⁷"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pri množenju potenc z isto osnovo eksponente seštejemo: 3 + 4 = 7.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_izrazi_enacbe_01_t3",
+      "type": "choice",
+      "prompt": "Koliko je (2a²)³?",
+      "answers": [
+        "6a⁶",
+        "8a⁵",
+        "8a⁶"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Potenciramo vsak faktor: 2³ = 8 in (a²)³ = a⁶.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_01_t4",
+      "type": "match",
+      "prompt": "Poveži izraz s poenostavljeno obliko.",
+      "pairs": [
+        {
+          "left": "2(x + 3)",
+          "right": "2x + 6"
+        },
+        {
+          "left": "−3(a − 2)",
+          "right": "−3a + 6"
+        },
+        {
+          "left": "x(x − 4)",
+          "right": "x² − 4x"
+        },
+        {
+          "left": "(x + 1)(x + 2)",
+          "right": "x² + 3x + 2"
+        }
+      ],
+      "explanation": "Pri −3(a − 2) pazi na predznak: −3 · (−2) = +6.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_01_t5",
+      "type": "drag",
+      "prompt": "Ali je člen podoben členu 3x²y?",
+      "categories": [
+        "Podoben",
+        "Ni podoben"
+      ],
+      "items": [
+        {
+          "text": "−x²y",
+          "category": "Podoben"
+        },
+        {
+          "text": "5yx²",
+          "category": "Podoben"
+        },
+        {
+          "text": "3xy²",
+          "category": "Ni podoben"
+        },
+        {
+          "text": "x²",
+          "category": "Ni podoben"
+        },
+        {
+          "text": "½x²y",
+          "category": "Podoben"
+        },
+        {
+          "text": "3x²y²",
+          "category": "Ni podoben"
+        }
+      ],
+      "explanation": "Podobni členi se lahko razlikujejo le v koeficientu. Vrstni red faktorjev (yx² = x²y) ni pomemben, potence pa morajo biti enake.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_01_t6",
+      "type": "choice",
+      "prompt": "Poenostavi (x + 3)(x − 5).",
+      "answers": [
+        "x² − 2x − 15",
+        "x² − 15",
+        "x² + 2x − 15",
+        "x² − 8x − 15"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vsak člen z vsakim: x² − 5x + 3x − 15 = x² − 2x − 15.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_izrazi_enacbe_01_t7",
+      "type": "choice",
+      "prompt": "Kolikšna je vrednost izraza 2a² − 3a za a = −2?",
+      "answers": [
+        "2",
+        "14",
+        "−2",
+        "−14"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2 · (−2)² − 3 · (−2) = 2 · 4 + 6 = 14. Negativno število pri potenciranju vedno daj v oklepaj.",
+      "difficulty": 3
+    }
+  ]
+}

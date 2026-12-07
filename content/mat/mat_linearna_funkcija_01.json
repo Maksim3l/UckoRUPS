@@ -1,0 +1,159 @@
+{
+  "id": "mat_linearna_funkcija_01",
+  "subjectId": "mat",
+  "chapterId": "mat_linearna_funkcija",
+  "order": 1,
+  "title": "Funkcija in koordinatni sistem",
+  "boss": false,
+  "explanation": {
+    "title": "Kaj je funkcija?",
+    "steps": [
+      "Funkcija f vsakemu x iz definicijskega območja priredi natanko en y = f(x). En x ne sme imeti dveh različnih vrednosti.",
+      "Točko v ravnini zapišemo T(x, y): x je abscisa, y ordinata. Osi razdelita ravnino na štiri kvadrante (I. desno zgoraj, nato v nasprotni smeri urinega kazalca).",
+      "Graf funkcije sestavljajo vse točke (x, f(x)). Točka leži na grafu, če po vstavitvi x dobimo ravno njen y."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_linearna_funkcija_01_t1",
+      "type": "choice",
+      "prompt": "f(x) = 3x − 2. Koliko je f(4)?",
+      "answers": [
+        "14",
+        "10",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "f(4) = 3 · 4 − 2 = 10.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_01_t2",
+      "type": "choice",
+      "prompt": "V katerem kvadrantu leži točka T(−3, 2)?",
+      "answers": [
+        "I.",
+        "II.",
+        "III.",
+        "IV."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "x je negativen, y pozitiven: levo zgoraj, to je II. kvadrant.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_01_t3",
+      "type": "match",
+      "prompt": "Poveži točko z njeno lego.",
+      "pairs": [
+        {
+          "left": "A(4, 1)",
+          "right": "I. kvadrant"
+        },
+        {
+          "left": "B(−2, −5)",
+          "right": "III. kvadrant"
+        },
+        {
+          "left": "C(3, −1)",
+          "right": "IV. kvadrant"
+        },
+        {
+          "left": "D(0, 3)",
+          "right": "na osi y"
+        },
+        {
+          "left": "E(−2, 0)",
+          "right": "na osi x"
+        }
+      ],
+      "explanation": "Točka z x = 0 leži na osi y, točka z y = 0 pa na osi x – ni v nobenem kvadrantu.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_01_t4",
+      "type": "choice",
+      "prompt": "Ali točka T(2, 5) leži na grafu funkcije f(x) = 2x + 1?",
+      "answers": [
+        "Da",
+        "Ne"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "f(2) = 2 · 2 + 1 = 5, kar je ravno y točke T.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_01_t5",
+      "type": "drag",
+      "prompt": "Ali je to funkcija?",
+      "categories": [
+        "Je funkcija",
+        "Ni funkcija"
+      ],
+      "items": [
+        {
+          "text": "{(1, 2), (2, 3), (3, 4)}",
+          "category": "Je funkcija"
+        },
+        {
+          "text": "{(1, 2), (1, 5), (2, 3)}",
+          "category": "Ni funkcija"
+        },
+        {
+          "text": "{(0, 0), (1, 1), (−1, 1)}",
+          "category": "Je funkcija"
+        },
+        {
+          "text": "{(2, 1), (2, 2)}",
+          "category": "Ni funkcija"
+        },
+        {
+          "text": "y = x²",
+          "category": "Je funkcija"
+        },
+        {
+          "text": "{(5, 0), (6, 0), (7, 0)}",
+          "category": "Je funkcija"
+        }
+      ],
+      "explanation": "Različni x lahko imajo isti y, en x pa ne sme imeti dveh y – zato {(1, 2), (1, 5), …} ni funkcija.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_01_t6",
+      "type": "choice",
+      "prompt": "f(x) = x² − 1. Koliko je f(−3)?",
+      "answers": [
+        "8",
+        "−10",
+        "10"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "(−3)² − 1 = 9 − 1 = 8.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_01_t7",
+      "type": "choice",
+      "prompt": "Za kateri x je vrednost funkcije f(x) = 2x − 6 enaka 0?",
+      "answers": [
+        "x = −6",
+        "x = 3",
+        "x = −3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2x − 6 = 0, 2x = 6, x = 3.",
+      "difficulty": 2
+    }
+  ]
+}

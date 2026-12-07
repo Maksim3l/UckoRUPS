@@ -1,8 +1,8 @@
 {
   "id": "mat_funkcije_igra",
   "subjectId": "mat",
-  "chapterId": "mat_funkcije",
-  "order": 1,
+  "chapterId": "mat_linearna_funkcija",
+  "order": 7,
   "title": "Lovilec grafov",
   "boss": false,
   "explanation": {

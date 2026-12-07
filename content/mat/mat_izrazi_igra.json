@@ -1,8 +1,8 @@
 {
   "id": "mat_izrazi_igra",
   "subjectId": "mat",
-  "chapterId": "mat_izrazi",
-  "order": 1,
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 7,
   "title": "Doseči cilj",
   "boss": false,
   "explanation": {

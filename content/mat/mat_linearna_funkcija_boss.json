@@ -1,0 +1,31 @@
+{
+  "id": "mat_linearna_funkcija_boss",
+  "subjectId": "mat",
+  "chapterId": "mat_linearna_funkcija",
+  "order": 8,
+  "title": "Baron Naklon",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_linearna_funkcija_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Barona Naklona!",
+      "config": {
+        "bossName": "Baron Naklon",
+        "bossIcon": "k",
+        "seconds": "30",
+        "questions": "f(x) = 4x − 3. Koliko je f(2)?|V katerem kvadrantu leži T(5, −2)?|Smerni koeficient funkcije f(x) = 7 − 2x je …|Graf f(x) = −x + 6 seka os y v točki …|Ničla funkcije f(x) = 3x + 12 je …|Funkcija f(x) = −5x + 1 …|Kolikšen je k premice skozi A(1, 1) in B(4, 7)?|Premica s k = −1 skozi T(2, 3) je …|Vzporednica k y = ½x + 2 ima k = …|Pravokotnica na y = 3x ima k = …|Reši sistem: x + y = 10, x − y = 4|Sistem y = x + 2, y = x − 1 ima …",
+        "options": "5;11;−5|IV.;II.;III.|−2;7;2|(0, 6);(6, 0);(0, −1)|x₀ = −4;x₀ = 4;x₀ = 12|pada;narašča;je konstantna|2;6;½|y = −x + 5;y = −x + 3;y = x + 1|½;−2;2|−⅓;−3;⅓|(7, 3);(3, 7);(6, 4)|nobene rešitve;eno rešitev;neskončno rešitev",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "4 · 2 − 3 = 5.|x pozitiven, y negativen.|k je koeficient pred x.|Na osi y je x = 0, zato y = n.|3x + 12 = 0, x = −4.|k = −5 < 0.|(7 − 1) / (4 − 1) = 2.|y − 3 = −(x − 2).|Vzporedni premici imata enak k.|k₁ · k₂ = −1.|2x = 14, x = 7, y = 3.|Vzporedni premici se ne sekata."
+      },
+      "explanation": "Boss level iz poglavja Linearna funkcija.",
+      "difficulty": 3
+    }
+  ]
+}

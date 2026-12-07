@@ -1,0 +1,31 @@
+{
+  "id": "mat_izrazi_enacbe_boss",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 8,
+  "title": "Grof Neznanka",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_enacbe_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Grofa Neznanko!",
+      "config": {
+        "bossName": "Grof Neznanka",
+        "bossIcon": "x",
+        "seconds": "30",
+        "questions": "Poenostavi 5x − 2y − 3x + 7y.|a⁵ · a³ = ?|(x + 5)² = ?|(3a − 1)² = ?|(y − 6)(y + 6) = ?|Razstavi do konca: 8x² − 12x|Razstavi: x² − 7x + 10|Razstavi: 9a² − 4|Reši: 4x + 9 = 1|Reši: 3(x + 2) = x − 4|Reši: −2x > 8|Enačba 0 · x = 7 ima …",
+        "options": "2x + 5y;8x + 5y;7xy|a⁸;a¹⁵;2a⁸|x² + 10x + 25;x² + 25;x² + 5x + 25|9a² − 6a + 1;9a² − 1;3a² − 6a + 1|y² − 36;y² − 12y − 36;y² + 36|4x(2x − 3);4(2x² − 3x);8x(x − 12)|(x − 2)(x − 5);(x + 2)(x + 5);(x − 1)(x − 10)|(3a − 2)(3a + 2);(3a − 2)²;(9a − 2)(a + 2)|x = −2;x = 2;x = 2,5|x = −5;x = −1;x = 5|x < −4;x > −4;x < 4|nobene rešitve;rešitev x = 7;neskončno rešitev",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "5x − 3x = 2x, −2y + 7y = 5y.|Eksponente seštejemo: 5 + 3 = 8.|Dvojni produkt: 2 · x · 5 = 10x.|(3a)² − 2 · 3a · 1 + 1.|Razlika kvadratov.|Največji skupni faktor je 4x.|Vsota −7, produkt 10: −2 in −5.|9a² = (3a)², 4 = 2².|4x = −8, x = −2.|3x + 6 = x − 4, 2x = −10.|Delimo z −2 in obrnemo znak.|Noben x pomnožen z 0 ne da 7."
+      },
+      "explanation": "Boss level iz poglavja Algebrski izrazi in enačbe.",
+      "difficulty": 3
+    }
+  ]
+}
