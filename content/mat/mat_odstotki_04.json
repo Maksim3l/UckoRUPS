@@ -1,0 +1,160 @@
+{
+  "id": "mat_odstotki_04",
+  "subjectId": "mat",
+  "chapterId": "mat_odstotki",
+  "order": 5,
+  "title": "Obrestni račun",
+  "boss": false,
+  "explanation": {
+    "title": "Navadne obresti",
+    "steps": [
+      "Obresti so plačilo za izposojeni denar. Glavnica G je vložen znesek, obrestna mera p pa pove, koliko odstotkov glavnice dobimo v enem letu.",
+      "Navadne obresti: o = G · p/100 · t, kjer je t čas v letih. Primer: 500 € pri 4 % za eno leto da 500 · 0,04 = 20 € obresti.",
+      "Za mesece vzamemo t = m/12. Primer: 6 mesecev je t = 0,5, zato so obresti polovica letnih."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_odstotki_04_t1",
+      "type": "choice",
+      "prompt": "Koliko obresti prinese 500 € pri 4 % letni obrestni meri v enem letu?",
+      "answers": [
+        "20 €",
+        "4 €",
+        "40 €",
+        "25 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "500 · 4/100 = 20 €.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_04_t2",
+      "type": "choice",
+      "prompt": "Koliko obresti prinese 1200 € pri 5 % letni meri v 6 mesecih?",
+      "answers": [
+        "30 €",
+        "60 €",
+        "15 €",
+        "600 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Letne obresti so 60 €, za pol leta pa polovica: 1200 · 0,05 · 0,5 = 30 €.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_04_t3",
+      "type": "choice",
+      "prompt": "Glavnica 800 € je naložena 2 leti pri 3 % letni meri (navadne obresti). Koliko so obresti?",
+      "answers": [
+        "48 €",
+        "24 €",
+        "96 €",
+        "54 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "800 · 0,03 = 24 € na leto, v dveh letih 48 €.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_04_t4",
+      "type": "choice",
+      "prompt": "Vloga 2000 € je v enem letu prinesla 120 € obresti. Kolikšna je letna obrestna mera?",
+      "answers": [
+        "6 %",
+        "12 %",
+        "1,6 %",
+        "60 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "120/2000 = 0,06, torej 6 %.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_04_t5",
+      "type": "match",
+      "prompt": "Poveži vlogo z obrestmi za eno leto.",
+      "pairs": [
+        {
+          "left": "1000 € pri 2 %",
+          "right": "20 €"
+        },
+        {
+          "left": "500 € pri 6 %",
+          "right": "30 €"
+        },
+        {
+          "left": "250 € pri 4 %",
+          "right": "10 €"
+        },
+        {
+          "left": "2000 € pri 2,5 %",
+          "right": "50 €"
+        }
+      ],
+      "explanation": "V vsakem primeru glavnico pomnožimo z obrestno mero, deljeno s 100.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_04_t6",
+      "type": "drag",
+      "prompt": "Presežejo obresti v enem letu 40 €?",
+      "categories": [
+        "Več kot 40 €",
+        "Manj kot 40 €"
+      ],
+      "items": [
+        {
+          "text": "800 € pri 6 %",
+          "category": "Več kot 40 €"
+        },
+        {
+          "text": "1000 € pri 3 %",
+          "category": "Manj kot 40 €"
+        },
+        {
+          "text": "1500 € pri 4 %",
+          "category": "Več kot 40 €"
+        },
+        {
+          "text": "600 € pri 5 %",
+          "category": "Manj kot 40 €"
+        },
+        {
+          "text": "2000 € pri 2,5 %",
+          "category": "Več kot 40 €"
+        },
+        {
+          "text": "900 € pri 2 %",
+          "category": "Manj kot 40 €"
+        }
+      ],
+      "explanation": "Obresti so 48 €, 30 €, 60 €, 30 €, 50 € in 18 €. Visoka mera pri majhni glavnici lahko da manj kot nizka mera pri veliki.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_04_t7",
+      "type": "choice",
+      "prompt": "Jaka je 2500 € naložil za 9 mesecev pri 4 % letni meri. Koliko obresti dobi?",
+      "answers": [
+        "75 €",
+        "100 €",
+        "90 €",
+        "225 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "t = 9/12 = 0,75, zato 2500 · 0,04 · 0,75 = 75 €.",
+      "difficulty": 3
+    }
+  ]
+}

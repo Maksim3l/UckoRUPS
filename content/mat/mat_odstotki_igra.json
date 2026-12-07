@@ -2,7 +2,7 @@
   "id": "mat_odstotki_igra",
   "subjectId": "mat",
   "chapterId": "mat_odstotki",
-  "order": 1,
+  "order": 4,
   "title": "Koliko je zapolnjeno?",
   "boss": false,
   "explanation": {
