@@ -26,15 +26,14 @@ data class DragItem(val text: String = "", val category: String = "")
 
 data class Task(
     val id: String = "",
-    val type: String = "choice",                // choice | match | drag | listen | game
+    val type: String = "choice",                // choice | match | drag | game
     val prompt: String = "",
-    val answers: List<String> = emptyList(),    // choice, listen
+    val answers: List<String> = emptyList(),    // choice
     val correct: List<Int> = emptyList(),       // indexes into answers
     val pairs: List<MatchPair> = emptyList(),   // match
     val categories: List<String> = emptyList(), // drag
     val items: List<DragItem> = emptyList(),    // drag
-    val audioText: String = "",                 // listen: text read by TTS
-    val game: String = "",                      // game: sentence_builder | wordle | ...
+    val game: String = "",                      // game: boss_fight | plava_potone | ...
     val config: Map<String, String> = emptyMap(), // game-specific settings
     val explanation: String = "",
     val difficulty: Int = 1

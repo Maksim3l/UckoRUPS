@@ -17,7 +17,6 @@ import si.uckoquiz.app.domain.Task
 object SampleContent {
     val subjects = listOf(
         Subject(id = "mat", name = "Matematika", order = 1, color = "#F7A04F", icon = "calculate"),
-        Subject(id = "ang", name = "Angleščina", order = 2, color = "#4F8EF7", icon = "translate"),
         Subject(id = "nar", name = "Kemija", order = 3, color = "#4FBF7A", icon = "science"),
         Subject(id = "fiz", name = "Fizika", order = 4, color = "#C2477F", icon = "bolt"),
     )
@@ -26,9 +25,6 @@ object SampleContent {
         Chapter(id = "mat_logika_mnozice", subjectId = "mat", order = 1, title = "Logika in množice", highSchool = true),
         Chapter(id = "mat_izrazi_enacbe", subjectId = "mat", order = 2, title = "Algebrski izrazi in enačbe", highSchool = true),
         Chapter(id = "mat_linearna_funkcija", subjectId = "mat", order = 3, title = "Linearna funkcija", highSchool = true),
-        Chapter(id = "ang_family", subjectId = "ang", order = 1, title = "Hello & Family"),
-        Chapter(id = "ang_school", subjectId = "ang", order = 2, title = "School & Daily Routine"),
-        Chapter(id = "ang_home", subjectId = "ang", order = 3, title = "Food, Animals & Home"),
         Chapter(id = "nar_atom", subjectId = "nar", order = 1, title = "Zgradba atoma in periodni sistem", highSchool = true),
         Chapter(id = "nar_vezi", subjectId = "nar", order = 2, title = "Kemijske vezi", highSchool = true),
         Chapter(id = "nar_reakcije", subjectId = "nar", order = 3, title = "Kemijske reakcije", highSchool = true),
@@ -227,36 +223,6 @@ object SampleContent {
         ),
     )
 
-    /** Angliska lekcija s poslušanjem (Figma 11), da se lahko preizkusi TTS. */
-    private val pozdravi = Lesson(
-        id = "ang_family_01", subjectId = "ang", chapterId = "ang_family", order = 1, title = "Pozdravi",
-        explanation = Explanation(
-            title = "Kako pozdravimo po angleško?",
-            steps = listOf(
-                "Hello! pomeni Živijo!",
-                "Good morning! rečemo zjutraj.",
-                "Goodbye! pomeni Nasvidenje!",
-            ),
-        ),
-        tasks = listOf(
-            Task(
-                id = "ang_family_01_t1", type = "listen", prompt = "Kaj slišiš?", audioText = "Good morning",
-                answers = listOf("Good night", "Good morning", "Goodbye"), correct = listOf(1),
-                explanation = "Good morning pomeni dobro jutro.",
-            ),
-            Task(
-                id = "ang_family_01_t2", type = "choice", prompt = "Kako rečeš Nasvidenje po angleško?",
-                answers = listOf("Hello", "Goodbye", "Thank you"), correct = listOf(1),
-                explanation = "Goodbye pomeni nasvidenje.",
-            ),
-            Task(
-                id = "ang_family_01_t3", type = "listen", prompt = "Kaj slišiš?", audioText = "my brother",
-                answers = listOf("my sister", "my brother", "my mother"), correct = listOf(1),
-                explanation = "Brother je brat.",
-            ),
-        ),
-    )
-
     val lessons: List<Lesson> = buildList {
         add(logikaMnozice01)
         add(logikaMnoziceIgra)
@@ -264,12 +230,6 @@ object SampleContent {
             "resi_enacbo", "Reši enačbo", boss = "Grof Neznanka")
         addChapter("mat", "mat_linearna_funkcija", listOf("Funkcija in koordinatni sistem", "Linearna funkcija y = kx + n", "Ničla in presečišča z osema", "Enačba premice", "Sistem dveh linearnih enačb"),
             "nastavi_premico", "Nastavi premico", boss = "Baron Naklon")
-        addChapter("ang", "ang_family", listOf("Pozdravi", "to be", "Družina", "my / your / his / her", "Have got"),
-            "sentence_builder", "Sentence Builder")
-        addChapter("ang", "ang_school", listOf("Šolske potrebščine", "Ura in dnevi", "Present simple", "Moj dan", "Šolski predmeti"),
-            "wordle_en", "Wordle EN")
-        addChapter("ang", "ang_home", listOf("Hrana in pijača", "Živali", "Can / can't", "Moj dom", "In, on, under"),
-            "spomin", "Spomin", boss = "Veliki izziv")
         addChapter("nar", "nar_atom", listOf("Osnovni delci atoma", "Vrstno in masno število, izotopi", "Elektronska ovojnica", "Periodni sistem", "Ioni"),
             "sestavi_atom", "Sestavi atom", boss = "Grof Izotop")
         addChapter("nar", "nar_vezi", listOf("Oktetno pravilo in Lewisovi simboli", "Ionska vez", "Formule ionskih spojin", "Kovalentna vez", "Elektronegativnost in polarnost"),
@@ -284,7 +244,6 @@ object SampleContent {
             "plava_potone", "Plava ali potone", boss = "Kraken Vzgon")
     }.map {
         when (it.id) {
-            pozdravi.id -> pozdravi
             atom01.id -> atom01
             atomIgra.id -> atomIgra
             veziIgra.id -> veziIgra
@@ -296,7 +255,6 @@ object SampleContent {
     // Napredek za prikaz: nekaj opravljenih lekcij, da se vidijo vsa stanja krogcev
     val demoProgress = mapOf(
         "mat_logika_mnozice_01" to LessonProgress(stars = 3),
-        "ang_family_01" to LessonProgress(stars = 1),
     )
 
     // ZAČASNO za lokalno testiranje: vse lekcije imajo 3 zvezdice, zato je vsa pot odklenjena.

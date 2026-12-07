@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.ui.theme.CorrectTone
 import si.uckoquiz.app.ui.theme.LockedGrey
-import si.uckoquiz.app.ui.theme.UckoBlue
 import si.uckoquiz.app.ui.theme.UckoGold
 import si.uckoquiz.app.ui.theme.UckoGreen
 import si.uckoquiz.app.ui.theme.UckoOrange
@@ -29,7 +28,6 @@ import si.uckoquiz.app.ui.theme.UckoRose
 /** Colours used by the games: the same palette as the app theme (ui/theme/Color.kt). */
 object GameColors {
     val Mat = UckoOrange
-    val Ang = UckoBlue
     val Nar = UckoGreen
     val Fiz = UckoRose
     val Correct = CorrectTone
@@ -40,7 +38,6 @@ object GameColors {
 
     /** Picks the subject colour from a task id like "mat_ulomki_01_t4". */
     fun forTaskId(taskId: String): Color = when (taskId.substringBefore('_')) {
-        "ang" -> Ang
         "nar" -> Nar
         "fiz" -> Fiz
         else -> Mat

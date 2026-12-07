@@ -21,14 +21,14 @@ import si.uckoquiz.app.games.canReach
 class ContentValidationTest {
 
     private val knownGames = setOf(
-        "sentence_builder", "wordle_en", "plava_potone", "laboratorij",
+        "plava_potone", "laboratorij",
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
-        "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
+        "hitro_razvrsti", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico",
         "graf_funkcije", "doseci_cilj", "delez_lika",
     )
-    private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
+    private val taskTypes = setOf("choice", "match", "drag", "game")
 
     private fun contentDir(): File =
         listOf(File("../content"), File("content")).firstOrNull { it.isDirectory }
@@ -140,13 +140,12 @@ class ContentValidationTest {
         if (type != "game" && t.optString("prompt").isBlank()) err("blank prompt")
 
         when (type) {
-            "choice", "listen" -> {
+            "choice" -> {
                 val answers = t.array("answers").strings()
                 val correct = t.array("correct").ints()
                 if (answers.size < 2) err("needs at least 2 answers")
                 if (correct.isEmpty() || correct.any { it < 0 || it >= answers.size }) err("'correct' is empty or points outside 'answers'")
                 if (answers.toSet().size != answers.size) err("duplicate answers")
-                if (type == "listen" && t.optString("audioText").isBlank()) err("listen task without audioText")
             }
             "match" -> {
                 val pairs = t.array("pairs").objects()
@@ -295,19 +294,6 @@ class ContentValidationTest {
                             }
                         }
                     }
-                    "wordle_en" -> {
-                        val words = t.array("answers").strings()
-                        if (words.isEmpty()) err("needs answers (the words)")
-                        if (words.any { it.trim().length != 5 }) err("every word must have exactly 5 letters")
-                        cfg["hints"]?.let { if (parts(it) != words.size) err("config.hints needs one part per word") }
-                        cfg["categories"]?.let { if (parts(it) != words.size) err("config.categories needs one part per word") }
-                            ?: warn("no config.categories: the player gets no clue while guessing")
-                    }
-                    "sentence_builder" -> {
-                        val sentences = t.array("answers").strings()
-                        if (sentences.isEmpty()) err("needs answers (the sentences)")
-                        cfg["hints"]?.let { if (parts(it) != sentences.size) err("config.hints needs one part per sentence") }
-                    }
                     "doseci_cilj" -> {
                         val puzzles = cfg["puzzles"]
                         if (puzzles == null) warn("no config.puzzles: the game falls back to its default puzzles")
@@ -375,13 +361,6 @@ class ContentValidationTest {
                         if (cats.size != 2) err("needs exactly 2 categories")
                         if (items.size < 4) err("needs at least 4 items")
                         if (items.any { it.getString("category") !in cats }) err("an item has a category that is not in 'categories'")
-                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
-                    }
-                    "spomin" -> {
-                        val pairs = t.array("pairs").objects()
-                        if (pairs.size !in 2..8) err("needs 2 to 8 pairs")
-                        val words = pairs.flatMap { listOf(it.getString("left"), it.getString("right")) }
-                        if (words.toSet().size != words.size) err("every card text must be different")
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
                     "deljivost_stroj" -> {
