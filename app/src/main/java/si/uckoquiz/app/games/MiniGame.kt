@@ -59,6 +59,15 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "hitro_razvrsti" -> SortRushGame(task, finishOnce)            // naravoslovje: Raziskujemo snovi
         "boss_fight" -> BossFightGame(task, finishOnce)               // boss level na koncu predmeta
         "spomin" -> MemoryGame(task, finishOnce)                      // angleščina: Food, Animals & Home
+        "detektor_izjav" -> StatementDetectorGame(task, finishOnce)   // matematika SŠ: Logika in množice
+        "vennov_diagram" -> VennGame(task, finishOnce)                // matematika SŠ: Logika in množice
+        "sestavi_atom" -> AtomBuilderGame(task, finishOnce)           // kemija SŠ: Zgradba atoma in periodni sistem
+        "sestavi_spojino" -> IonicCompoundGame(task, finishOnce)      // kemija SŠ: Kemijske vezi
+        "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
+        "pretvori_enote" -> UnitConverterGame(task, finishOnce)       // fizika SŠ: Gibanje
+        "rezultanta_sil" -> ForceGame(task, finishOnce)               // fizika SŠ: Sile in Newtonovi zakoni
+        "resi_enacbo" -> EquationSolverGame(task, finishOnce)         // matematika SŠ: Algebrski izrazi in enačbe
+        "nastavi_premico" -> LineGame(task, finishOnce)               // matematika SŠ: Linearna funkcija
         else -> DemoGame(task, finishOnce)
     }
 }

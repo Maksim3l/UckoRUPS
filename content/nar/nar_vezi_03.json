@@ -1,0 +1,163 @@
+{
+  "id": "nar_vezi_03",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 3,
+  "title": "Formule ionskih spojin",
+  "boss": false,
+  "explanation": {
+    "title": "Vsota nabojev je nič",
+    "steps": [
+      "Ionska spojina je navzven nevtralna: vsota nabojev je 0. Pri Al³⁺ in O²⁻ potrebujemo 2 Al³⁺ (+6) in 3 O²⁻ (−6), zato je formula Al₂O₃.",
+      "Nekateri ioni so iz več atomov (večatomni ioni): OH⁻ hidroksid, NO₃⁻ nitrat, SO₄²⁻ sulfat, CO₃²⁻ karbonat in NH₄⁺ amonijev ion.",
+      "Če potrebujemo več večatomnih ionov, jih damo v oklepaj: Ca(OH)₂. Pri imenu najprej povemo kation (kalcijev), nato anion (hidroksid)."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_03_t1",
+      "type": "choice",
+      "prompt": "Kakšna je formula magnezijevega klorida (Mg²⁺, Cl⁻)?",
+      "answers": [
+        "MgCl₂",
+        "MgCl",
+        "Mg₂Cl"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "En Mg²⁺ (+2) potrebuje dva Cl⁻ (2 · −1).",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_03_t2",
+      "type": "choice",
+      "prompt": "Kakšna je formula aluminijevega oksida?",
+      "answers": [
+        "Al₂O₃",
+        "AlO",
+        "Al₃O₂"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2 · (+3) = +6 in 3 · (−2) = −6.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_03_t3",
+      "type": "match",
+      "prompt": "Poveži večatomni ion z njegovim imenom.",
+      "pairs": [
+        {
+          "left": "OH⁻",
+          "right": "hidroksid"
+        },
+        {
+          "left": "NO₃⁻",
+          "right": "nitrat"
+        },
+        {
+          "left": "SO₄²⁻",
+          "right": "sulfat"
+        },
+        {
+          "left": "CO₃²⁻",
+          "right": "karbonat"
+        }
+      ],
+      "explanation": "Imena večatomnih ionov se je treba naučiti – pogosto se pojavljajo.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_03_t4",
+      "type": "choice",
+      "prompt": "Kakšna je formula kalcijevega hidroksida?",
+      "answers": [
+        "Ca(OH)₂",
+        "CaOH₂",
+        "CaOH"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ca²⁺ potrebuje dva OH⁻. Brez oklepaja bi CaOH₂ pomenilo en O in dva H.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_03_t5",
+      "type": "choice",
+      "prompt": "Kako se imenuje spojina K₂SO₄?",
+      "answers": [
+        "kalijev sulfat",
+        "kalijev sulfid",
+        "dikalijev oksid"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SO₄²⁻ je sulfat, S²⁻ pa sulfid.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_vezi_03_t6",
+      "type": "drag",
+      "prompt": "Je formula pravilna?",
+      "categories": [
+        "Pravilna",
+        "Napačna"
+      ],
+      "items": [
+        {
+          "text": "NaCl",
+          "category": "Pravilna"
+        },
+        {
+          "text": "CaO",
+          "category": "Pravilna"
+        },
+        {
+          "text": "Na₂O",
+          "category": "Pravilna"
+        },
+        {
+          "text": "AlCl₃",
+          "category": "Pravilna"
+        },
+        {
+          "text": "NaCl₂",
+          "category": "Napačna"
+        },
+        {
+          "text": "CaO₂",
+          "category": "Napačna"
+        },
+        {
+          "text": "NaO",
+          "category": "Napačna"
+        },
+        {
+          "text": "Al₃Cl",
+          "category": "Napačna"
+        }
+      ],
+      "explanation": "V pravilni formuli je vsota nabojev vseh ionov enaka 0.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_vezi_03_t7",
+      "type": "choice",
+      "prompt": "Koliko nitratnih ionov NO₃⁻ potrebuje en ion Mg²⁺?",
+      "answers": [
+        "2",
+        "1",
+        "3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "+2 izničita dva naboja −1: Mg(NO₃)₂.",
+      "difficulty": 2
+    }
+  ]
+}

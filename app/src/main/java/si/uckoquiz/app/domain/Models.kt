@@ -12,7 +12,8 @@ data class Chapter(
     val id: String = "",
     val subjectId: String = "",
     val order: Int = 0,
-    val title: String = ""
+    val title: String = "",
+    val highSchool: Boolean = false // true za srednješolsko poglavje (nadgradnja za Nalogo 2)
 )
 
 data class Explanation(

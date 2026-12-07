@@ -1,0 +1,128 @@
+{
+  "id": "nar_reakcije_02",
+  "subjectId": "nar",
+  "chapterId": "nar_reakcije",
+  "order": 2,
+  "title": "Urejanje kemijskih enačb",
+  "boss": false,
+  "explanation": {
+    "title": "Enako atomov levo in desno",
+    "steps": [
+      "Enačba je urejena, ko je na obeh straneh enako število atomov vsakega elementa.",
+      "Urejamo s koeficienti pred formulami (2 H₂O pomeni 2 molekuli vode). Indeksov v formulah ne smemo spreminjati – H₂O₂ ni voda!",
+      "Postopek: preštej atome, začni z elementom, ki je v najmanj snoveh, vodik in kisik pusti za konec. Koeficienti naj bodo najmanjša cela števila."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "nar_reakcije_02_t1",
+      "type": "choice",
+      "prompt": "Kaj smemo spreminjati pri urejanju enačb?",
+      "answers": [
+        "Koeficiente",
+        "Indekse v formulah",
+        "Simbole elementov"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "S spremembo indeksa bi dobili drugo snov.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_02_t2",
+      "type": "choice",
+      "prompt": "Koliko atomov vodika je v 3 H₂O?",
+      "answers": [
+        "6",
+        "3",
+        "2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "3 molekule · 2 atoma vodika = 6.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_02_t3",
+      "type": "choice",
+      "prompt": "Katera enačba je urejena?",
+      "answers": [
+        "2 H₂ + O₂ → 2 H₂O",
+        "H₂ + O₂ → H₂O",
+        "H₂ + O₂ → 2 H₂O"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Levo: 4 H in 2 O, desno: 4 H in 2 O.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_02_t4",
+      "type": "choice",
+      "prompt": "Kateri koeficienti uredijo N₂ + H₂ → NH₃?",
+      "answers": [
+        "1, 3, 2",
+        "1, 1, 2",
+        "2, 3, 1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "N₂ + 3 H₂ → 2 NH₃: 2 N in 6 H na vsaki strani.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_02_t5",
+      "type": "choice",
+      "prompt": "Koliko atomov vodika je v 2 NH₃?",
+      "answers": [
+        "6",
+        "3",
+        "5"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "2 · 3 = 6.",
+      "difficulty": 1
+    },
+    {
+      "id": "nar_reakcije_02_t6",
+      "type": "match",
+      "prompt": "Poveži neurejeno enačbo z urejeno.",
+      "pairs": [
+        {
+          "left": "Mg + O₂ → MgO",
+          "right": "2 Mg + O₂ → 2 MgO"
+        },
+        {
+          "left": "H₂O₂ → H₂O + O₂",
+          "right": "2 H₂O₂ → 2 H₂O + O₂"
+        },
+        {
+          "left": "Fe + Cl₂ → FeCl₃",
+          "right": "2 Fe + 3 Cl₂ → 2 FeCl₃"
+        }
+      ],
+      "explanation": "Pri vsaki preveri, da je atomov vsakega elementa levo in desno enako.",
+      "difficulty": 2
+    },
+    {
+      "id": "nar_reakcije_02_t7",
+      "type": "choice",
+      "prompt": "Je enačba CH₄ + 2 O₂ → CO₂ + 2 H₂O urejena?",
+      "answers": [
+        "Da",
+        "Ne"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "C: 1 = 1, H: 4 = 4, O: 4 = 2 + 2.",
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "fiz_sile_02",
+  "subjectId": "fiz",
+  "chapterId": "fiz_sile",
+  "order": 2,
+  "title": "Rezultanta sil",
+  "boss": false,
+  "explanation": {
+    "title": "Sile seštevamo kot vektorje",
+    "steps": [
+      "Rezultanta je ena sila, ki ima enak učinek kot vse sile skupaj.",
+      "Sili v isti smeri seštejemo, sili v nasprotnih smereh odštejemo – rezultanta kaže v smer večje sile.",
+      "Za pravokotni sili uporabimo Pitagorov izrek: F = √(F₁² + F₂²). Primer: 30 N in 40 N dasta 50 N."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_sile_02_t1",
+      "type": "choice",
+      "prompt": "Na klado delujeta sili 20 N in 30 N v isto smer. Rezultanta?",
+      "answers": [
+        "50 N",
+        "10 N",
+        "600 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sili v isti smeri seštejemo: 20 + 30 = 50 N.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_02_t2",
+      "type": "choice",
+      "prompt": "Sila 50 N vleče desno, 20 N levo. Rezultanta?",
+      "answers": [
+        "30 N desno",
+        "70 N desno",
+        "30 N levo"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "50 − 20 = 30 N, v smer večje sile.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_02_t3",
+      "type": "choice",
+      "prompt": "Sili 6 N in 8 N delujeta pravokotno. Kolikšna je rezultanta?",
+      "answers": [
+        "10 N",
+        "14 N",
+        "2 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "√(36 + 64) = √100 = 10 N.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_02_t4",
+      "type": "choice",
+      "prompt": "Dve enako veliki nasprotni sili delujeta na telo. Kaj velja?",
+      "answers": [
+        "rezultanta je 0 N",
+        "rezultanta je dvakratnik sile",
+        "telo se mora gibati"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sili se izničita, telo je v ravnovesju.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_sile_02_t5",
+      "type": "match",
+      "prompt": "Poveži sili z rezultanto.",
+      "pairs": [
+        {
+          "left": "10 N → in 10 N →",
+          "right": "20 N"
+        },
+        {
+          "left": "10 N → in 10 N ←",
+          "right": "0 N"
+        },
+        {
+          "left": "30 N → in 40 N ↑",
+          "right": "50 N"
+        },
+        {
+          "left": "15 N → in 5 N ←",
+          "right": "10 N"
+        }
+      ],
+      "explanation": "Pri pravokotnih silah uporabimo Pitagorov izrek.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_02_t6",
+      "type": "choice",
+      "prompt": "Kolikšna je lahko največja rezultanta sil 3 N in 4 N?",
+      "answers": [
+        "7 N",
+        "5 N",
+        "12 N"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Največja je, ko kažeta v isto smer: 3 + 4 = 7 N. Najmanjša je 1 N, pri pravem kotu 5 N.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_sile_02_t7",
+      "type": "choice",
+      "prompt": "Pri vleki vrvi ekipa A vleče z 800 N, ekipa B z 750 N. Kaj se zgodi?",
+      "answers": [
+        "vrv se premakne proti A, rezultanta je 50 N",
+        "vrv miruje",
+        "vrv se premakne proti B"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "800 − 750 = 50 N v smeri ekipe A.",
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "mat_linearna_funkcija_02",
+  "subjectId": "mat",
+  "chapterId": "mat_linearna_funkcija",
+  "order": 2,
+  "title": "Linearna funkcija y = kx + n",
+  "boss": false,
+  "explanation": {
+    "title": "Smerni koeficient in začetna vrednost",
+    "steps": [
+      "Linearna funkcija ima predpis f(x) = kx + n, njen graf je premica.",
+      "n je začetna vrednost: premica seka os y v točki (0, n). k je smerni koeficient: ko se x poveča za 1, se y spremeni za k. Iz dveh točk ga izračunamo: k = (y₂ − y₁) / (x₂ − x₁).",
+      "Če je k > 0, funkcija narašča, če je k < 0, pada, pri k = 0 je konstantna (graf je vodoraven)."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_linearna_funkcija_02_t1",
+      "type": "choice",
+      "prompt": "Kolikšen je smerni koeficient funkcije f(x) = −2x + 5?",
+      "answers": [
+        "5",
+        "−2",
+        "2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "k je število pred x: −2. Število 5 je začetna vrednost n.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_02_t2",
+      "type": "choice",
+      "prompt": "V kateri točki seka graf funkcije f(x) = 3x − 4 os y?",
+      "answers": [
+        "(0, −4)",
+        "(−4, 0)",
+        "(0, 3)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Na osi y je x = 0, zato je y = n = −4.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_02_t3",
+      "type": "drag",
+      "prompt": "Ali funkcija narašča, pada ali je konstantna?",
+      "categories": [
+        "Narašča",
+        "Pada",
+        "Konstantna"
+      ],
+      "items": [
+        {
+          "text": "f(x) = 2x − 7",
+          "category": "Narašča"
+        },
+        {
+          "text": "f(x) = −x + 3",
+          "category": "Pada"
+        },
+        {
+          "text": "f(x) = 4",
+          "category": "Konstantna"
+        },
+        {
+          "text": "f(x) = ½x",
+          "category": "Narašča"
+        },
+        {
+          "text": "f(x) = 5 − 3x",
+          "category": "Pada"
+        },
+        {
+          "text": "f(x) = −2",
+          "category": "Konstantna"
+        }
+      ],
+      "explanation": "Odloča samo predznak k. Pri f(x) = 5 − 3x je k = −3, čeprav je zapisan na drugem mestu.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_02_t4",
+      "type": "choice",
+      "prompt": "Premica gre skozi točki A(1, 2) in B(3, 8). Kolikšen je k?",
+      "answers": [
+        "3",
+        "6",
+        "1/3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "k = (8 − 2) / (3 − 1) = 6 / 2 = 3.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_02_t5",
+      "type": "match",
+      "prompt": "Poveži opis s funkcijo.",
+      "pairs": [
+        {
+          "left": "k = 2, n = −1",
+          "right": "f(x) = 2x − 1"
+        },
+        {
+          "left": "k = −1, n = 4",
+          "right": "f(x) = −x + 4"
+        },
+        {
+          "left": "k = 0, n = 3",
+          "right": "f(x) = 3"
+        },
+        {
+          "left": "k = ½, n = 0",
+          "right": "f(x) = ½x"
+        }
+      ],
+      "explanation": "Pri k = 0 člen z x izgine, pri n = 0 pa premica gre skozi izhodišče.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_02_t6",
+      "type": "choice",
+      "prompt": "Graf gre skozi (0, 2), in ko se x poveča za 1, se y zmanjša za 3. Katera je funkcija?",
+      "answers": [
+        "f(x) = 2x − 3",
+        "f(x) = −3x + 2",
+        "f(x) = 3x + 2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "n = 2 (presečišče z osjo y), k = −3 (y se zmanjša za 3).",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_02_t7",
+      "type": "choice",
+      "prompt": "Taksi zaračuna 3 € za vstop in 1,5 € na kilometer. Koliko stane vožnja 8 km?",
+      "answers": [
+        "15 €",
+        "12 €",
+        "27 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cena je linearna funkcija f(x) = 1,5x + 3: n = 3 € je začetna cena, k = 1,5 € na km. f(8) = 12 + 3 = 15.",
+      "difficulty": 2
+    }
+  ]
+}

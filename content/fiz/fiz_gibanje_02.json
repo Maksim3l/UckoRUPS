@@ -1,0 +1,129 @@
+{
+  "id": "fiz_gibanje_02",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 2,
+  "title": "Enakomerno gibanje",
+  "boss": false,
+  "explanation": {
+    "title": "Hitrost je pot na čas",
+    "steps": [
+      "Pri enakomernem premem gibanju telo v enakih časih opravi enake poti. Hitrost je stalna.",
+      "Hitrost izračunamo kot v = s / t. Enota je m/s; pogosto uporabljamo tudi km/h.",
+      "Pretvorba: 1 m/s = 3,6 km/h. Iz km/h v m/s delimo s 3,6, iz m/s v km/h množimo s 3,6."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_02_t1",
+      "type": "choice",
+      "prompt": "Avto v 2 h prevozi 160 km. Kolikšna je njegova povprečna hitrost?",
+      "answers": [
+        "80 km/h",
+        "320 km/h",
+        "40 km/h"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "v = s / t = 160 km / 2 h = 80 km/h.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_02_t2",
+      "type": "choice",
+      "prompt": "Koliko je 36 km/h v m/s?",
+      "answers": [
+        "10 m/s",
+        "129,6 m/s",
+        "3,6 m/s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "36 : 3,6 = 10 m/s.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_02_t3",
+      "type": "choice",
+      "prompt": "Koliko je 20 m/s v km/h?",
+      "answers": [
+        "72 km/h",
+        "5,6 km/h",
+        "20 km/h"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "20 · 3,6 = 72 km/h.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_02_t4",
+      "type": "choice",
+      "prompt": "Kolesar vozi s hitrostjo 5 m/s. Kolikšno pot opravi v 1 min?",
+      "answers": [
+        "300 m",
+        "5 m",
+        "12 m"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "s = v · t = 5 m/s · 60 s = 300 m. Pazi: minuto najprej pretvori v sekunde.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_gibanje_02_t5",
+      "type": "match",
+      "prompt": "Poveži količino z enačbo.",
+      "pairs": [
+        {
+          "left": "hitrost",
+          "right": "v = s / t"
+        },
+        {
+          "left": "pot",
+          "right": "s = v · t"
+        },
+        {
+          "left": "čas",
+          "right": "t = s / v"
+        }
+      ],
+      "explanation": "Vse tri enačbe so ista zveza, le drugače preurejena.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_02_t6",
+      "type": "choice",
+      "prompt": "Kateri je hitrejši: gepard s 30 m/s ali avto s 100 km/h?",
+      "answers": [
+        "gepard",
+        "avto",
+        "sta enako hitra"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "30 m/s = 108 km/h, kar je več kot 100 km/h.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_gibanje_02_t7",
+      "type": "choice",
+      "prompt": "Vlak dolg 200 m pelje s 20 m/s skozi 400 m dolg predor. Koliko časa je vsaj del vlaka v predoru?",
+      "answers": [
+        "30 s",
+        "20 s",
+        "10 s"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vlak mora prevoziti dolžino predora in svojo dolžino: (400 + 200) m / 20 m/s = 30 s.",
+      "difficulty": 3
+    }
+  ]
+}

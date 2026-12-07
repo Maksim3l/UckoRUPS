@@ -1,0 +1,31 @@
+{
+  "id": "fiz_gibanje_boss",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 7,
+  "title": "Kapitan Kilometer",
+  "boss": true,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_boss_t1",
+      "type": "game",
+      "game": "boss_fight",
+      "prompt": "Premagaj Kapitana Kilometra!",
+      "config": {
+        "bossName": "Kapitan Kilometer",
+        "bossIcon": "🚀",
+        "seconds": "30",
+        "questions": "Katera je osnovna enota SI za čas?|Koliko je 54 km/h v m/s?|Koliko je 25 m/s v km/h?|Avto v 3 h prevozi 240 km. Hitrost?|Kaj pomeni predpona µ (mikro)?|Avto v 4 s pospeši z 0 na 12 m/s. Pospešek?|Kaj je strmina grafa s(t)?|Kaj je ploščina pod grafom v(t)?|Kamen pada 2 s. Kolikšna je hitrost? (g = 10 m/s²)|Kamen pada 2 s. Koliko globoko pade? (g = 10 m/s²)|Zakaj pero na Zemlji pada počasneje od kamna?|Hitrost se podvoji. Zavorna pot se …",
+        "options": "sekunda;minuta;ura|15 m/s;194,4 m/s;5,4 m/s|90 km/h;6,9 km/h;250 km/h|80 km/h;720 km/h;60 km/h|10⁻⁶;10⁻³;10⁶|3 m/s²;48 m/s²;8 m/s²|hitrost;pospešek;pot|pot;pospešek;čas|20 m/s;40 m/s;5 m/s|20 m;40 m;10 m|zračni upor;manjši g;nima teže|početveri;podvoji;ne spremeni",
+        "correct": "0|0|0|0|0|0|0|0|0|0|0|0",
+        "why": "Osnovne enote: m, kg, s, A, K, mol, cd.|54 : 3,6 = 15 m/s.|25 · 3,6 = 90 km/h.|240 / 3 = 80 km/h.|1 µm = 0,000 001 m.|a = 12 / 4 = 3 m/s².|Strmina s(t) je Δs / Δt.|v · t = s.|v = g · t = 20 m/s.|h = ½ · 10 · 4 = 20 m.|V vakuumu padeta hkrati.|s = v² / (2a)."
+      },
+      "explanation": "Boss level iz poglavja Gibanje.",
+      "difficulty": 3
+    }
+  ]
+}

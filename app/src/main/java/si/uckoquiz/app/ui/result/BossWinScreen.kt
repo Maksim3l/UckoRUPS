@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.R
 import si.uckoquiz.app.ui.components.UckoButton
 import si.uckoquiz.app.ui.components.UckoIcon
@@ -42,9 +43,9 @@ fun BossWinScreen(outcome: LessonOutcome, onContinue: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.weight(1f))
-            Text("🏆", fontSize = 72.sp)
+            UckoIcon(UckoIconType.STAR, Modifier.size(80.dp), color = UckoGold)
             Spacer(Modifier.height(16.dp))
-            Text("Svet opravljen!", fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text("Poglavje opravljeno", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
             Spacer(Modifier.height(6.dp))
             Text("Boss je premagan.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.75f))
             Spacer(Modifier.height(20.dp))
@@ -59,7 +60,9 @@ fun BossWinScreen(outcome: LessonOutcome, onContinue: () -> Unit) {
                 Text("+${outcome.xp} XP", fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
             Spacer(Modifier.height(28.dp))
-            Image(painterResource(R.drawable.ucko_dance), contentDescription = "Učko pleše", modifier = Modifier.size(170.dp))
+            if (mascotEnabled()) {
+                Image(painterResource(R.drawable.ucko_dance), contentDescription = "Učko pleše", modifier = Modifier.size(170.dp))
+            }
             Spacer(Modifier.weight(1f))
             UckoButton(text = "Nadaljuj", onClick = onContinue, color = UckoGold)
         }

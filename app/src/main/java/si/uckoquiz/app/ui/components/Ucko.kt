@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import si.uckoquiz.app.R
+import si.uckoquiz.app.ui.settings.LocalAppSettings
 
 enum class UckoMood(@DrawableRes val drawable: Int, val description: String) {
     HAPPY(R.drawable.ucko_happy, "Učko je vesel"),
@@ -15,6 +16,10 @@ enum class UckoMood(@DrawableRes val drawable: Int, val description: String) {
     CHEER(R.drawable.ucko_cheer, "Učko navija"),
     DANCE(R.drawable.ucko_dance, "Učko pleše"),
 }
+
+/** Ali naj se maskota prikaže (nastavitev "Prikaži maskoto Učko"). */
+@Composable
+fun mascotEnabled(): Boolean = LocalAppSettings.current.showMascot
 
 @Composable
 fun UckoMascot(modifier: Modifier = Modifier, mood: UckoMood = UckoMood.HAPPY) {

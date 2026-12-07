@@ -1,0 +1,108 @@
+{
+  "id": "mat_logika_mnozice_01",
+  "subjectId": "mat",
+  "chapterId": "mat_logika_mnozice",
+  "order": 1,
+  "title": "Izjave in logična vrednost",
+  "boss": false,
+  "explanation": {
+    "title": "Kaj je izjava?",
+    "steps": [
+      "Izjava je poved, ki je lahko samo resnična ali samo neresnična – nikoli oboje in nikoli nobeno.",
+      "Npr. 'Število 8 je sodo.' je izjava, in sicer resnična.",
+      "Vprašanja, ukazi in povedi z neznano spremenljivko (npr. 'x > 3') niso izjave, ker nimajo določene logične vrednosti."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_logika_mnozice_01_t1",
+      "type": "choice",
+      "prompt": "Katera od naslednjih povedi JE izjava?",
+      "answers": [
+        "Ali je danes ponedeljek?",
+        "Zapri vrata!",
+        "Število 10 je sodo."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Samo trditev, ki je lahko resnična ali neresnična, je izjava. Vprašanja in ukazi niso izjave.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_01_t2",
+      "type": "choice",
+      "prompt": "Kakšna je logična vrednost izjave '5 je praštevilo.'?",
+      "answers": [
+        "Resnična",
+        "Neresnična"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Število 5 je deljivo samo z 1 in s samim seboj, zato je praštevilo.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_01_t3",
+      "type": "choice",
+      "prompt": "Kakšna je logična vrednost izjave '3 + 4 = 8'?",
+      "answers": [
+        "Resnična",
+        "Neresnična"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "3 + 4 = 7, ne 8, zato je izjava neresnična.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_logika_mnozice_01_t4",
+      "type": "drag",
+      "prompt": "Razvrsti povedi.",
+      "categories": [
+        "Izjava",
+        "Ni izjava"
+      ],
+      "items": [
+        { "text": "Število 12 je deljivo s 3.", "category": "Izjava" },
+        { "text": "Koliko je ura?", "category": "Ni izjava" },
+        { "text": "Danes pridi k meni!", "category": "Ni izjava" },
+        { "text": "Vsota kotov v trikotniku je 180°.", "category": "Izjava" },
+        { "text": "x + 2 = 5", "category": "Ni izjava" },
+        { "text": "Mesec februar ima 28 ali 29 dni.", "category": "Izjava" }
+      ],
+      "explanation": "'x + 2 = 5' ni izjava, dokler ne vemo, kaj je x – nima določene logične vrednosti.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_01_t5",
+      "type": "match",
+      "prompt": "Poveži izjavo z njeno logično vrednostjo.",
+      "pairs": [
+        { "left": "7 je sodo število.", "right": "Neresnična" },
+        { "left": "Kvadrat ima 4 stranice.", "right": "Resnična" },
+        { "left": "10 < 5", "right": "Neresnična" },
+        { "left": "Vsako praštevilo je liho.", "right": "Neresnična" }
+      ],
+      "explanation": "Število 2 je praštevilo in je sodo, zato trditev 'Vsako praštevilo je liho.' ni resnična.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_logika_mnozice_01_t6",
+      "type": "choice",
+      "prompt": "Katera trditev NI izjava?",
+      "answers": [
+        "Danes je sreda.",
+        "x > 3",
+        "Zemlja kroži okoli Sonca."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "'x > 3' je odvisno od vrednosti x, zato nima stalne logične vrednosti in ni izjava.",
+      "difficulty": 2
+    }
+  ]
+}

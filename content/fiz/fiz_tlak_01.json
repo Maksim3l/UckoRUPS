@@ -1,0 +1,153 @@
+{
+  "id": "fiz_tlak_01",
+  "subjectId": "fiz",
+  "chapterId": "fiz_tlak",
+  "order": 1,
+  "title": "Tlak",
+  "boss": false,
+  "explanation": {
+    "title": "Tlak je sila na ploskev",
+    "steps": [
+      "Tlak je razmerje med silo, ki deluje pravokotno na ploskev, in ploščino ploskve: p = F / S.",
+      "Enota je pascal: 1 Pa = 1 N/m². Pogosto uporabljamo kPa in bar (1 bar = 100 000 Pa).",
+      "Pri isti sili je tlak večji na manjši ploskvi – zato nož reže, smuči pa nas držijo na snegu."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "fiz_tlak_01_t1",
+      "type": "choice",
+      "prompt": "Katera je enota za tlak?",
+      "answers": [
+        "pascal (Pa)",
+        "newton (N)",
+        "joule (J)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 Pa = 1 N/m².",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_01_t2",
+      "type": "choice",
+      "prompt": "Sila 200 N deluje na 0,5 m². Kolikšen je tlak?",
+      "answers": [
+        "400 Pa",
+        "100 Pa",
+        "200,5 Pa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "p = F / S = 200 N / 0,5 m² = 400 Pa.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_01_t3",
+      "type": "choice",
+      "prompt": "Zakaj oster nož lažje reže kot top?",
+      "answers": [
+        "ker je ploskev manjša in tlak večji",
+        "ker je težji",
+        "ker je sila manjša"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pri isti sili je pri manjši ploščini tlak večji.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_01_t4",
+      "type": "drag",
+      "prompt": "Ali predmet tlak poveča ali zmanjša?",
+      "categories": [
+        "Poveča tlak",
+        "Zmanjša tlak"
+      ],
+      "items": [
+        {
+          "text": "žebelj",
+          "category": "Poveča tlak"
+        },
+        {
+          "text": "igla",
+          "category": "Poveča tlak"
+        },
+        {
+          "text": "nož",
+          "category": "Poveča tlak"
+        },
+        {
+          "text": "dereze",
+          "category": "Poveča tlak"
+        },
+        {
+          "text": "smuči",
+          "category": "Zmanjša tlak"
+        },
+        {
+          "text": "krplje",
+          "category": "Zmanjša tlak"
+        },
+        {
+          "text": "gosenice bagra",
+          "category": "Zmanjša tlak"
+        },
+        {
+          "text": "široke pnevmatike traktorja",
+          "category": "Zmanjša tlak"
+        }
+      ],
+      "explanation": "Večja ploščina pomeni manjši tlak pri isti sili.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_01_t5",
+      "type": "choice",
+      "prompt": "Koliko Pa je 2,5 kPa?",
+      "answers": [
+        "2500 Pa",
+        "250 Pa",
+        "25 000 Pa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 kPa = 1000 Pa.",
+      "difficulty": 1
+    },
+    {
+      "id": "fiz_tlak_01_t6",
+      "type": "choice",
+      "prompt": "Kocka s težo 80 N stoji na ploskvi 0,04 m². Tlak na podlago?",
+      "answers": [
+        "2000 Pa",
+        "3,2 Pa",
+        "320 Pa"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "p = 80 / 0,04 = 2000 Pa.",
+      "difficulty": 2
+    },
+    {
+      "id": "fiz_tlak_01_t7",
+      "type": "choice",
+      "prompt": "Opeko obrnemo z največje ploskve na najmanjšo. Kaj se zgodi s tlakom?",
+      "answers": [
+        "poveča se",
+        "zmanjša se",
+        "ostane enak"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Teža ostane enaka, ploščina se zmanjša, zato se tlak poveča.",
+      "difficulty": 2
+    }
+  ]
+}

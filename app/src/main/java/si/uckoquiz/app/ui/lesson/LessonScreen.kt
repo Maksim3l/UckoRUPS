@@ -1,5 +1,7 @@
 package si.uckoquiz.app.ui.lesson
 
+import si.uckoquiz.app.games.LocalGameExit
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Lesson
 import si.uckoquiz.app.games.GameResult
@@ -122,16 +125,21 @@ fun LessonScreen(
 
     // Boss level (UQ-39): temno ozadje in oznaka BOSS; pravila (3 srčki, brez namigov) so v LessonEngine.
     BossTheme(enabled = lesson.boss) {
+        // Mini igra ima svojo zgornjo vrstico (X, ime igre, življenja, točke, čas), zato vrstica lekcije
+        // in oznaka BOSS pri igri nista prikazani: prej sta bili na zaslonu dve glavi ena nad drugo.
+        val isGame = (page as? LessonPage.TaskPage)?.task?.type == "game"
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            LessonTopBar(
-                progress = state.progress,
-                hearts = state.hearts,
-                color = color,
-                onClose = onClose,
-                showHearts = !lesson.boss,
-            )
-            if (lesson.boss) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { BossBadge() }
+            if (!isGame) {
+                LessonTopBar(
+                    progress = state.progress,
+                    hearts = state.hearts,
+                    color = color,
+                    onClose = onClose,
+                    showHearts = !lesson.boss,
+                )
+                if (lesson.boss) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { BossBadge() }
+                }
             }
 
             // Sredina: razlaga, naloga ali mini igra
@@ -166,7 +174,9 @@ fun LessonScreen(
                                 )
                             }
                         }
-                        "game" -> MiniGame(page.task, onGameFinished)
+                        "game" -> CompositionLocalProvider(LocalGameExit provides onClose) {
+                            MiniGame(page.task, onGameFinished)
+                        }
                         else -> ScrollablePage {
                             TaskHeader(taskLabel(page.task), page.task.prompt, color)
                             Spacer(Modifier.height(24.dp))
@@ -219,7 +229,7 @@ private fun EmptyLesson(onClose: () -> Unit, onSkip: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        UckoMascot(Modifier.padding(bottom = 16.dp).fillMaxWidth(0.4f))
+        if (mascotEnabled()) UckoMascot(Modifier.padding(bottom = 16.dp).fillMaxWidth(0.4f))
         Text("Ta lekcija še nima vsebine.", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
         UckoButton(text = "Označi kot opravljeno (test)", onClick = onSkip, color = UckoOrange)
@@ -232,7 +242,7 @@ private fun EmptyLesson(onClose: () -> Unit, onSkip: () -> Unit) {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun LessonScreenPreview() {
-    val lesson = SampleContent.lessons.first { it.id == "mat_deljivost_01" }
+    val lesson = SampleContent.lessons.first { it.id == "mat_logika_mnozice_01" }
     var state by remember { mutableStateOf(LessonEngine.start(lesson, now = 0L)) }
     UckoQuizTheme {
         LessonScreen(
@@ -251,7 +261,7 @@ private fun LessonScreenPreview() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun BossLessonPreview() {
-    val lesson = SampleContent.lessons.first { it.id == "mat_obseg_boss" }
+    val lesson = SampleContent.lessons.first { it.id == "mat_logika_mnozice_01" }.copy(boss = true)
     var state by remember { mutableStateOf(LessonEngine.start(lesson, now = 0L)) }
     UckoQuizTheme {
         LessonScreen(

@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.R
 import si.uckoquiz.app.ui.components.UckoButton
 import si.uckoquiz.app.ui.components.UckoIcon
@@ -39,8 +40,10 @@ fun NoHeartsScreen(onBack: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Image(painterResource(R.drawable.ucko_sad), contentDescription = "Učko je žalosten", modifier = Modifier.size(160.dp))
-            Spacer(Modifier.height(12.dp))
+            if (mascotEnabled()) {
+                Image(painterResource(R.drawable.ucko_sad), contentDescription = "Učko je žalosten", modifier = Modifier.size(160.dp))
+                Spacer(Modifier.height(12.dp))
+            }
             UckoIcon(UckoIconType.HEART, Modifier.size(36.dp), color = UckoRed)
             Spacer(Modifier.height(8.dp))
             Text("Zmanjkalo ti je srčkov", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)

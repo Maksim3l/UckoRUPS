@@ -157,7 +157,7 @@ fun SentenceBuilderGame(task: Task, onFinish: (GameResult) -> Unit) {
                     .padding(16.dp),
             ) {
                 Text(
-                    if (isRight) "Correct!" else "Not quite.",
+                    if (isRight) "Correct" else "Incorrect",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (isRight) Color(0xFF3B8A00) else Color(0xFFC62828),

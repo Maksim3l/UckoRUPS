@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val LightColors = lightColorScheme(
-    primary = UckoOrange,
+    primary = UckoInk,
     onPrimary = Color.White,
     secondary = UckoBlue,
     onSecondary = Color.White,
@@ -22,11 +22,15 @@ private val LightColors = lightColorScheme(
     onBackground = TextDark,
     surface = SurfaceLight,
     onSurface = TextDark,
+    surfaceVariant = SurfaceVariantLight,
+    onSurfaceVariant = TextMutedLight,
+    outline = OutlineLight,
+    outlineVariant = OutlineLight,
 )
 
 private val DarkColors = darkColorScheme(
-    primary = UckoOrange,
-    onPrimary = Color.White,
+    primary = Color(0xFF7D8BF0),
+    onPrimary = Color(0xFF0E1330),
     secondary = UckoBlue,
     onSecondary = Color.White,
     tertiary = UckoGreen,
@@ -36,13 +40,17 @@ private val DarkColors = darkColorScheme(
     onBackground = TextLight,
     surface = SurfaceDark,
     onSurface = TextLight,
+    surfaceVariant = SurfaceVariantDark,
+    onSurfaceVariant = TextMutedDark,
+    outline = OutlineDark,
+    outlineVariant = OutlineDark,
 )
 
-// Zaobljeni gumbi in kartice
+// Manj zaobljeno kot v osnovnošolski različici (8/16/24): bolj umirjen, "orodni" videz za srednješolce.
 private val UckoShapes = Shapes(
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(24.dp),
+    small = RoundedCornerShape(6.dp),
+    medium = RoundedCornerShape(10.dp),
+    large = RoundedCornerShape(14.dp),
 )
 
 @Composable

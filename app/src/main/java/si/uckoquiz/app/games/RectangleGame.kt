@@ -130,7 +130,7 @@ fun RectangleGame(task: Task, onFinish: (GameResult) -> Unit) {
                     .background(if (right) Color(0xFFD7FFB8) else Color(0xFFFFDFE0))
                     .padding(16.dp),
             ) {
-                Text(if (right) "Odlično!" else "Skoraj!", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = dark)
+                Text(if (right) "Pravilno" else "Napačno", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = dark)
                 Text(q.why, color = dark)
                 Spacer(Modifier.height(12.dp))
                 Button(

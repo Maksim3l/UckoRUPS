@@ -18,25 +18,33 @@ class FirestoreContentRepository(
     private fun ensureUid(): String =
         auth.currentUser?.uid ?: error("Ni prijavljenega uporabnika")
 
-    override suspend fun getSubjects(): List<Subject> =
-        db.collection("subjects").get().await()
+    override suspend fun getSubjects(): List<Subject> {
+        ensureUid() // pravila dovolijo branje vsebine samo prijavljenim (tudi anonimnim)
+        return db.collection("subjects").get().await()
             .toObjects(Subject::class.java)
             .sortedBy { it.order }
+    }
 
-    override suspend fun getChapters(subjectId: String): List<Chapter> =
-        db.collection("chapters").whereEqualTo("subjectId", subjectId).get().await()
+    override suspend fun getChapters(subjectId: String): List<Chapter> {
+        ensureUid()
+        return db.collection("chapters").whereEqualTo("subjectId", subjectId).get().await()
             .toObjects(Chapter::class.java)
             .sortedBy { it.order }
+    }
 
-    override suspend fun getLessons(chapterId: String): List<Lesson> =
-        db.collection("lessons").whereEqualTo("chapterId", chapterId).get().await()
+    override suspend fun getLessons(chapterId: String): List<Lesson> {
+        ensureUid()
+        return db.collection("lessons").whereEqualTo("chapterId", chapterId).get().await()
             .toObjects(Lesson::class.java)
             .sortedBy { it.order }
+    }
 
-    override suspend fun getLesson(lessonId: String): Lesson =
-        db.collection("lessons").document(lessonId).get().await()
+    override suspend fun getLesson(lessonId: String): Lesson {
+        ensureUid()
+        return db.collection("lessons").document(lessonId).get().await()
             .toObject(Lesson::class.java)
             ?: error("Lesson not found: $lessonId")
+    }
 
     override suspend fun getProgress(): Map<String, LessonProgress> {
         val uid = ensureUid()

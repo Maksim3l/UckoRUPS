@@ -1,0 +1,146 @@
+{
+  "id": "mat_linearna_funkcija_05",
+  "subjectId": "mat",
+  "chapterId": "mat_linearna_funkcija",
+  "order": 6,
+  "title": "Sistem dveh linearnih enačb",
+  "boss": false,
+  "explanation": {
+    "title": "Dve enačbi, dve neznanki",
+    "steps": [
+      "Rešitev sistema je par (x, y), ki ustreza obema enačbama hkrati. Grafično je to presečišče obeh premic.",
+      "Zamenjalni postopek: iz ene enačbe izrazimo neznanko in jo vstavimo v drugo. Postopek nasprotnih koeficientov: enačbi seštejemo ali odštejemo, da ena neznanka izgine.",
+      "Vzporedni premici nimata presečišča – sistem nima rešitve. Če se premici pokrivata, ima sistem neskončno rešitev."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_linearna_funkcija_05_t1",
+      "type": "choice",
+      "prompt": "Reši sistem: x + y = 7, x − y = 1",
+      "answers": [
+        "(4, 3)",
+        "(3, 4)",
+        "(8, −1)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Seštejemo enačbi: 2x = 8, x = 4, nato y = 7 − 4 = 3.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_05_t2",
+      "type": "choice",
+      "prompt": "Reši sistem: y = 2x, x + y = 9",
+      "answers": [
+        "(6, 3)",
+        "(3, 6)",
+        "(2, 7)"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vstavimo y = 2x: x + 2x = 9, x = 3, y = 6. Par zapišemo kot (x, y).",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_05_t3",
+      "type": "choice",
+      "prompt": "Reši sistem: 2x + 3y = 12, 2x − y = 4",
+      "answers": [
+        "(3, 2)",
+        "(2, 3)",
+        "(6, 0)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Odštejemo enačbi: 4y = 8, y = 2. Nato 2x − 2 = 4, x = 3. (6, 0) ustreza le prvi enačbi.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_05_t4",
+      "type": "choice",
+      "prompt": "Koliko rešitev ima sistem y = 2x + 1, y = 2x − 3?",
+      "answers": [
+        "Eno",
+        "Nobene",
+        "Neskončno mnogo"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Premici imata enak k in različen n – sta vzporedni in se ne sekata.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_linearna_funkcija_05_t5",
+      "type": "choice",
+      "prompt": "Ali je par (2, −1) rešitev sistema 3x + y = 5, x − 2y = 4?",
+      "answers": [
+        "Da",
+        "Ne, ustreza samo prvi enačbi",
+        "Ne, ustreza samo drugi enačbi"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "3 · 2 + (−1) = 5 in 2 − 2 · (−1) = 4 – ustreza obema.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_linearna_funkcija_05_t6",
+      "type": "drag",
+      "prompt": "Koliko rešitev ima sistem?",
+      "categories": [
+        "Ena rešitev",
+        "Ni rešitve",
+        "Neskončno rešitev"
+      ],
+      "items": [
+        {
+          "text": "y = x + 1 in y = −x + 3",
+          "category": "Ena rešitev"
+        },
+        {
+          "text": "y = 3x − 2 in y = 3x + 5",
+          "category": "Ni rešitve"
+        },
+        {
+          "text": "y = 2x + 4 in 2y = 4x + 8",
+          "category": "Neskončno rešitev"
+        },
+        {
+          "text": "x + y = 2 in x + y = 5",
+          "category": "Ni rešitve"
+        },
+        {
+          "text": "y = x in y = 4",
+          "category": "Ena rešitev"
+        },
+        {
+          "text": "x − y = 1 in 3x − 3y = 3",
+          "category": "Neskončno rešitev"
+        }
+      ],
+      "explanation": "Če je ena enačba večkratnik druge, opisujeta isto premico. Enak k in različen n pomeni vzporednici.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_linearna_funkcija_05_t7",
+      "type": "choice",
+      "prompt": "2 zvezka in 3 svinčniki stanejo 7 €, 1 zvezek in 1 svinčnik pa 3 €. Koliko stane zvezek?",
+      "answers": [
+        "1 €",
+        "2 €",
+        "3 €"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2z + 3s = 7 in z + s = 3. Iz druge s = 3 − z, vstavimo: 2z + 9 − 3z = 7, z = 2 €.",
+      "difficulty": 3
+    }
+  ]
+}
