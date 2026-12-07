@@ -1,0 +1,160 @@
+{
+  "id": "mat_odstotki_02",
+  "subjectId": "mat",
+  "chapterId": "mat_odstotki",
+  "order": 2,
+  "title": "Računanje odstotkov",
+  "boss": false,
+  "explanation": {
+    "title": "Trije osnovni odstotni računi",
+    "steps": [
+      "Odstotek od števila: p % od celote c je c · p/100. Primer: 15 % od 60 = 60 · 0,15 = 9.",
+      "Koliko odstotkov je del od celote: p = del/celota · 100 %. Primer: 18 od 72 je 18/72 · 100 % = 25 %.",
+      "Iskanje celote (osnove): če je del d enak p % celote, je celota = d · 100/p. Primer: 12 je 15 % števila 12 · 100/15 = 80."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_odstotki_02_t1",
+      "type": "choice",
+      "prompt": "Koliko je 20 % od 150?",
+      "answers": [
+        "30",
+        "20",
+        "15",
+        "300"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "150 · 0,2 = 30. Pri 20 % lahko tudi delimo s 5.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_02_t2",
+      "type": "choice",
+      "prompt": "Koliko je 7 % od 400?",
+      "answers": [
+        "28",
+        "7",
+        "40",
+        "2,8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "400 · 7/100 = 4 · 7 = 28.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_02_t3",
+      "type": "choice",
+      "prompt": "Koliko odstotkov je 18 od 72?",
+      "answers": [
+        "25 %",
+        "18 %",
+        "40 %",
+        "4 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "18/72 = 0,25, to je 25 %.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_02_t4",
+      "type": "choice",
+      "prompt": "Število 12 je 15 % nekega števila. Katero je to število?",
+      "answers": [
+        "80",
+        "180",
+        "27",
+        "1,8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Celoto dobimo kot 12 · 100/15 = 80. Preveri: 15 % od 80 je res 12.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_02_t5",
+      "type": "match",
+      "prompt": "Poveži račun z rezultatom.",
+      "pairs": [
+        {
+          "left": "25 % od 80",
+          "right": "20"
+        },
+        {
+          "left": "50 % od 36",
+          "right": "18"
+        },
+        {
+          "left": "10 % od 250",
+          "right": "25"
+        },
+        {
+          "left": "5 % od 60",
+          "right": "3"
+        }
+      ],
+      "explanation": "25 % je četrtina, 50 % polovica, 10 % desetina, 5 % pa polovica desetine.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_02_t6",
+      "type": "drag",
+      "prompt": "Je rezultat večji ali manjši od 20?",
+      "categories": [
+        "Več kot 20",
+        "Manj kot 20"
+      ],
+      "items": [
+        {
+          "text": "30 % od 90",
+          "category": "Več kot 20"
+        },
+        {
+          "text": "15 % od 80",
+          "category": "Manj kot 20"
+        },
+        {
+          "text": "40 % od 60",
+          "category": "Več kot 20"
+        },
+        {
+          "text": "25 % od 40",
+          "category": "Manj kot 20"
+        },
+        {
+          "text": "8 % od 300",
+          "category": "Več kot 20"
+        },
+        {
+          "text": "12 % od 150",
+          "category": "Manj kot 20"
+        }
+      ],
+      "explanation": "Izračunaj vsak primer: 27, 12, 24, 10, 24 in 18. Pomaga tudi ocena: 30 % od 90 je skoraj tretjina od 90.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_02_t7",
+      "type": "choice",
+      "prompt": "V trgovini je 35 % od 240 izdelkov v akciji. Koliko izdelkov je to?",
+      "answers": [
+        "84",
+        "68",
+        "105",
+        "75"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "240 · 0,35 = 84. Lahko tudi: 10 % je 24, torej 30 % je 72, 5 % je 12, skupaj 84.",
+      "difficulty": 3
+    }
+  ]
+}

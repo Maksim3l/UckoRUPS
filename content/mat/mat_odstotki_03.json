@@ -1,0 +1,160 @@
+{
+  "id": "mat_odstotki_03",
+  "subjectId": "mat",
+  "chapterId": "mat_odstotki",
+  "order": 3,
+  "title": "Odstotna sprememba",
+  "boss": false,
+  "explanation": {
+    "title": "Povečanje, zmanjšanje in popusti",
+    "steps": [
+      "Povečanje za p %: nova vrednost = stara · (1 + p/100). Zmanjšanje za p %: nova vrednost = stara · (1 − p/100).",
+      "Popust 20 % pomeni, da plačaš 80 % cene (množitelj 0,8). DDV 22 % pomeni množenje z 1,22. Množitelj je hitrejši od računanja v dveh korakih.",
+      "Odstotna sprememba: (nova − stara)/stara · 100 %. Pozitiven rezultat pomeni rast, negativen padec."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_odstotki_03_t1",
+      "type": "choice",
+      "prompt": "Cena 50 € se poveča za 10 %. Kolikšna je nova cena?",
+      "answers": [
+        "55 €",
+        "60 €",
+        "51 €",
+        "45 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "50 · 1,1 = 55 €. Povečanje za 10 % je 5 €.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_03_t2",
+      "type": "choice",
+      "prompt": "Izdelek stane 80 € in ima 25 % popusta. Koliko plačaš?",
+      "answers": [
+        "60 €",
+        "55 €",
+        "20 €",
+        "75 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Plačaš 75 % cene: 80 · 0,75 = 60 €.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_03_t3",
+      "type": "choice",
+      "prompt": "Cena se je dvignila s 40 € na 46 €. Za koliko odstotkov?",
+      "answers": [
+        "15 %",
+        "6 %",
+        "13 %",
+        "46 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "(46 − 40)/40 = 6/40 = 0,15, torej 15 %.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_03_t4",
+      "type": "choice",
+      "prompt": "Po 20 % popustu izdelek stane 64 €. Kolikšna je bila prvotna cena?",
+      "answers": [
+        "80 €",
+        "76,80 €",
+        "84 €",
+        "128 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "64 je 80 % prvotne cene, zato je prvotna cena 64 : 0,8 = 80 €.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_03_t5",
+      "type": "match",
+      "prompt": "Poveži spremembo z množiteljem.",
+      "pairs": [
+        {
+          "left": "povečanje za 10 %",
+          "right": "· 1,1"
+        },
+        {
+          "left": "zmanjšanje za 10 %",
+          "right": "· 0,9"
+        },
+        {
+          "left": "povečanje za 50 %",
+          "right": "· 1,5"
+        },
+        {
+          "left": "zmanjšanje za 25 %",
+          "right": "· 0,75"
+        }
+      ],
+      "explanation": "Pri povečanju k 1 prištejemo delež, pri zmanjšanju ga odštejemo.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_03_t6",
+      "type": "drag",
+      "prompt": "Se je vrednost povečala ali zmanjšala?",
+      "categories": [
+        "Povečanje",
+        "Zmanjšanje"
+      ],
+      "items": [
+        {
+          "text": "s 40 na 50",
+          "category": "Povečanje"
+        },
+        {
+          "text": "z 90 na 72",
+          "category": "Zmanjšanje"
+        },
+        {
+          "text": "z 20 na 25",
+          "category": "Povečanje"
+        },
+        {
+          "text": "s 150 na 120",
+          "category": "Zmanjšanje"
+        },
+        {
+          "text": "z 8 na 10",
+          "category": "Povečanje"
+        },
+        {
+          "text": "s 60 na 45",
+          "category": "Zmanjšanje"
+        }
+      ],
+      "explanation": "Primerjaj novo in staro vrednost. Vsi trije primeri rasti pomenijo +25 %, vsi trije primeri padca pa −20 % oziroma −25 %.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_03_t7",
+      "type": "choice",
+      "prompt": "Cena 100 € se najprej poveča za 10 %, nato zmanjša za 10 %. Kolikšna je končna cena?",
+      "answers": [
+        "99 €",
+        "100 €",
+        "101 €",
+        "90 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "100 · 1,1 · 0,9 = 99 €. Drugi odstotek se računa od višje cene, zato se ne izničita.",
+      "difficulty": 3
+    }
+  ]
+}

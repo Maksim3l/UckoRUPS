@@ -2,6 +2,7 @@
   { "id": "mat_logika_mnozice", "subjectId": "mat", "order": 1, "title": "Logika in množice", "highSchool": true },
   { "id": "mat_izrazi_enacbe", "subjectId": "mat", "order": 2, "title": "Algebrski izrazi in enačbe", "highSchool": true },
   { "id": "mat_linearna_funkcija", "subjectId": "mat", "order": 3, "title": "Linearna funkcija", "highSchool": true },
+  { "id": "mat_odstotki", "subjectId": "mat", "order": 4, "title": "Deleži in odstotki", "highSchool": true },
   { "id": "ang_family", "subjectId": "ang", "order": 1, "title": "Hello & Family" },
   { "id": "ang_school", "subjectId": "ang", "order": 2, "title": "School & Daily Routine" },
   { "id": "ang_home", "subjectId": "ang", "order": 3, "title": "Food, Animals & Home" },

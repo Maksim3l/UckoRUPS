@@ -1,0 +1,160 @@
+{
+  "id": "mat_odstotki_01",
+  "subjectId": "mat",
+  "chapterId": "mat_odstotki",
+  "order": 1,
+  "title": "Delež, ulomek, odstotek",
+  "boss": false,
+  "explanation": {
+    "title": "Trije zapisi istega deleža",
+    "steps": [
+      "Delež pove, kolikšen del celote je nekaj. Isti delež lahko zapišemo kot ulomek, decimalno število ali odstotek: 1/4 = 0,25 = 25 %.",
+      "Odstotek je stotina celote: 1 % = 1/100 = 0,01. Iz decimalnega števila dobimo odstotke, če množimo s 100 (0,35 → 35 %), iz odstotkov v decimalno obliko pa delimo s 100 (35 % → 0,35).",
+      "Promil je tisočina celote: 1 ‰ = 1/1000 = 0,001 = 0,1 %. Uporabljamo ga pri majhnih deležih, npr. pri alkoholu v krvi."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_odstotki_01_t1",
+      "type": "choice",
+      "prompt": "Kako zapišemo 0,35 v odstotkih?",
+      "answers": [
+        "35 %",
+        "3,5 %",
+        "0,35 %",
+        "350 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Decimalno število pomnožimo s 100: 0,35 · 100 = 35 %.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_01_t2",
+      "type": "choice",
+      "prompt": "Koliko je 3/8, zapisano v odstotkih?",
+      "answers": [
+        "37,5 %",
+        "3,8 %",
+        "38 %",
+        "375 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "3 : 8 = 0,375, to pa je 37,5 %.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_01_t3",
+      "type": "match",
+      "prompt": "Poveži ulomek z odstotkom.",
+      "pairs": [
+        {
+          "left": "1/2",
+          "right": "50 %"
+        },
+        {
+          "left": "1/5",
+          "right": "20 %"
+        },
+        {
+          "left": "3/4",
+          "right": "75 %"
+        },
+        {
+          "left": "1/8",
+          "right": "12,5 %"
+        }
+      ],
+      "explanation": "Ulomek pretvorimo tako, da števec delimo z imenovalcem, rezultat pa pomnožimo s 100.",
+      "difficulty": 1
+    },
+    {
+      "id": "mat_odstotki_01_t4",
+      "type": "drag",
+      "prompt": "Je delež večji ali manjši od polovice?",
+      "categories": [
+        "Večji od 1/2",
+        "Manjši od 1/2"
+      ],
+      "items": [
+        {
+          "text": "60 %",
+          "category": "Večji od 1/2"
+        },
+        {
+          "text": "0,45",
+          "category": "Manjši od 1/2"
+        },
+        {
+          "text": "3/5",
+          "category": "Večji od 1/2"
+        },
+        {
+          "text": "2/5",
+          "category": "Manjši od 1/2"
+        },
+        {
+          "text": "7/10",
+          "category": "Večji od 1/2"
+        },
+        {
+          "text": "0,48",
+          "category": "Manjši od 1/2"
+        }
+      ],
+      "explanation": "Polovica je 50 % = 0,5. Vse zapise najlažje primerjamo, če jih spremenimo v odstotke: 3/5 = 60 %, 2/5 = 40 %, 7/10 = 70 %.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_01_t5",
+      "type": "choice",
+      "prompt": "Koliko odstotkov je 1 ‰?",
+      "answers": [
+        "0,1 %",
+        "1 %",
+        "10 %",
+        "0,01 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 ‰ = 1/1000 = 0,001, kar je 0,1 %. Promil je desetkrat manjši od odstotka.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_01_t6",
+      "type": "choice",
+      "prompt": "Kateri odstotek pomeni enako kot število 1,2?",
+      "answers": [
+        "120 %",
+        "12 %",
+        "1,2 %",
+        "0,12 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1,2 · 100 = 120 %. Odstotki, večji od 100 %, pomenijo več kot celoto.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_01_t7",
+      "type": "choice",
+      "prompt": "V razredu je 28 učencev, 7 jih igra košarko. Kolikšen delež razreda je to?",
+      "answers": [
+        "25 %",
+        "7 %",
+        "28 %",
+        "40 %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "7/28 = 1/4 = 25 %. Del delimo s celoto, nato pomnožimo s 100.",
+      "difficulty": 3
+    }
+  ]
+}

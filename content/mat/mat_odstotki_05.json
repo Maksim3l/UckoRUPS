@@ -1,0 +1,160 @@
+{
+  "id": "mat_odstotki_05",
+  "subjectId": "mat",
+  "chapterId": "mat_odstotki",
+  "order": 6,
+  "title": "Obrestno obrestovanje",
+  "boss": false,
+  "explanation": {
+    "title": "Več sprememb zapored",
+    "steps": [
+      "Pri obrestnem obrestovanju se obresti ob koncu leta prištejejo glavnici in v naslednjem letu tudi one prinašajo obresti: Gₙ = G · (1 + p/100)ⁿ.",
+      "Več zaporednih sprememb izračunamo tako, da množitelje zmnožimo. Primer: +20 % in še +20 % pomeni · 1,2 · 1,2 = · 1,44, torej +44 %.",
+      "Povečanje in zmanjšanje za isti odstotek se ne izničita: 1,1 · 0,9 = 0,99, torej je končna vrednost 1 % nižja od začetne."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "mat_odstotki_05_t1",
+      "type": "choice",
+      "prompt": "Koliko je 1000 € vredno po 2 letih pri 5 % obrestnem obrestovanju?",
+      "answers": [
+        "1102,50 €",
+        "1100 €",
+        "1050 €",
+        "1105 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1000 · 1,05² = 1000 · 1,1025 = 1102,50 €. Drugo leto obresti nanese tudi prvih 50 €.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_05_t2",
+      "type": "choice",
+      "prompt": "S katerim množiteljem pomnožimo vrednost, ki se dvakrat zapored poveča za 20 %?",
+      "answers": [
+        "1,44",
+        "1,40",
+        "1,04",
+        "2,40"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1,2 · 1,2 = 1,44, kar je skupno povečanje za 44 %, ne 40 %.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_05_t3",
+      "type": "choice",
+      "prompt": "Cena 200 € se dvakrat zapored zniža za 10 %. Kolikšna je končna cena?",
+      "answers": [
+        "162 €",
+        "160 €",
+        "180 €",
+        "164 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "200 · 0,9 · 0,9 = 200 · 0,81 = 162 €.",
+      "difficulty": 2
+    },
+    {
+      "id": "mat_odstotki_05_t4",
+      "type": "choice",
+      "prompt": "Vrednost se najprej poveča za 25 %, nato zmanjša za 20 %. Kaj velja za končno vrednost?",
+      "answers": [
+        "Enaka je začetni.",
+        "Večja je za 5 %.",
+        "Manjša je za 5 %.",
+        "Večja je za 1 %."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1,25 · 0,8 = 1, zato se vrednost vrne na začetek.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_05_t5",
+      "type": "match",
+      "prompt": "Poveži zaporedje sprememb s skupnim množiteljem.",
+      "pairs": [
+        {
+          "left": "dvakrat +10 %",
+          "right": "1,21"
+        },
+        {
+          "left": "dvakrat −10 %",
+          "right": "0,81"
+        },
+        {
+          "left": "+50 %, nato −50 %",
+          "right": "0,75"
+        },
+        {
+          "left": "+100 %, nato −50 %",
+          "right": "1"
+        }
+      ],
+      "explanation": "Množitelje samo zmnožimo, vrstni red pa na rezultat ne vpliva.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_05_t6",
+      "type": "drag",
+      "prompt": "Je končna vrednost večja ali manjša od začetne?",
+      "categories": [
+        "Večja",
+        "Manjša"
+      ],
+      "items": [
+        {
+          "text": "+30 %, nato −10 %",
+          "category": "Večja"
+        },
+        {
+          "text": "+20 %, nato −20 %",
+          "category": "Manjša"
+        },
+        {
+          "text": "−25 %, nato +50 %",
+          "category": "Večja"
+        },
+        {
+          "text": "−10 %, nato +5 %",
+          "category": "Manjša"
+        },
+        {
+          "text": "trikrat +5 %",
+          "category": "Večja"
+        },
+        {
+          "text": "+40 %, nato −40 %",
+          "category": "Manjša"
+        }
+      ],
+      "explanation": "Množitelji so 1,17, 0,96, 1,125, 0,945, 1,158 in 0,84. Večji od 1 pomeni rast, manjši od 1 padec.",
+      "difficulty": 3
+    },
+    {
+      "id": "mat_odstotki_05_t7",
+      "type": "choice",
+      "prompt": "Koliko je 500 € vredno po 3 letih pri 4 % obrestnem obrestovanju?",
+      "answers": [
+        "562,43 €",
+        "560 €",
+        "620 €",
+        "540,80 €"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "500 · 1,04³ = 500 · 1,124864 ≈ 562,43 €. Navadne obresti bi dale le 560 €.",
+      "difficulty": 3
+    }
+  ]
+}

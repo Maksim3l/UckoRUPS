@@ -1,0 +1,25 @@
+{
+  "id": "mat_izrazi_igra",
+  "subjectId": "mat",
+  "chapterId": "mat_izrazi_enacbe",
+  "order": 7,
+  "title": "Doseči cilj",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "mat_izrazi_igra_t1",
+      "type": "game",
+      "game": "doseci_cilj",
+      "prompt": "Uporabi vsa števila in doseži cilj.",
+      "config": {
+        "puzzles": "24:4,6,2,3|12:5,1,3,2|18:9,3,2,4|30:5,6,2,1|36:9,4,3,3|48:8,6,2,1|60:5,4,3,1|21:7,3,5,5"
+      },
+      "explanation": "Dve števili združiš z računsko operacijo, rezultat stopi na njuno mesto. Deljenje je dovoljeno le, če gre brez ostanka.",
+      "difficulty": 2
+    }
+  ]
+}
