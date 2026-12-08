@@ -5,11 +5,13 @@ import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
 import si.uckoquiz.app.games.parseConversion
+import si.uckoquiz.app.games.parseDrawEquation
 import si.uckoquiz.app.games.parseEquation
 import si.uckoquiz.app.games.parseForceSet
 import si.uckoquiz.app.games.parseIonPairs
 import si.uckoquiz.app.games.parseLinearEquation
 import si.uckoquiz.app.games.parseLineTarget
+import si.uckoquiz.app.games.parseZeroRound
 import si.uckoquiz.app.games.solveEquation
 import java.io.File
 import si.uckoquiz.app.games.canReach
@@ -25,7 +27,7 @@ class ContentValidationTest {
         "deljivost_stroj", "koti_vrste", "obseg_ploscina",
         "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
-        "resi_enacbo", "nastavi_premico",
+        "resi_enacbo", "nastavi_premico", "narisi_premico",
         "graf_funkcije", "doseci_cilj", "delez_lika",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
@@ -270,6 +272,20 @@ class ContentValidationTest {
                             if (parseLineTarget(text) == null) {
                                 err("line ${i + 1} '$text' must look like '-1/2;3' (k from SLOPES, n a whole number from -5 to 5)")
                             }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "narisi_premico" -> {
+                        val lines = cfg["lines"]?.split("|").orEmpty().filter { it.isNotBlank() }
+                        val zeros = cfg["zeros"]?.split("|").orEmpty().filter { it.isNotBlank() }
+                        if (lines.size + zeros.size < 3) err("needs at least 3 rounds in config.lines and config.zeros together")
+                        lines.forEachIndexed { i, text ->
+                            if (parseDrawEquation(text) == null) {
+                                err("line ${i + 1} '$text' must look like '-1/2;3' (k from SLOPES, n a whole number from -5 to 5)")
+                            }
+                        }
+                        zeros.forEachIndexed { i, text ->
+                            if (parseZeroRound(text) == null) err("zero ${i + 1} '$text' must look like '4;2' (x0 from -6 to 6, n from -5 to 5, neither 0)")
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
