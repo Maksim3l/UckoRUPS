@@ -2,7 +2,7 @@
   "id": "nar_vezi_boss",
   "subjectId": "nar",
   "chapterId": "nar_vezi",
-  "order": 7,
+  "order": 8,
   "title": "Baron Vez",
   "boss": true,
   "explanation": {
