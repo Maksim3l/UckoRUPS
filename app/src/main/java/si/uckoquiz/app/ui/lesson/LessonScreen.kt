@@ -173,10 +173,6 @@ fun LessonScreen(
                                 page.task.prompt,
                                 color,
                             )
-                            if (page.task.type == "listen") {
-                                Spacer(Modifier.height(16.dp))
-                                ListenPlayer(page.task, color)
-                            }
                             Spacer(Modifier.height(24.dp))
                             val checked = state.feedback != null
                             val answer = state.answer

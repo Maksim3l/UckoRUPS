@@ -1,0 +1,26 @@
+{
+  "id": "nar_vezi_molekula",
+  "subjectId": "nar",
+  "chapterId": "nar_vezi",
+  "order": 7,
+  "title": "Sestavi molekulo",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "nar_vezi_molekula_t1",
+      "type": "game",
+      "game": "sestavi_molekulo",
+      "prompt": "Dodaj atome in povleci od atoma do atoma, da povežeš črtici v vez.",
+      "config": {
+        "molecules": "H2|HCl|O2|N2|H2O|NH3|CH4|CO2|HCN|C2H4|C2H2|CH2O",
+        "seconds": "480"
+      },
+      "explanation": "Mini igra iz poglavja Kemijske vezi.",
+      "difficulty": 2
+    }
+  ]
+}

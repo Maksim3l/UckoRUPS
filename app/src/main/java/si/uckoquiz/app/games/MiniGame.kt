@@ -34,8 +34,8 @@ data class GameResult(val correct: Int, val total: Int, val seconds: Int)
  * The only entry point for games. Nikita F calls this from the lesson screen for tasks with type "game".
  * It picks the game by task.game and makes sure onFinish is called exactly once.
  *
- * To add a game: write it in its own file (e.g. SentenceBuilderGame.kt) with the signature
- *   @Composable fun SentenceBuilderGame(task: Task, onFinish: (GameResult) -> Unit)
+ * To add a game: write it in its own file (e.g. RopeCutGame.kt) with the signature
+ *   @Composable fun RopeCutGame(task: Task, onFinish: (GameResult) -> Unit)
  * and add one line to the `when` below.
  */
 @Composable
@@ -49,8 +49,6 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
     }
 
     when (task.game) {
-        "sentence_builder" -> SentenceBuilderGame(task, finishOnce)   // UQ-49
-        "wordle_en" -> WordleGame(task, finishOnce)                   // UQ-50
         "plava_potone" -> FloatOrSinkGame(task, finishOnce)           // UQ-51
         "laboratorij" -> LabGame(task, finishOnce)                    // UQ-52
         "deljivost_stroj" -> DivisibilityGame(task, finishOnce)       // matematika: Deljivost
@@ -58,11 +56,11 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "obseg_ploscina" -> RectangleGame(task, finishOnce)           // matematika: Obseg in ploščina
         "hitro_razvrsti" -> SortRushGame(task, finishOnce)            // naravoslovje: Raziskujemo snovi
         "boss_fight" -> BossFightGame(task, finishOnce)               // boss level na koncu predmeta
-        "spomin" -> MemoryGame(task, finishOnce)                      // angleščina: Food, Animals & Home
         "detektor_izjav" -> StatementDetectorGame(task, finishOnce)   // matematika SŠ: Logika in množice
         "vennov_diagram" -> VennGame(task, finishOnce)                // matematika SŠ: Logika in množice
         "sestavi_atom" -> AtomBuilderGame(task, finishOnce)           // kemija SŠ: Zgradba atoma in periodni sistem
         "sestavi_spojino" -> IonicCompoundGame(task, finishOnce)      // kemija SŠ: Kemijske vezi
+        "sestavi_molekulo" -> MoleculeGame(task, finishOnce)          // kemija SŠ: Kemijske vezi
         "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
         "pretvori_enote" -> UnitConverterGame(task, finishOnce)       // fizika SŠ: Gibanje
         "prerezi_vrv" -> RopeCutGame(task, finishOnce)               // fizika SŠ: Gibanje (prosti pad)
@@ -72,6 +70,7 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "graf_funkcije" -> GraphGame(task, finishOnce)                // matematika SŠ: Linearna funkcija
         "doseci_cilj" -> TargetGame(task, finishOnce)                 // matematika SŠ: Računski izrazi
         "delez_lika" -> PercentGame(task, finishOnce)                 // matematika SŠ: Deleži in odstotki
+        "narisi_premico" -> DrawLineGame(task, finishOnce)            // matematika SŠ: Linearna funkcija
         else -> DemoGame(task, finishOnce)
     }
 }

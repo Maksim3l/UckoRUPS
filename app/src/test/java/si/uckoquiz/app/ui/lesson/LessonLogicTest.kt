@@ -25,7 +25,7 @@ class LessonLogicTest {
         assertFalse(isChoiceCorrect(task, setOf(0, 1)))
     }
 
-    /** Napaka iz ang_family_02: "we" in "they" sta oba "are", zato je vsak "are" pravilen. */
+    /** Ista beseda na desni (we = are, they = are): vsak "are" je pravilen. */
     @Test
     fun matchWithSameRightWordAcceptsEitherTile() {
         val toBe = Task(
