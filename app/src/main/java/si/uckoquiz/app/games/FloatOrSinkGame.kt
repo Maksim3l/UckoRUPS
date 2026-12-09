@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.domain.DragItem
 import si.uckoquiz.app.domain.Task
+import si.uckoquiz.app.ui.theme.UckoBlue
 
 /**
  * Plava ali potone (game id "plava_potone", UQ-51).
@@ -125,7 +126,7 @@ fun FloatOrSinkGame(task: Task, onFinish: (GameResult) -> Unit) {
                 Button(
                     onClick = { predict(saysFloats = true) },
                     enabled = !dropped,
-                    colors = ButtonDefaults.buttonColors(containerColor = GameColors.Ang),
+                    colors = ButtonDefaults.buttonColors(containerColor = UckoBlue),
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp),

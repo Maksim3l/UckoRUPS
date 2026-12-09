@@ -9,7 +9,7 @@ const val LESSON_HEARTS = 5
 const val BOSS_HEARTS = 3
 
 /** Vrste nalog, ki se preverijo z gumbom PREVERI (igra ima svoj konec). */
-val CHECKABLE_TYPES = setOf("choice", "listen", "match", "drag")
+val CHECKABLE_TYPES = setOf("choice", "match", "drag")
 
 /** Kaj pokaže spodnja plošča po preverjanju. */
 data class LessonFeedback(val correct: Boolean, val title: String, val text: String)
@@ -127,7 +127,7 @@ object LessonEngine {
     }
 
     private fun feedbackFor(task: Task, ok: Boolean, boss: Boolean): LessonFeedback {
-        val isChoice = task.type == "choice" || task.type == "listen"
+        val isChoice = task.type == "choice"
         val title = when {
             ok -> "Pravilno"
             isChoice -> "Pravilni odgovor: ${correctAnswerText(task)}"

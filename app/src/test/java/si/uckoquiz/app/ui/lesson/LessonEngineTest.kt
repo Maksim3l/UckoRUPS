@@ -63,7 +63,7 @@ class LessonEngineTest {
 
     @Test
     fun gameWithSomeMissesIsNotPerfect() {
-        val game = Lesson(id = "g", tasks = listOf(Task(id = "g_t1", type = "game", game = "spomin")))
+        val game = Lesson(id = "g", tasks = listOf(Task(id = "g_t1", type = "game", game = "plava_potone")))
         val start = LessonEngine.start(game, now = 0)
         val partly = LessonEngine.next(LessonEngine.gameFinished(start, correct = 5, total = 6), now = 0).outcome!!
         assertFalse(partly.perfect)

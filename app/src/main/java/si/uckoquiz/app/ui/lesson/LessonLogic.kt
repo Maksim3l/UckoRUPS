@@ -91,7 +91,6 @@ fun correctAnswerText(task: Task): String = when (task.type) {
 /** Napis nad nalogo glede na vrsto naloge (Figma 08 do 11). */
 fun taskLabel(task: Task): String = when (task.type) {
     "choice" -> "Izberi pravilni odgovor"
-    "listen" -> "Poslušaj in izberi"
     "match" -> "Poveži pare"
     "drag" -> "Povleci v pravo škatlo"
     "game" -> "Mini igra"

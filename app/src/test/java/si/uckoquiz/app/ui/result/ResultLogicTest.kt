@@ -45,7 +45,7 @@ class ResultLogicTest {
             tasks = listOf(
                 Task(id = "t1", prompt = "A", answers = listOf("x", "y"), correct = listOf(1), explanation = "Ker y."),
                 Task(id = "t2", prompt = "B", answers = listOf("x"), correct = listOf(0)),
-                Task(id = "t3", type = "game", game = "spomin"),
+                Task(id = "t3", type = "game", game = "plava_potone"),
             ),
         )
         val items = reviewItems(lesson, mistakes = listOf("t3", "t1"))
