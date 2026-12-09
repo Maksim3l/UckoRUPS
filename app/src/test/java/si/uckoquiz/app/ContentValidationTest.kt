@@ -5,6 +5,7 @@ import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
 import si.uckoquiz.app.games.parseConversion
+import si.uckoquiz.app.games.parseDrop
 import si.uckoquiz.app.games.parseEquation
 import si.uckoquiz.app.games.parseForceSet
 import si.uckoquiz.app.games.parseIonPairs
@@ -26,7 +27,7 @@ class ContentValidationTest {
         "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico",
-        "graf_funkcije", "doseci_cilj", "delez_lika",
+        "graf_funkcije", "doseci_cilj", "delez_lika", "prerezi_vrv",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -270,6 +271,14 @@ class ContentValidationTest {
                             if (parseLineTarget(text) == null) {
                                 err("line ${i + 1} '$text' must look like '-1/2;3' (k from SLOPES, n a whole number from -5 to 5)")
                             }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "prerezi_vrv" -> {
+                        val drops = cfg["drops"]?.split("|").orEmpty()
+                        if (drops.size < 3) err("needs at least 3 rounds in config.drops")
+                        drops.forEachIndexed { i, text ->
+                            if (parseDrop(text) == null) err("drop ${i + 1} '$text' must look like '20;4' (h from 1 to 80 m, v from 0 to 12 m/s)")
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }

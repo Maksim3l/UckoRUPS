@@ -65,6 +65,7 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "sestavi_spojino" -> IonicCompoundGame(task, finishOnce)      // kemija SŠ: Kemijske vezi
         "uravnotezi_enacbo" -> EquationGame(task, finishOnce)         // kemija SŠ: Kemijske reakcije
         "pretvori_enote" -> UnitConverterGame(task, finishOnce)       // fizika SŠ: Gibanje
+        "prerezi_vrv" -> RopeCutGame(task, finishOnce)               // fizika SŠ: Gibanje (prosti pad)
         "rezultanta_sil" -> ForceGame(task, finishOnce)               // fizika SŠ: Sile in Newtonovi zakoni
         "resi_enacbo" -> EquationSolverGame(task, finishOnce)         // matematika SŠ: Algebrski izrazi in enačbe
         "nastavi_premico" -> LineGame(task, finishOnce)               // matematika SŠ: Linearna funkcija
