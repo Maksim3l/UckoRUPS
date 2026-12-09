@@ -10,6 +10,7 @@ import si.uckoquiz.app.games.parseForceSet
 import si.uckoquiz.app.games.parseIonPairs
 import si.uckoquiz.app.games.parseLinearEquation
 import si.uckoquiz.app.games.parseLineTarget
+import si.uckoquiz.app.games.parseMolecule
 import si.uckoquiz.app.games.solveEquation
 import java.io.File
 import si.uckoquiz.app.games.canReach
@@ -26,7 +27,7 @@ class ContentValidationTest {
         "hitro_razvrsti", "spomin", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico",
-        "graf_funkcije", "doseci_cilj", "delez_lika",
+        "graf_funkcije", "doseci_cilj", "delez_lika", "sestavi_molekulo",
     )
     private val taskTypes = setOf("choice", "match", "drag", "listen", "game")
 
@@ -269,6 +270,16 @@ class ContentValidationTest {
                         lines.forEachIndexed { i, text ->
                             if (parseLineTarget(text) == null) {
                                 err("line ${i + 1} '$text' must look like '-1/2;3' (k from SLOPES, n a whole number from -5 to 5)")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    "sestavi_molekulo" -> {
+                        val molecules = cfg["molecules"]?.split("|").orEmpty()
+                        if (molecules.size < 3) err("needs at least 3 rounds in config.molecules")
+                        molecules.forEachIndexed { i, text ->
+                            if (parseMolecule(text) == null) {
+                                err("molecule ${i + 1} '$text' must be a formula like 'H2O' from C, N, O, S, H, F, Cl, Br with 2 to 8 atoms that can be built with covalent bonds")
                             }
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
