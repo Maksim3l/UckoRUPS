@@ -1,0 +1,26 @@
+{
+  "id": "fiz_gibanje_vrv",
+  "subjectId": "fiz",
+  "chapterId": "fiz_gibanje",
+  "order": 7,
+  "title": "Prereži vrv",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "fiz_gibanje_vrv_t1",
+      "type": "game",
+      "game": "prerezi_vrv",
+      "prompt": "Prereži vrv ob pravem času, da krogla pade v voziček.",
+      "config": {
+        "drops": "20;0|5;3|20;2|20;4|45;2|11,25;4|31,25;3|80;1,5",
+        "seconds": "300"
+      },
+      "explanation": "Mini igra iz poglavja Gibanje.",
+      "difficulty": 2
+    }
+  ]
+}
