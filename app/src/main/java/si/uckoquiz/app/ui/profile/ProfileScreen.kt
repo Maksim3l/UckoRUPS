@@ -47,6 +47,9 @@ import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.LessonProgress
 import si.uckoquiz.app.domain.UserProfile
+import si.uckoquiz.app.ui.components.Avatar
+import si.uckoquiz.app.ui.components.AvatarImage
+import si.uckoquiz.app.ui.components.AvatarPicker
 import si.uckoquiz.app.ui.components.UckoIcon
 import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.settings.AppSettings
@@ -112,7 +115,15 @@ fun ProfileScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ProfileAvatar(profile.avatar, Modifier.size(84.dp))
+        var pickingAvatar by remember { mutableStateOf(false) }
+        ProfileAvatar(profile.avatar, Modifier.size(84.dp).clickable(onClickLabel = "Zamenjaj avatar") { pickingAvatar = !pickingAvatar })
+        if (pickingAvatar) {
+            Spacer(Modifier.height(12.dp))
+            AvatarPicker(profile.avatar, onSelect = {
+                onProfileChange(profile.copy(avatar = it.id))
+                pickingAvatar = false
+            })
+        }
         Spacer(Modifier.height(10.dp))
         Text(profile.displayName, style = MaterialTheme.typography.titleLarge)
         Text("Raven ${levelFor(profile.xp)}", style = MaterialTheme.typography.bodyMedium, color = HintGrey)
@@ -306,11 +317,15 @@ private fun StatCard(icon: UckoIconType, color: Color, value: String, label: Str
 }
 
 /**
- * Avatar: barvni krog z ikono osebe (id barve iz Figme, npr. "blue")
- * ali emoji živali iz trenutnega uvoda; prazno = moder krog.
+ * Avatar: Chad iz uvoda ([Avatar]), barvni krog z ikono osebe (id barve iz Figme, npr. "blue")
+ * ali emoji živali iz starejših profilov; prazno = moder krog. Dotik odpre izbiro avatarja.
  */
 @Composable
 private fun ProfileAvatar(avatar: String, modifier: Modifier = Modifier) {
+    Avatar.byId(avatar)?.let {
+        AvatarImage(it, modifier)
+        return
+    }
     val colorById = mapOf(
         "orange" to Color(0xFFF7A04F), "blue" to UckoBlue, "green" to Color(0xFF4FBF7A),
         "purple" to Color(0xFFA779E0), "pink" to Color(0xFFF48FB1), "teal" to Color(0xFF7FD3C6),

@@ -36,16 +36,16 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.R
 import si.uckoquiz.app.domain.UserProfile
+import si.uckoquiz.app.ui.components.Avatar
+import si.uckoquiz.app.ui.components.AvatarImage
 import si.uckoquiz.app.ui.components.OptionCard
 import si.uckoquiz.app.ui.components.OptionState
 import si.uckoquiz.app.ui.components.UckoButton
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 
-private val AVATARS = listOf("🦊", "🐻", "🐼", "🐸", "🐯", "🐨", "🦁", "🐰")
 private val DAILY_GOALS = listOf(5 to "Lahkotno", 10 to "Redno", 15 to "Zagnano")
 private const val LAST_STEP = 3
 
@@ -54,7 +54,7 @@ private const val LAST_STEP = 3
 fun OnboardingScreen(onFinish: (UserProfile) -> Unit) {
     var step by rememberSaveable { mutableIntStateOf(0) }
     var name by rememberSaveable { mutableStateOf("") }
-    var avatar by rememberSaveable { mutableStateOf(AVATARS.first()) }
+    var avatar by rememberSaveable { mutableStateOf(Avatar.entries.first().id) }
     var dailyGoal by rememberSaveable { mutableIntStateOf(10) }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -141,17 +141,18 @@ private fun NameStep(name: String, onChange: (String) -> Unit) {
 private fun AvatarStep(selected: String, onSelect: (String) -> Unit) {
     Column {
         StepTitle("Izberi svoj avatar")
-        AVATARS.chunked(4).forEach { row ->
+        Avatar.entries.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { emoji ->
+                row.forEach { option ->
                     OptionCard(
-                        state = if (emoji == selected) OptionState.SELECTED else OptionState.DEFAULT,
-                        onClick = { onSelect(emoji) },
+                        state = if (option.id == selected) OptionState.SELECTED else OptionState.DEFAULT,
+                        onClick = { onSelect(option.id) },
                         modifier = Modifier.weight(1f).aspectRatio(1f),
                     ) {
-                        Text(emoji, fontSize = 36.sp)
+                        AvatarImage(option, Modifier.fillMaxSize())
                     }
                 }
+                repeat(2 - row.size) { Spacer(Modifier.weight(1f)) }
             }
             Spacer(Modifier.height(12.dp))
         }
