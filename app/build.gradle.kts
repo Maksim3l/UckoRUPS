@@ -130,6 +130,14 @@ val exportMatfab = tasks.register<ExportMatfabTask>("exportMatfab") {
     })
 }
 
+// ContentValidationTest and MatfabTest check lesson level ids and the Level API version against this Matfab checkout.
+tasks.withType<Test>().configureEach {
+    systemProperty("matfab.dir", matfabProjectDir.asFile.absolutePath)
+    inputs.files(matfabProjectDir.dir("data/levels"), matfabProjectDir.file("game/level_api.gd"))
+        .withPropertyName("matfabLevelApi")
+        .optional()
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(exportMatfab, ExportMatfabTask::outputDir)

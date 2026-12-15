@@ -34,6 +34,12 @@ class ContentValidationTest {
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
+    // The Matfab checkout the build exports (app/build.gradle.kts passes it); null when it is not there.
+    private val matfabLevels: Set<String>? = System.getProperty("matfab.dir")
+        ?.let { File(it, "data/levels").listFiles { f -> f.name.endsWith(".tres") } }
+        ?.map { it.name.removeSuffix(".tres") }
+        ?.toSet()
+
     private fun contentDir(): File =
         listOf(File("../content"), File("content")).firstOrNull { it.isDirectory }
             ?: error("content/ folder not found. Working dir: ${File(".").absolutePath}")
@@ -171,8 +177,15 @@ class ContentValidationTest {
                     return
                 }
                 when (game) {
-                    // Only the id is checked here; whether Matfab has that level is Matfab's to say at run time.
-                    "matfab" -> if (cfg["level"].isNullOrBlank()) err("config.level must name a Matfab level id")
+                    // A level id is the file name of a level in Matfab's data/levels/.
+                    "matfab" -> {
+                        val level = cfg["level"]
+                        when {
+                            level.isNullOrBlank() -> err("config.level must name a Matfab level id")
+                            matfabLevels == null -> warn("Matfab not found, level '$level' not checked")
+                            level !in matfabLevels -> err("Matfab has no level '$level' (data/levels/$level.tres)")
+                        }
+                    }
                     "plava_potone" -> {
                         val items = t.array("items").objects()
                         if (items.size < 2) err("needs at least 2 items")
