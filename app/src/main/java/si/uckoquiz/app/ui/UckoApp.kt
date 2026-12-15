@@ -154,7 +154,7 @@ fun MainTabs(
     var currentTab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var openLessonId by rememberSaveable { mutableStateOf<String?>(null) }
     // Izbrani predmet si delita Domov in Predmeti (dotik kartice odpre pot tega predmeta).
-    var subjectId by rememberSaveable { mutableStateOf("mat") }
+    var subjectId by rememberSaveable { mutableStateOf("bit") }
 
     val repository: ContentRepository = remember { FirestoreContentRepository() }
     val scope = rememberCoroutineScope()

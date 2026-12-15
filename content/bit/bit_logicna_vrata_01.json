@@ -1,0 +1,139 @@
+{
+  "id": "bit_logicna_vrata_01",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 1,
+  "title": "Biti in vrata NE",
+  "boss": false,
+  "explanation": {
+    "title": "Bit in vrata NE",
+    "steps": [
+      "Bit je najmanjši kos podatka v računalniku. Ima lahko samo dve vrednosti: 0 ali 1.",
+      "0 pogosto beremo kot 'ne drži' ali 'izklopljeno', 1 pa kot 'drži' ali 'vklopljeno'.",
+      "Logična vrata iz enega ali dveh bitov naredijo nov bit. Najpreprostejša so vrata NE (angl. NOT).",
+      "Vrata NE bit obrnejo: NE 0 = 1 in NE 1 = 0."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_01_t1",
+      "type": "choice",
+      "prompt": "Koliko različnih vrednosti ima en bit?",
+      "answers": [
+        "2",
+        "10",
+        "1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bit je lahko samo 0 ali 1, torej ima dve vrednosti.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t2",
+      "type": "choice",
+      "prompt": "Koliko je NE 1?",
+      "answers": [
+        "0",
+        "1",
+        "2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vrata NE obrnejo bit: iz 1 naredijo 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t3",
+      "type": "choice",
+      "prompt": "Koliko je NE 0?",
+      "answers": [
+        "0",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vrata NE obrnejo bit: iz 0 naredijo 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t4",
+      "type": "choice",
+      "prompt": "Koliko je NE (NE 1)?",
+      "answers": [
+        "0",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NE 1 = 0, nato NE 0 = 1. Dvakrat obrnjen bit je spet enak začetnemu.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_01_t5",
+      "type": "match",
+      "prompt": "Poveži izraz z rezultatom.",
+      "pairs": [
+        {
+          "left": "NE 0",
+          "right": "1"
+        },
+        {
+          "left": "NE 1",
+          "right": "0"
+        },
+        {
+          "left": "NE (NE 0)",
+          "right": "0"
+        },
+        {
+          "left": "NE (NE 1)",
+          "right": "1"
+        }
+      ],
+      "explanation": "Vrata NE vsakič obrnejo bit; dvojni NE vrne začetni bit.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_01_t6",
+      "type": "drag",
+      "prompt": "Kaj je bit in kaj ni?",
+      "categories": [
+        "Je bit",
+        "Ni bit"
+      ],
+      "items": [
+        {
+          "text": "0",
+          "category": "Je bit"
+        },
+        {
+          "text": "1",
+          "category": "Je bit"
+        },
+        {
+          "text": "2",
+          "category": "Ni bit"
+        },
+        {
+          "text": "10",
+          "category": "Ni bit"
+        },
+        {
+          "text": "NE 0",
+          "category": "Je bit"
+        },
+        {
+          "text": "−1",
+          "category": "Ni bit"
+        }
+      ],
+      "explanation": "Bit je samo 0 ali 1. Tudi NE 0 je bit, ker je njegov rezultat 1.",
+      "difficulty": 2
+    }
+  ]
+}

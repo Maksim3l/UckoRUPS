@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
  */
 
 // Glavna barva aplikacije (gumbi, izbrani zavihek)
-val UckoInk = Color(0xFF3A4BC8)
+val UckoInk = Color(0xFF3A4BC8)     // Bitna matematika
 
 // Barve predmetov
 val UckoOrange = Color(0xFFE07A3F)   // Matematika
@@ -44,6 +44,7 @@ val TextMutedDark = Color(0xFFA3AAB6)
 
 /** Barva predmeta po njegovem id-ju (mat, nar, fiz). */
 fun subjectColor(subjectId: String): Color = when (subjectId) {
+    "bit" -> UckoInk
     "mat" -> UckoOrange
     "nar" -> UckoGreen
     "fiz" -> UckoRose

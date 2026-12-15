@@ -443,13 +443,13 @@ private fun Color.darker(factor: Float = 0.8f) = Color(red * factor, green * fac
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun HomeScreenPreview() {
-    val chapters = SampleContent.chapters.filter { it.subjectId == "mat" }
+    val chapters = SampleContent.chapters.filter { it.subjectId == "bit" }
     val lessons = SampleContent.lessons.groupBy { it.chapterId }
     UckoQuizTheme {
         HomeScreen(
             profile = UserProfile(displayName = "Maja", avatar = "blue", xp = 120, streak = 4, hearts = 5),
             subjects = SampleContent.subjects,
-            selectedSubjectId = "mat",
+            selectedSubjectId = "bit",
             onSelectSubject = {},
             sections = buildPath(chapters, lessons, SampleContent.demoProgress),
             onOpenLesson = {},

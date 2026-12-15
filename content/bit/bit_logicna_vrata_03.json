@@ -1,0 +1,130 @@
+{
+  "id": "bit_logicna_vrata_03",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 3,
+  "title": "Vrata ALI",
+  "boss": false,
+  "explanation": {
+    "title": "Vrata ALI",
+    "steps": [
+      "Vrata ALI (angl. OR) imajo prav tako dva vhoda in en izhod.",
+      "Izhod je 1, kadar je vsaj en vhod 1. Izhod je 0 samo pri 0 ALI 0.",
+      "Vse možnosti: 0 ALI 0 = 0, 0 ALI 1 = 1, 1 ALI 0 = 1, 1 ALI 1 = 1.",
+      "Primer: zvonec zazvoni, kadar kdo pritisne gumb pri sprednjih ALI pri zadnjih vratih."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_03_t1",
+      "type": "choice",
+      "prompt": "Koliko je 0 ALI 1?",
+      "answers": [
+        "1",
+        "0"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vsaj en vhod je 1, zato je izhod 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_03_t2",
+      "type": "choice",
+      "prompt": "Koliko je 0 ALI 0?",
+      "answers": [
+        "1",
+        "0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Noben vhod ni 1, zato je izhod 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_03_t3",
+      "type": "choice",
+      "prompt": "Koliko je 1 ALI 1?",
+      "answers": [
+        "1",
+        "2",
+        "0"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Izhod je bit, zato ne more biti 2. Vsaj en vhod je 1, izhod je 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_03_t4",
+      "type": "choice",
+      "prompt": "Koliko je NE (0 ALI 0)?",
+      "answers": [
+        "0",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "0 ALI 0 = 0, NE 0 = 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_03_t5",
+      "type": "match",
+      "prompt": "Poveži izraz z rezultatom.",
+      "pairs": [
+        {
+          "left": "0 ALI 0",
+          "right": "0"
+        },
+        {
+          "left": "1 ALI 0",
+          "right": "1"
+        },
+        {
+          "left": "1 IN 0",
+          "right": "0"
+        },
+        {
+          "left": "1 IN 1",
+          "right": "1"
+        }
+      ],
+      "explanation": "ALI da 0 samo pri dveh ničlah, IN da 1 samo pri dveh enicah.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_03_t6",
+      "type": "drag",
+      "prompt": "Katera vrata dajo tak rezultat?",
+      "categories": [
+        "IN",
+        "ALI"
+      ],
+      "items": [
+        {
+          "text": "Izhod 1 samo, ko sta oba vhoda 1",
+          "category": "IN"
+        },
+        {
+          "text": "Izhod 0 samo, ko sta oba vhoda 0",
+          "category": "ALI"
+        },
+        {
+          "text": "1 in 0 dasta 1",
+          "category": "ALI"
+        },
+        {
+          "text": "1 in 0 dasta 0",
+          "category": "IN"
+        }
+      ],
+      "explanation": "Pri IN morata biti oba vhoda 1, pri ALI zadošča en sam.",
+      "difficulty": 2
+    }
+  ]
+}

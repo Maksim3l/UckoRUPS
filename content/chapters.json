@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "bit_logicna_vrata",
+    "subjectId": "bit",
+    "order": 1,
+    "title": "Logična vrata IN, ALI, NE",
+    "highSchool": true
+  }
+]

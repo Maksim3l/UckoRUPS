@@ -1,0 +1,135 @@
+{
+  "id": "bit_logicna_vrata_02",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 2,
+  "title": "Vrata IN",
+  "boss": false,
+  "explanation": {
+    "title": "Vrata IN",
+    "steps": [
+      "Vrata IN (angl. AND) imajo dva vhoda in en izhod.",
+      "Izhod je 1 samo takrat, ko sta oba vhoda 1. V vseh drugih primerih je izhod 0.",
+      "Vse možnosti: 0 IN 0 = 0, 0 IN 1 = 0, 1 IN 0 = 0, 1 IN 1 = 1.",
+      "Primer: luč sveti, kadar je pritisnjeno prvo IN drugo stikalo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_02_t1",
+      "type": "choice",
+      "prompt": "Koliko je 1 IN 1?",
+      "answers": [
+        "1",
+        "0",
+        "2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Oba vhoda sta 1, zato je izhod 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_02_t2",
+      "type": "choice",
+      "prompt": "Koliko je 1 IN 0?",
+      "answers": [
+        "1",
+        "0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Izhod IN je 1 samo, ko sta oba vhoda 1. Tu je en vhod 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_02_t3",
+      "type": "choice",
+      "prompt": "Pri koliko od štirih možnih parov vhodov dajo vrata IN izhod 1?",
+      "answers": [
+        "Pri enem",
+        "Pri dveh",
+        "Pri treh"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Samo pri 1 IN 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_02_t4",
+      "type": "choice",
+      "prompt": "Koliko je NE (1 IN 0)?",
+      "answers": [
+        "0",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "1 IN 0 = 0, NE 0 = 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_02_t5",
+      "type": "match",
+      "prompt": "Poveži vhoda z izhodom vrat IN.",
+      "pairs": [
+        {
+          "left": "0 IN 0",
+          "right": "0"
+        },
+        {
+          "left": "0 IN 1",
+          "right": "0"
+        },
+        {
+          "left": "1 IN 0",
+          "right": "0"
+        },
+        {
+          "left": "1 IN 1",
+          "right": "1"
+        }
+      ],
+      "explanation": "Vrata IN dajo 1 samo pri 1 IN 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_02_t6",
+      "type": "drag",
+      "prompt": "Razvrsti izraze po rezultatu.",
+      "categories": [
+        "0",
+        "1"
+      ],
+      "items": [
+        {
+          "text": "1 IN 1",
+          "category": "1"
+        },
+        {
+          "text": "0 IN 1",
+          "category": "0"
+        },
+        {
+          "text": "NE 0 IN 1",
+          "category": "1"
+        },
+        {
+          "text": "1 IN NE 1",
+          "category": "0"
+        },
+        {
+          "text": "0 IN 0",
+          "category": "0"
+        }
+      ],
+      "explanation": "NE se izračuna najprej: NE 0 IN 1 = 1 IN 1 = 1, 1 IN NE 1 = 1 IN 0 = 0.",
+      "difficulty": 2
+    }
+  ]
+}

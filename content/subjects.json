@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "bit",
+    "name": "Bitna matematika",
+    "order": 1,
+    "color": "#3A4BC8",
+    "icon": "memory"
+  }
+]
