@@ -13,6 +13,7 @@ firebaseBom = "34.17.0"
 coroutines = "1.10.2"
 orgJson = "20240303"
 work = "2.11.2"
+godot = "4.7.2.stable"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -36,6 +37,8 @@ firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
+
+godot = { group = "org.godotengine", name = "godot", version.ref = "godot" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

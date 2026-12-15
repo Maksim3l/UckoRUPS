@@ -30,7 +30,7 @@ class ContentValidationTest {
         "hitro_razvrsti", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
-        "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv",
+        "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
@@ -171,6 +171,8 @@ class ContentValidationTest {
                     return
                 }
                 when (game) {
+                    // Only the id is checked here; whether Matfab has that level is Matfab's to say at run time.
+                    "matfab" -> if (cfg["level"].isNullOrBlank()) err("config.level must name a Matfab level id")
                     "plava_potone" -> {
                         val items = t.array("items").objects()
                         if (items.size < 2) err("needs at least 2 items")
