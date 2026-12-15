@@ -2,6 +2,9 @@
 Uploads content/ to Firestore from your PC (no phone or emulator needed).
 Run from the repo root:   python seed_firestore.py            (real upload)
                           python seed_firestore.py --dry-run  (only checks and counts)
+                          python seed_firestore.py --prune    (also deletes subjects, chapters and lessons
+                                                               that are no longer in content/; with --dry-run
+                                                               it only lists them)
                           python seed_firestore.py --gcloud   (writes as your Google account; needs
                                                                `gcloud auth login` and a role on the project,
                                                                works even when the rules block writes)
@@ -12,6 +15,7 @@ import glob, json, os, subprocess, sys, urllib.request, urllib.error
 
 DRY = "--dry-run" in sys.argv
 GCLOUD = "--gcloud" in sys.argv
+PRUNE = "--prune" in sys.argv
 
 gs = json.load(open("app/google-services.json", encoding="utf-8"))
 PROJECT = gs["project_info"]["project_id"]
@@ -56,6 +60,34 @@ def put(collection, doc_id, data):
         return False
 
 
+def list_ids(collection):
+    ids, token = [], ""
+    while True:
+        url = f"{BASE}/{collection}?pageSize=300&mask.fieldPaths=id" + (f"&pageToken={token}" if token else "") + ("" if GCLOUD else f"&key={KEY}")
+        req = urllib.request.Request(url, headers=HEADERS)
+        try:
+            data = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Cannot list {collection}: HTTP {e.code}. The rules block reading it with the API key; run with --gcloud.")
+        ids += [d["name"].rsplit("/", 1)[1] for d in data.get("documents", [])]
+        token = data.get("nextPageToken", "")
+        if not token:
+            return ids
+
+
+def delete(collection, doc_id):
+    if DRY:
+        return True
+    url = f"{BASE}/{collection}/{doc_id}" + ("" if GCLOUD else f"?key={KEY}")
+    req = urllib.request.Request(url, method="DELETE", headers=HEADERS)
+    try:
+        urllib.request.urlopen(req, timeout=30).read()
+        return True
+    except urllib.error.HTTPError as e:
+        print(f"FAILED delete {collection}/{doc_id}: HTTP {e.code} {e.read().decode('utf-8', 'ignore')[:300]}")
+        return False
+
+
 def load(path):
     return json.load(open(path, encoding="utf-8"))
 
@@ -72,6 +104,18 @@ for path in sorted(glob.glob("content/*/*.json")):
         print("WARNING: id does not match file name:", path)
     if put("lessons", lesson["id"], lesson): ok += 1; counts["lessons"] = counts.get("lessons", 0) + 1
     else: bad += 1
+
+if PRUNE:
+    keep = {
+        "subjects": {item["id"] for item in load("content/subjects.json")},
+        "chapters": {item["id"] for item in load("content/chapters.json")},
+        "lessons": {os.path.basename(path)[:-5] for path in glob.glob("content/*/*.json")},
+    }
+    for col, ids in keep.items():
+        for doc_id in sorted(set(list_ids(col)) - ids):
+            print(("would delete " if DRY else "delete ") + f"{col}/{doc_id}")
+            if delete(col, doc_id): counts["deleted " + col] = counts.get("deleted " + col, 0) + 1
+            else: bad += 1
 
 print(("DRY RUN " if DRY else "") + f"project={PROJECT} ok={ok} failed={bad} {counts}")
 sys.exit(1 if bad else 0)
