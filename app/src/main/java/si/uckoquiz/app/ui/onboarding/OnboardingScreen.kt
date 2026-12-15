@@ -108,9 +108,9 @@ private fun StepTitle(text: String) {
 @Composable
 private fun WelcomeStep() {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Image(painterResource(R.drawable.ucko_happy), contentDescription = "Učko", modifier = Modifier.size(180.dp))
+        Image(painterResource(R.drawable.ucko_happy), contentDescription = "Chadko", modifier = Modifier.size(180.dp))
         Spacer(Modifier.height(24.dp))
-        Text("Živijo! Jaz sem Učko.", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        Text("Živijo! Jaz sem Chadko.", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))
         Text(
             "Skupaj se bova učila matematiko, kemijo in fiziko. Najprej se spoznajva!",

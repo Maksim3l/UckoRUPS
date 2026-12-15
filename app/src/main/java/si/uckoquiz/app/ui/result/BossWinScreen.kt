@@ -61,7 +61,7 @@ fun BossWinScreen(outcome: LessonOutcome, onContinue: () -> Unit) {
             }
             Spacer(Modifier.height(28.dp))
             if (mascotEnabled()) {
-                Image(painterResource(R.drawable.ucko_dance), contentDescription = "Učko pleše", modifier = Modifier.size(170.dp))
+                Image(painterResource(R.drawable.ucko_dance), contentDescription = "Chadko pleše", modifier = Modifier.size(170.dp))
             }
             Spacer(Modifier.weight(1f))
             UckoButton(text = "Nadaljuj", onClick = onContinue, color = UckoGold)

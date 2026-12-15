@@ -74,7 +74,7 @@ fun SignInScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Image(painterResource(R.drawable.ucko_happy), contentDescription = "Učko", modifier = Modifier.size(140.dp))
+            Image(painterResource(R.drawable.ucko_happy), contentDescription = "Chadko", modifier = Modifier.size(140.dp))
             Spacer(Modifier.height(16.dp))
             Text(title, style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(24.dp))

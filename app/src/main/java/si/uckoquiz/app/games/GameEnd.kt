@@ -58,7 +58,7 @@ fun GameEnd(result: GameResult, onContinue: () -> Unit) {
         if (mascotEnabled()) {
             Image(
                 painter = painterResource(if (stars >= 2) R.drawable.ucko_happy else R.drawable.ucko_sad),
-                contentDescription = if (stars >= 2) "Učko je vesel" else "Učko je žalosten",
+                contentDescription = if (stars >= 2) "Chadko je vesel" else "Chadko je žalosten",
                 modifier = Modifier.size(120.dp),
             )
             Spacer(Modifier.height(16.dp))

@@ -142,7 +142,7 @@ fun ResultScreen(
                 if (mascotEnabled()) {
                     Image(
                         painter = painterResource(if (outcome.passed) R.drawable.ucko_dance else R.drawable.ucko_sad),
-                        contentDescription = if (outcome.passed) "Učko pleše" else "Učko je žalosten",
+                        contentDescription = if (outcome.passed) "Chadko pleše" else "Chadko je žalosten",
                         modifier = Modifier.size(120.dp).align(Alignment.CenterHorizontally),
                     )
                     Spacer(Modifier.height(8.dp))

@@ -78,7 +78,7 @@ class MatfabActivity : GodotActivity(), MatfabHostPlugin.Listener {
 
     companion object {
         private const val TAG = "Matfab"
-        private const val EXIT_LABEL = "Nazaj v Učko"
+        private const val EXIT_LABEL = "Nazaj v Chadko"
 
         const val EXTRA_LEVEL = "matfab_level"
         const val EXTRA_COMPLETED = "matfab_completed"
