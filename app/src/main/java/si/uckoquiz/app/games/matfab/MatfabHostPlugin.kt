@@ -11,26 +11,31 @@ import org.godotengine.godot.plugin.UsedByGodot
 class MatfabHostPlugin(godot: Godot, private val listener: Listener) : GodotPlugin(godot) {
 
     interface Listener {
+        fun onLevelStarted(levelId: String)
         fun onLevelCompleted(levelId: String, seconds: Int)
-        fun onLevelClosed(levelId: String, completed: Boolean)
-        fun onLevelNotFound(levelId: String)
+        fun onLevelClosed(levelId: String, completed: Boolean, delivered: Int, required: Int, seconds: Int)
+        fun onLevelRefused(levelId: String, reason: String)
     }
 
     override fun getPluginName(): String = NAME
 
     @UsedByGodot
-    fun onLevelStarted(levelId: String) = Unit
+    fun onLevelStarted(levelId: String) = listener.onLevelStarted(levelId)
 
     @UsedByGodot
     fun onLevelCompleted(levelId: String, seconds: Int) = listener.onLevelCompleted(levelId, seconds)
 
     @UsedByGodot
-    fun onLevelClosed(levelId: String, completed: Boolean) = listener.onLevelClosed(levelId, completed)
+    fun onLevelClosed(levelId: String, completed: Boolean, delivered: Int, required: Int, seconds: Int) =
+        listener.onLevelClosed(levelId, completed, delivered, required, seconds)
 
     @UsedByGodot
-    fun onLevelNotFound(levelId: String) = listener.onLevelNotFound(levelId)
+    fun onLevelRefused(levelId: String, reason: String) = listener.onLevelRefused(levelId, reason)
 
     companion object {
         const val NAME = "MatfabHost"
+
+        /** The Level API version these callbacks follow; MatfabActivity passes it as `--matfab-api`. */
+        const val API_VERSION = 1
     }
 }

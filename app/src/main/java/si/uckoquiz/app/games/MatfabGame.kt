@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,11 +25,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.domain.Task
 import si.uckoquiz.app.games.matfab.MatfabActivity
+import si.uckoquiz.app.games.matfab.MatfabOutcome
 import si.uckoquiz.app.games.matfab.RunMatfabLevel
 
 /**
  * A lesson game played in Matfab: task.config["level"] is a Matfab level id (e.g. "bit_01").
- * Učko only starts the level and reads back whether it was completed; the level itself is Matfab's.
+ * Učko only starts the level and reads back how far the player got; the level itself is Matfab's.
  */
 @Composable
 fun MatfabGame(task: Task, onFinish: (GameResult) -> Unit) {
@@ -38,19 +38,13 @@ fun MatfabGame(task: Task, onFinish: (GameResult) -> Unit) {
     val levelId = task.config["level"].orEmpty()
     val bundled = MatfabActivity.isBundled(LocalContext.current)
     val session = rememberGameSession(total = 1, maxLives = 1)
-    var seconds by rememberSaveable(task.id) { mutableStateOf(0) }
-    var missingLevel by remember(task.id) { mutableStateOf(false) }
+    var outcome by remember(task.id) { mutableStateOf<MatfabOutcome?>(null) }
 
-    val launcher = rememberLauncherForActivityResult(RunMatfabLevel()) { outcome ->
-        missingLevel = !outcome.levelFound
-        if (outcome.levelFound) {
-            seconds = outcome.seconds
-            if (outcome.completed) session.onCorrect() else session.onWrong()
-        }
-    }
+    val launcher = rememberLauncherForActivityResult(RunMatfabLevel()) { outcome = it }
 
-    if (session.isOver) {
-        val result = remember { session.result().copy(seconds = seconds) }
+    val played = outcome?.takeIf { it.refused == null }
+    if (played != null) {
+        val result = remember(played) { matfabResult(played) }
         GameEnd(result = result, onContinue = { onFinish(result) })
         return
     }
@@ -66,23 +60,37 @@ fun MatfabGame(task: Task, onFinish: (GameResult) -> Unit) {
         ) {
             Text(task.prompt.ifBlank { "Reši stopnjo v Matfabu." }, fontSize = 20.sp, textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))
-            when {
-                !bundled -> Text(
-                    "Matfab ni vgrajen v to različico aplikacije.",
-                    color = GameColors.Wrong,
-                    textAlign = TextAlign.Center,
-                )
-                missingLevel -> Text(
-                    "Matfab nima stopnje '$levelId'.",
-                    color = GameColors.Wrong,
-                    textAlign = TextAlign.Center,
-                )
-                else -> Button(
-                    onClick = { launcher.launch(levelId) },
-                    colors = ButtonDefaults.buttonColors(containerColor = color),
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                ) { Text("Odpri v Matfabu", fontWeight = FontWeight.Bold) }
+            val problem = when {
+                !bundled -> "Matfab ni vgrajen v to različico aplikacije."
+                else -> when (outcome?.refused) {
+                    "level_not_found" -> "Matfab nima stopnje '$levelId'."
+                    "api_version" -> "Vgrajeni Matfab ne ustreza tej različici aplikacije."
+                    else -> null
+                }
             }
+            if (problem != null) {
+                Text(problem, color = GameColors.Wrong, textAlign = TextAlign.Center)
+                return@Column
+            }
+            if (outcome?.refused == MatfabOutcome.NO_ANSWER) {
+                Text("Matfab se je zaprl brez rezultata.", color = GameColors.Wrong, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(16.dp))
+            }
+            Button(
+                onClick = { launcher.launch(levelId) },
+                colors = ButtonDefaults.buttonColors(containerColor = color),
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+            ) { Text("Odpri v Matfabu", fontWeight = FontWeight.Bold) }
         }
     }
+}
+
+/**
+ * Goal numbers delivered out of those the level asks for, so leaving part way still earns stars.
+ * A completed level counts every number; a run that reported no goals counts as one number not delivered.
+ */
+fun matfabResult(outcome: MatfabOutcome): GameResult {
+    val total = outcome.required.coerceAtLeast(1)
+    val correct = if (outcome.completed) total else outcome.delivered.coerceIn(0, total)
+    return GameResult(correct = correct, total = total, seconds = outcome.seconds)
 }
