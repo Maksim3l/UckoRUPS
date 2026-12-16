@@ -80,6 +80,10 @@ class ContentValidationTest {
         val taskIds = mutableSetOf<String>()
         val orders = mutableSetOf<Pair<String, Int>>()
         val lessonsPerChapter = mutableMapOf<String, Int>()
+        val lessonSubject = mutableMapOf<String, String>()
+        val requiresOf = mutableMapOf<String, List<String>>()
+        val pathRank = mutableMapOf<String, Int>() // mesto na poti: poglavje, nato lekcija
+        val chapterOrder = chapters.associate { it.getString("id") to it.optInt("order", 0) }
 
         val folders = dir.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }.orEmpty()
         for (folder in folders) {
@@ -108,6 +112,9 @@ class ContentValidationTest {
                 if (!orders.add(chapterId to order)) err("another lesson in chapter '$chapterId' already has order $order")
                 lessonsPerChapter[chapterId] = (lessonsPerChapter[chapterId] ?: 0) + 1
                 if (lesson.optString("title").isBlank()) err("blank title")
+                lessonSubject[lid] = subjectId
+                pathRank[lid] = (chapterOrder[chapterId] ?: 0) * 10_000 + order
+                if (lesson.has("requires")) requiresOf[lid] = lesson.getJSONArray("requires").strings()
 
                 val tasks = lesson.array("tasks").objects()
                 if (tasks.isEmpty()) err("no tasks")
@@ -123,6 +130,17 @@ class ContentValidationTest {
             if ((lessonsPerChapter[c.getString("id")] ?: 0) == 0) warnings += "chapter ${c.getString("id")} has no lessons"
         }
 
+        // requires: prejšnje lekcije istega predmeta. Zahteva naprej po poti bi lekcijo zaklenila za vedno.
+        requiresOf.forEach { (lid, required) ->
+            required.forEach { other ->
+                when {
+                    other == lid -> errors += "$lid: requires itself"
+                    other !in lessonSubject -> errors += "$lid: requires unknown lesson '$other'"
+                    lessonSubject[other] != lessonSubject[lid] -> errors += "$lid: requires '$other' from another subject"
+                    pathRank.getValue(other) >= pathRank.getValue(lid) -> errors += "$lid: requires '$other', which comes later on the path"
+                }
+            }
+        }
         warnings.forEach { println("WARNING: $it") }
         if (errors.isNotEmpty()) {
             fail("Found ${errors.size} problem(s) in content/:\n" + errors.joinToString("\n") { " - $it" })

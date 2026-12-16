@@ -47,7 +47,9 @@ data class Lesson(
     val title: String = "",
     val explanation: Explanation = Explanation(),
     val tasks: List<Task> = emptyList(),
-    val boss: Boolean = false
+    val boss: Boolean = false,
+    // Lekcije, ki morajo biti opravljene prej. null: prejšnja lekcija po vrsti; prazen seznam: odprta od začetka.
+    val requires: List<String>? = null
 )
 
 data class UserProfile(

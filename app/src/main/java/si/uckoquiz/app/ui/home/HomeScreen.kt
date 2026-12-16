@@ -64,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.domain.AdaptiveRules
@@ -89,9 +90,7 @@ import si.uckoquiz.app.ui.theme.subjectGradient
 
 private val XpText = Color(0xFFD99A00)
 
-// Drevo raste v desno: vsaka lekcija ima svoj stolpec, kartice pa valovijo čez tri pasove.
-private val LANES = listOf(1, 0, 1, 2)
-private const val LANE_COUNT = 3
+// Drevo raste v desno: stolpec je korak na poti, lekcije z isto zahtevo stojijo v istem stolpcu ena pod drugo.
 private val CardWidth = 148.dp
 private val CardHeight = 76.dp
 private val ColumnGap = 36.dp
@@ -341,46 +340,95 @@ private fun ExamButton(gradient: List<Color>, onClick: () -> Unit) {
 /** Ena lekcija na drevesu: kje stoji njena kartica in kateremu poglavju pripada. */
 private data class TreeNode(val node: PathNode, val chapterIndex: Int, val x: Dp, val y: Dp)
 
+/** Črta od zahtevane lekcije do lekcije, ki jo ta odklene. */
+private data class TreeLink(val from: TreeNode, val to: TreeNode)
+
 /** Pas z naslovom poglavja nad stolpci njegovih lekcij. */
 private data class TreeBand(val number: Int, val chapter: Chapter, val x: Dp, val width: Dp)
 
 private data class TreeLayout(
     val nodes: List<TreeNode>,
+    val links: List<TreeLink>,
     val bands: List<TreeBand>,
     val width: Dp,
     val height: Dp,
     val mascotY: Dp,
 )
 
-/** Razporedi lekcije v stolpce od leve proti desni, poglavja loči z večjim razmikom. */
+/**
+ * Razporedi lekcije v stolpce od leve proti desni. Lekcija stoji en stolpec desno od najbolj desne lekcije,
+ * ki jo zahteva, zato lekcije z isto zahtevo pristanejo v istem stolpcu, ena pod drugo.
+ * Vsako poglavje se začne desno od prejšnjega, poglavja loči večji razmik.
+ */
 private fun layoutTree(sections: List<PathSection>): TreeLayout {
-    val nodes = mutableListOf<TreeNode>()
-    val bands = mutableListOf<TreeBand>()
-    var x = EdgePad
-    var step = 0
-    sections.forEachIndexed { index, section ->
-        if (index > 0) x += ChapterGap
-        val start = x
+    val column = mutableMapOf<String, Int>()
+    val chapterColumns = mutableListOf<IntRange>()
+    var nextColumn = 0
+    sections.forEach { section ->
+        val first = nextColumn
         section.nodes.forEach { node ->
-            val lane = LANES[step++ % LANES.size]
-            nodes += TreeNode(node, index, x, LanesTop + (CardHeight + LaneGap) * lane)
+            val afterRequired = (node.requires.mapNotNull { column[it] }.maxOrNull() ?: -1) + 1
+            column[node.lessonId] = maxOf(first, afterRequired)
+        }
+        // Poglavje brez lekcij vseeno dobi svoj stolpec, da se številke poglavij ne zamaknejo.
+        val last = section.nodes.maxOfOrNull { column.getValue(it.lessonId) } ?: first
+        chapterColumns += first..last
+        nextColumn = last + 1
+    }
+
+    val columnX = mutableMapOf<Int, Dp>()
+    var x = EdgePad
+    chapterColumns.forEachIndexed { index, range ->
+        if (index > 0) x += ChapterGap
+        range.forEach { c ->
+            columnX[c] = x
             x += CardWidth + ColumnGap
         }
-        // Poglavje brez lekcij vseeno dobi svoj pas, da se številke poglavij ne zamaknejo.
-        if (section.nodes.isEmpty()) x += CardWidth + ColumnGap
-        bands += TreeBand(index + 1, section.chapter, start, x - ColumnGap - start)
     }
-    val lanesBottom = LanesTop + CardHeight * LANE_COUNT + LaneGap * (LANE_COUNT - 1)
-    val mascotY = lanesBottom + 12.dp
-    return TreeLayout(nodes, bands, width = x - ColumnGap + EdgePad, height = mascotY + MascotSize, mascotY = mascotY)
+
+    // Stolpec z več lekcijami je navpično sredinjen, tako da se veje razprejo in spet zberejo okoli sredine.
+    val stacks = sections.flatMap { it.nodes }.groupBy { column.getValue(it.lessonId) }
+    val tallest = stacks.values.maxOfOrNull { it.size } ?: 1
+    val stackHeight = CardHeight * tallest + LaneGap * (tallest - 1)
+    val middleTop = LanesTop + (stackHeight - CardHeight) / 2
+    val nodes = sections.flatMapIndexed { index, section ->
+        section.nodes.map { node ->
+            val c = column.getValue(node.lessonId)
+            val stack = stacks.getValue(c)
+            val shift = stack.indexOf(node) - (stack.size - 1) / 2f
+            TreeNode(node, index, columnX.getValue(c), middleTop + (CardHeight + LaneGap) * shift)
+        }
+    }
+
+    val byId = nodes.associateBy { it.node.lessonId }
+    val links = nodes.flatMap { to ->
+        to.node.requires.mapNotNull { byId[it] }.filter { it.x < to.x }.map { from -> TreeLink(from, to) }
+    }
+    val bands = sections.mapIndexed { index, section ->
+        val range = chapterColumns[index]
+        val start = columnX.getValue(range.first)
+        TreeBand(index + 1, section.chapter, start, columnX.getValue(range.last) + CardWidth - start)
+    }
+    val mascotY = LanesTop + stackHeight + 12.dp
+    return TreeLayout(nodes, links, bands, width = x - ColumnGap + EdgePad, height = mascotY + MascotSize, mascotY = mascotY)
 }
 
 /** Učna pot kot drevo, ki raste v desno: poglavja so pasovi na vrhu, lekcije kartice, povezane s črtami. */
 @Composable
 private fun TechTree(sections: List<PathSection>, color: Color, gradient: List<Color>, onOpenLesson: (String) -> Unit) {
     val layout = remember(sections) { layoutTree(sections) }
-    // Učko in "Začni" samo pri prvi lekciji na vrsti (v razvijalskem načinu je odklenjenih več hkrati).
+    // Učko in "Začni" samo pri prvi lekciji na vrsti; vzporedne lekcije so odprte tudi brez tega.
     val highlighted = remember(layout) { layout.nodes.firstOrNull { it.node.state == NodeState.CURRENT } }
+    // En prehod med poglavji na lekcijo, iz katere vodijo črte v naslednje poglavje.
+    val gates = remember(layout) {
+        layout.links.filter { it.from.chapterIndex != it.to.chapterIndex }.groupBy { it.from }.map { (from, out) ->
+            ChapterGateSpot(
+                x = (from.x + CardWidth + out.minOf { it.to.x }) / 2,
+                y = from.y + CardHeight / 2,
+                open = out.any { it.to.node.state != NodeState.LOCKED },
+            )
+        }
+    }
     val horizontal = rememberScrollState()
     val density = LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -397,10 +445,8 @@ private fun TechTree(sections: List<PathSection>, color: Color, gradient: List<C
                 Box(Modifier.horizontalScroll(horizontal).padding(vertical = 12.dp)) {
                     Box(Modifier.size(layout.width, layout.height)) {
                         TreeLinks(layout, color)
-                        layout.bands.forEach { ChapterBand(it, gradient) }
-                        layout.nodes.zipWithNext().forEach { (from, to) ->
-                            if (from.chapterIndex != to.chapterIndex) ChapterGate(from, to)
-                        }
+                        layout.bands.forEach { ChapterBand(it, gradient, scrollX = { horizontal.value }) }
+                        gates.forEach { ChapterGate(it) }
                         layout.nodes.forEach { item ->
                             LessonCard(
                                 item = item,
@@ -424,17 +470,22 @@ private fun TechTree(sections: List<PathSection>, color: Color, gradient: List<C
     }
 }
 
-/** Povezave med zaporednimi lekcijami: polne do odklenjenih lekcij, črtkane do zaklenjenih. */
+/**
+ * Črte od zahtevanih lekcij: polne do odklenjenih lekcij, črtkane do zaklenjenih.
+ * Črte iz iste lekcije si delijo začetek (veja se razpre), črte v isto lekcijo konec (veje se zberejo).
+ */
 @Composable
 private fun BoxScope.TreeLinks(layout: TreeLayout, color: Color) {
     val lockedColor = LockedGrey.copy(alpha = 0.6f)
+    // Najprej črtkane, nato polne, da skupni del veje ostane poln, če vodi vsaj v eno odklenjeno lekcijo.
+    val links = remember(layout) { layout.links.sortedBy { it.to.node.state != NodeState.LOCKED } }
     Canvas(Modifier.matchParentSize()) {
         val corner = PathEffect.cornerPathEffect(14.dp.toPx())
         val dashed = PathEffect.chainPathEffect(
             outer = PathEffect.dashPathEffect(floatArrayOf(10.dp.toPx(), 9.dp.toPx())),
             inner = corner,
         )
-        layout.nodes.zipWithNext { from, to ->
+        links.forEach { (from, to) ->
             val startX = (from.x + CardWidth).toPx()
             val startY = (from.y + CardHeight / 2).toPx()
             val endX = to.x.toPx()
@@ -456,9 +507,11 @@ private fun BoxScope.TreeLinks(layout: TreeLayout, color: Color) {
     }
 }
 
+/** Pas poglavja. Naslov ostane na levem robu zaslona, dokler je pas viden, tudi ko se drevo pomakne. */
 @Composable
-private fun ChapterBand(band: TreeBand, gradient: List<Color>) {
-    Column(
+private fun ChapterBand(band: TreeBand, gradient: List<Color>, scrollX: () -> Int) {
+    var titleWidth by remember { mutableStateOf(0) }
+    Box(
         Modifier
             .offset(x = band.x)
             .size(band.width, BandHeight)
@@ -466,39 +519,48 @@ private fun ChapterBand(band: TreeBand, gradient: List<Color>) {
             .background(Brush.linearGradient(gradient))
             .semantics(mergeDescendants = true) { heading() }
             .padding(horizontal = 14.dp),
-        verticalArrangement = Arrangement.Center,
+        contentAlignment = Alignment.CenterStart,
     ) {
-        Text(
-            "POGLAVJE ${band.number}",
-            color = Color.White.copy(alpha = 0.85f),
-            style = MaterialTheme.typography.labelSmall,
-            maxLines = 1,
-        )
-        Text(
-            band.chapter.title,
-            color = Color.White,
-            style = MaterialTheme.typography.titleMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Column(
+            Modifier
+                .offset {
+                    val room = (band.width - 28.dp).roundToPx() - titleWidth
+                    IntOffset((scrollX() - band.x.roundToPx()).coerceIn(0, room.coerceAtLeast(0)), 0)
+                }
+                .onSizeChanged { titleWidth = it.width },
+        ) {
+            Text(
+                "POGLAVJE ${band.number}",
+                color = Color.White.copy(alpha = 0.85f),
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+            )
+            Text(
+                band.chapter.title,
+                color = Color.White,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
+/** Kje stoji prehod v naslednje poglavje in ali je že odprt. */
+private data class ChapterGateSpot(val x: Dp, val y: Dp, val open: Boolean)
+
 /** Prehod v naslednje poglavje: koliko zvezdic potrebuje zadnja lekcija prejšnjega poglavja. */
 @Composable
-private fun ChapterGate(from: TreeNode, to: TreeNode) {
-    val open = to.node.state != NodeState.LOCKED
-    val midX = (from.x + CardWidth + to.x) / 2
-    val midY = (from.y + to.y + CardHeight) / 2
+private fun ChapterGate(spot: ChapterGateSpot) {
     val shape = RoundedCornerShape(50)
-    val content = if (open) Color.White else LockedGrey
+    val content = if (spot.open) Color.White else LockedGrey
     Row(
         Modifier
-            .offset(midX - GateWidth / 2, midY - GateHeight / 2)
+            .offset(spot.x - GateWidth / 2, spot.y - GateHeight / 2)
             .size(GateWidth, GateHeight)
             .clip(shape)
-            .background(if (open) UckoGold else MaterialTheme.colorScheme.surface)
-            .border(2.dp, if (open) UckoGold else LockedGrey.copy(alpha = 0.6f), shape)
+            .background(if (spot.open) UckoGold else MaterialTheme.colorScheme.surface)
+            .border(2.dp, if (spot.open) UckoGold else LockedGrey.copy(alpha = 0.6f), shape)
             .clearAndSetSemantics {
                 contentDescription =
                     "Za naslednje poglavje potrebuješ ${starsText(STARS_TO_UNLOCK_CHAPTER)} v zadnji lekciji"
