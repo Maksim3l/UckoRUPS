@@ -32,17 +32,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * Plavajoča vrstica zavihkov: zaobljena kartica nad spodnjim robom. Izbrani zavihek je barvna "tabletka"
- * z ikono in imenom, ostali so samo ikone; ime je zato za bralnik zaslona tudi na ikoni.
+ * Plavajoča vrstica zavihkov: zaobljena kartica nad spodnjim robom. Izbrani zavihek je "tabletka" v prelivu
+ * izbranega predmeta ([accent]), da se ujema z glavo zaslona; ostali so samo ikone, zato je ime za bralnik
+ * zaslona tudi na ikoni.
  */
 @Composable
-fun FloatingNavBar(currentTab: Tab, onSelect: (Tab) -> Unit) {
+fun FloatingNavBar(currentTab: Tab, onSelect: (Tab) -> Unit, accent: List<Color>) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -63,21 +65,23 @@ fun FloatingNavBar(currentTab: Tab, onSelect: (Tab) -> Unit) {
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Tab.entries.forEach { tab -> NavPill(tab, selected = tab == currentTab, onClick = { onSelect(tab) }) }
+                Tab.entries.forEach { tab -> NavPill(tab, selected = tab == currentTab, accent = accent, onClick = { onSelect(tab) }) }
             }
         }
     }
 }
 
 @Composable
-private fun NavPill(tab: Tab, selected: Boolean, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val background by animateColorAsState(if (selected) colors.primary else Color.Transparent, tween(220), label = "pill")
-    val content by animateColorAsState(if (selected) colors.onPrimary else colors.onSurfaceVariant, tween(220), label = "pillContent")
+private fun NavPill(tab: Tab, selected: Boolean, accent: List<Color>, onClick: () -> Unit) {
+    val start by animateColorAsState(if (selected) accent.first() else Color.Transparent, tween(220), label = "pillStart")
+    val end by animateColorAsState(if (selected) accent.last() else Color.Transparent, tween(220), label = "pillEnd")
+    val content by animateColorAsState(
+        if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, tween(220), label = "pillContent",
+    )
     Row(
         Modifier
             .clip(CircleShape)
-            .background(background)
+            .background(Brush.linearGradient(listOf(start, end)))
             .selectable(
                 selected = selected,
                 onClick = onClick,

@@ -62,6 +62,7 @@ import si.uckoquiz.app.ui.settings.ReminderEffect
 import si.uckoquiz.app.ui.settings.SettingsStore
 import si.uckoquiz.app.ui.subjects.SubjectsRoute
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
+import si.uckoquiz.app.ui.theme.subjectGradient
 
 
 // Zavihki s polnimi zaobljenimi ikonami Material (FloatingNavBar): siva, na izbranem zavihku bela na tabletki.
@@ -251,7 +252,7 @@ fun MainTabs(
         )
     } else {
         Scaffold(
-            bottomBar = { FloatingNavBar(currentTab, onSelect = { currentTab = it }) }
+            bottomBar = { FloatingNavBar(currentTab, onSelect = { currentTab = it }, accent = subjectGradient(subjectId)) }
         ) { innerPadding ->
             Box(Modifier.fillMaxSize().padding(innerPadding)) {
                 when (currentTab) {
