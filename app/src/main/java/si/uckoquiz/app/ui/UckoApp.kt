@@ -3,12 +3,13 @@ package si.uckoquiz.app.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,12 +25,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 import si.uckoquiz.app.data.FirebaseAuthRepository
+import si.uckoquiz.app.data.FirestoreContentRepository
 import si.uckoquiz.app.data.FirestoreProfileRepository
 import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.AuthRepository
@@ -51,25 +55,21 @@ import si.uckoquiz.app.ui.progress.ProgressRules
 import si.uckoquiz.app.ui.result.ResultScreen
 import si.uckoquiz.app.ui.result.ReviewItem
 import si.uckoquiz.app.ui.result.reviewItems
-import si.uckoquiz.app.ui.components.UckoIcon
-import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.sample.SampleContentRepository
 import si.uckoquiz.app.ui.settings.AppSettings
 import si.uckoquiz.app.ui.settings.LocalAppSettings
+import si.uckoquiz.app.ui.settings.ReminderEffect
 import si.uckoquiz.app.ui.settings.SettingsStore
 import si.uckoquiz.app.ui.subjects.SubjectsRoute
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
-import si.uckoquiz.app.data.FirestoreContentRepository
-import si.uckoquiz.app.ui.settings.ReminderEffect
-import java.time.LocalDate
 
 
-// Zavihki z narisanimi ikonami (namesto emojijev): enoten, bolj umirjen videz za srednješolce.
-enum class Tab(val label: String, val icon: UckoIconType) {
-    HOME("Domov", UckoIconType.HOME),
-    SUBJECTS("Predmeti", UckoIconType.BOOK),
-    PROFILE("Profil", UckoIconType.PERSON),
-    SETTINGS("Nastavitve", UckoIconType.GEAR),
+// Zavihki s polnimi zaobljenimi ikonami Material (FloatingNavBar): siva, na izbranem zavihku bela na tabletki.
+enum class Tab(val label: String, val icon: ImageVector) {
+    HOME("Domov", Icons.Rounded.Home),
+    SUBJECTS("Predmeti", Icons.AutoMirrored.Rounded.MenuBook),
+    PROFILE("Profil", Icons.Rounded.Person),
+    SETTINGS("Nastavitve", Icons.Rounded.Settings),
 }
 
 // Vstop v aplikacijo: prijava, ob prvem zagonu uvod, nato zavihki. Nastavitve (temni način, zvok) veljajo za vse zaslone.
@@ -251,26 +251,7 @@ fun MainTabs(
         )
     } else {
         Scaffold(
-            bottomBar = {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                    Tab.entries.forEach { tab ->
-                        val selected = currentTab == tab
-                        val primary = MaterialTheme.colorScheme.primary
-                        val muted = MaterialTheme.colorScheme.onSurfaceVariant
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { currentTab = tab },
-                            icon = { UckoIcon(tab.icon, Modifier.size(22.dp), color = if (selected) primary else muted) },
-                            label = { Text(tab.label, style = MaterialTheme.typography.labelSmall) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedTextColor = primary,
-                                unselectedTextColor = muted,
-                                indicatorColor = primary.copy(alpha = 0.12f),
-                            ),
-                        )
-                    }
-                }
-            }
+            bottomBar = { FloatingNavBar(currentTab, onSelect = { currentTab = it }) }
         ) { innerPadding ->
             Box(Modifier.fillMaxSize().padding(innerPadding)) {
                 when (currentTab) {
