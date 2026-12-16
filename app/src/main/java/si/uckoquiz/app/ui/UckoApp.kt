@@ -272,8 +272,8 @@ fun MainTabs(
                             currentTab = Tab.HOME
                         },
                     )
-                    Tab.PROFILE -> ProfileRoute(profile, settings, repository, onSettingsChange, onProfileChange)
-                    Tab.SETTINGS -> SettingsScreen(profile, settings, onSettingsChange, onProfileChange, onSignOut)
+                    Tab.PROFILE -> ProfileRoute(profile, repository, subjectGradient(subjectId), onProfileChange)
+                    Tab.SETTINGS -> SettingsScreen(profile, settings, subjectGradient(subjectId), onSettingsChange, onProfileChange, onSignOut)
                 }
             }
         }
