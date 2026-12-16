@@ -11,7 +11,7 @@ Run from the repo root:   python seed_firestore.py            (real upload)
 It reads the project id and API key from app/google-services.json.
 Needs the Firestore rules to allow writes (test mode) at the moment you run it.
 """
-import glob, json, os, subprocess, sys, urllib.request, urllib.error
+import glob, json, os, shutil, subprocess, sys, urllib.request, urllib.error
 
 DRY = "--dry-run" in sys.argv
 GCLOUD = "--gcloud" in sys.argv
@@ -23,8 +23,9 @@ KEY = gs["client"][0]["api_key"][0]["current_key"]
 BASE = f"https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents"
 
 HEADERS = {"Content-Type": "application/json"}
-if GCLOUD and not DRY:
-    token = subprocess.run(["gcloud", "auth", "print-access-token"], capture_output=True, text=True, check=True).stdout.strip()
+if GCLOUD:
+    gcloud = shutil.which("gcloud") or sys.exit("gcloud is not on PATH; install the Google Cloud CLI and open a new terminal.")
+    token = subprocess.run([gcloud, "auth", "print-access-token"], capture_output=True, text=True, check=True).stdout.strip()
     HEADERS["Authorization"] = f"Bearer {token}"
 
 
