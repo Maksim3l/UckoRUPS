@@ -1,5 +1,6 @@
 package si.uckoquiz.app.ui.home
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,9 +22,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,12 +42,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import si.uckoquiz.app.domain.AdaptiveRules
@@ -56,8 +67,8 @@ import si.uckoquiz.app.ui.components.mascotEnabled
 import si.uckoquiz.app.ui.sample.SampleContent
 import si.uckoquiz.app.ui.settings.LocalAppSettings
 import si.uckoquiz.app.ui.theme.LockedGrey
-import si.uckoquiz.app.ui.theme.UckoHighSchool
 import si.uckoquiz.app.ui.theme.UckoGold
+import si.uckoquiz.app.ui.theme.UckoHighSchool
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.UckoRed
@@ -130,10 +141,14 @@ fun HomeScreen(
     val color = subjectColor(selectedSubjectId)
     Column(Modifier.fillMaxSize()) {
         StatsBar(profile)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SubjectPicker(subjects, selectedSubjectId, onSelectSubject)
-            Spacer(Modifier.weight(1f))
-            if (!sections.isNullOrEmpty()) ExamButton(color, onStartExam)
+        // Gumb za test je pri vsakem predmetu; brez nalog uvod v test to pove, glava pa ne skače.
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            SubjectPicker(subjects, selectedSubjectId, onSelectSubject, Modifier.weight(1f))
+            ExamButton(color, onStartExam)
         }
         if (repeat != null) RepeatCard(repeat.lesson.tasks.size, color) { onOpenRepeat(repeat) }
         when {
@@ -208,29 +223,69 @@ private fun Stat(icon: UckoIconType, iconColor: Color, textColor: Color, value: 
     }
 }
 
+/** Izbira predmeta: kartica čez širino vrstice; meni ima enako širino in kljukico pri izbranem predmetu. */
 @Composable
-private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect: (String) -> Unit) {
+private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
     var expanded by remember { mutableStateOf(false) }
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
+    val arrow by animateFloatAsState(if (expanded) 180f else 0f, label = "arrow")
     val selectedName = subjects.firstOrNull { it.id == selectedId }?.name ?: ""
-    Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(modifier) {
         Row(
             Modifier
-                .clip(RoundedCornerShape(50))
-                .background(MaterialTheme.colorScheme.surfaceVariant)
-                .clickable { expanded = true }
-                .padding(horizontal = 14.dp, vertical = 8.dp),
+                .fillMaxWidth()
+                .onSizeChanged { width = with(density) { it.width.toDp() } }
+                .clip(shape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+                .clickable(onClickLabel = "Izberi predmet") { expanded = true }
+                .padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(10.dp).clip(CircleShape).background(subjectColor(selectedId)))
-            Spacer(Modifier.width(8.dp))
-            Text(selectedName, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-            Text("  ▾", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Box(Modifier.size(12.dp).clip(CircleShape).background(subjectColor(selectedId)))
+            Spacer(Modifier.width(10.dp))
+            Text(
+                selectedName,
+                modifier = Modifier.weight(1f),
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Icon(
+                Icons.Rounded.ExpandMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.rotate(arrow),
+            )
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.width(width),
+            offset = DpOffset(0.dp, 6.dp),
+            shape = shape,
+            containerColor = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            shadowElevation = 8.dp,
+        ) {
             subjects.forEach { subject ->
+                val selected = subject.id == selectedId
                 DropdownMenuItem(
-                    text = { Text(subject.name) },
-                    leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(subjectColor(subject.id))) },
+                    text = {
+                        Text(
+                            subject.name,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    leadingIcon = { Box(Modifier.size(12.dp).clip(CircleShape).background(subjectColor(subject.id))) },
+                    trailingIcon = if (selected) {
+                        { Icon(Icons.Rounded.Check, contentDescription = "izbrano", tint = subjectColor(subject.id)) }
+                    } else null,
                     onClick = {
                         expanded = false
                         onSelect(subject.id)
@@ -244,19 +299,19 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
 /** Gumb "Priprava na test": mešan test iz vseh poglavij izbranega predmeta z oceno 1–5. */
 @Composable
 private fun ExamButton(color: Color, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
     Row(
         Modifier
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(50))
-            .border(1.5.dp, color, RoundedCornerShape(50))
+            .clip(shape)
+            .background(color)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
             .semantics(mergeDescendants = true) { contentDescription = "Priprava na test" },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("📝", fontSize = 14.sp)
+        Icon(Icons.Rounded.Quiz, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(6.dp))
-        Text("Priprava na test", fontWeight = FontWeight.SemiBold, color = color)
+        Text("Test", fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
     }
 }
 
