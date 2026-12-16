@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -72,6 +73,7 @@ import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.UckoRed
 import si.uckoquiz.app.ui.theme.subjectColor
+import si.uckoquiz.app.ui.theme.subjectGradient
 
 //cik-cak prikaz na krugovi
 private val ZIGZAG = listOf(0, 40, 70, 40, 0, -40, -70, -40)
@@ -138,6 +140,7 @@ fun HomeScreen(
     onStartExam: () -> Unit = {},
 ) {
     val color = subjectColor(selectedSubjectId)
+    val gradient = subjectGradient(selectedSubjectId)
     Column(Modifier.fillMaxSize()) {
         StatsBar(profile)
         // Gumb za test je pri vsakem predmetu; brez nalog uvod v test to pove, glava pa ne skače.
@@ -147,7 +150,7 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             SubjectPicker(subjects, selectedSubjectId, onSelectSubject, Modifier.weight(1f))
-            ExamButton(color, onStartExam)
+            ExamButton(gradient, onStartExam)
         }
         if (repeat != null) RepeatCard(repeat.lesson.tasks.size, color) { onOpenRepeat(repeat) }
         when {
@@ -157,7 +160,7 @@ fun HomeScreen(
             sections.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("Za ta predmet še ni lekcij.", style = MaterialTheme.typography.bodyLarge)
             }
-            else -> LearningPathList(sections, color, onOpenLesson)
+            else -> LearningPathList(sections, color, gradient, onOpenLesson)
         }
     }
 }
@@ -297,12 +300,12 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
 
 /** Gumb "Priprava na test": mešan test iz vseh poglavij izbranega predmeta z oceno od 5 do 10. */
 @Composable
-private fun ExamButton(color: Color, onClick: () -> Unit) {
+private fun ExamButton(gradient: List<Color>, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Row(
         Modifier
             .clip(shape)
-            .background(color)
+            .background(Brush.linearGradient(gradient))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 10.dp)
             .semantics(mergeDescendants = true) { contentDescription = "Priprava na test" },
@@ -320,7 +323,7 @@ private sealed interface PathRow {
 }
 
 @Composable
-private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLesson: (String) -> Unit) {
+private fun LearningPathList(sections: List<PathSection>, color: Color, gradient: List<Color>, onOpenLesson: (String) -> Unit) {
     val rows = remember(sections) {
         buildList<PathRow> {
             var position = 0
@@ -352,7 +355,7 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
             }
         }) { row ->
             when (row) {
-                is PathRow.Header -> ChapterHeader(row.number, row.chapter.title, color)
+                is PathRow.Header -> ChapterHeader(row.number, row.chapter.title, gradient)
                 is PathRow.Node -> PathNodeItem(
                     node = row.node,
                     offsetDp = ZIGZAG[row.position % ZIGZAG.size],
@@ -366,13 +369,13 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
 }
 
 @Composable
-private fun ChapterHeader(number: Int, title: String, color: Color) {
+private fun ChapterHeader(number: Int, title: String, gradient: List<Color>) {
     Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .clip(MaterialTheme.shapes.medium)
-            .background(color)
+            .background(Brush.linearGradient(gradient))
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         Text("POGLAVJE $number", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelSmall)
