@@ -3,35 +3,35 @@
     "id": "bit",
     "name": "Bitna matematika",
     "order": 1,
-    "color": "#3A4BC8",
+    "color": "#3730A3",
     "icon": "memory"
   },
   {
     "id": "dis",
     "name": "Diskretna matematika",
     "order": 2,
-    "color": "#E07A3F",
+    "color": "#9D174D",
     "icon": "hub"
   },
   {
     "id": "splet",
     "name": "Spletne tehnologije",
     "order": 3,
-    "color": "#3B6FD8",
+    "color": "#1D4ED8",
     "icon": "language"
   },
   {
     "id": "rups",
     "name": "RUPS",
     "order": 4,
-    "color": "#2E9E6A",
+    "color": "#065F46",
     "icon": "code"
   },
   {
     "id": "elektro",
     "name": "Elektrotehnika",
     "order": 5,
-    "color": "#C2477F",
+    "color": "#C2410C",
     "icon": "bolt"
   }
 ]

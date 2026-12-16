@@ -42,13 +42,22 @@ val OutlineDark = Color(0xFF353A45)
 val TextLight = Color(0xFFEDEFF3)
 val TextMutedDark = Color(0xFFA3AAB6)
 
-/** Barva predmeta po njegovem id-ju (bit, dis, splet, rups, elektro). */
-fun subjectColor(subjectId: String): Color = when (subjectId) {
-    "bit" -> UckoInk
-    "dis" -> UckoOrange
-    "splet" -> UckoBlue
-    "rups" -> UckoGreen
-    "elektro" -> UckoRose
+// Predmeti: dve barvi za preliv na kartici. Prva je barva predmeta tudi drugod (glava, učna pot, gumbi).
+// Belo besedilo ima na obeh kontrast vsaj 4,5 : 1.
+private val SubjectGradients = mapOf(
+    "bit" to listOf(Color(0xFF3730A3), Color(0xFF7C3AED)),      // indigo v vijolično
+    "dis" to listOf(Color(0xFF9D174D), Color(0xFFE11D48)),      // škrlatna v rdečo
+    "splet" to listOf(Color(0xFF1D4ED8), Color(0xFF0E7490)),    // modra v turkizno
+    "rups" to listOf(Color(0xFF065F46), Color(0xFF4D7C0F)),     // smaragdna v limetno
+    "elektro" to listOf(Color(0xFFC2410C), Color(0xFFA16207)),  // oranžna v zlato
+)
+
+/** Preliv za kartico predmeta. */
+fun subjectGradient(subjectId: String): List<Color> =
+    SubjectGradients[subjectId] ?: subjectColor(subjectId).let { listOf(it, it) }
+
+/** Barva predmeta po njegovem id-ju. */
+fun subjectColor(subjectId: String): Color = SubjectGradients[subjectId]?.first() ?: when (subjectId) {
     "mat" -> UckoOrange
     "nar" -> UckoGreen
     "fiz" -> UckoRose

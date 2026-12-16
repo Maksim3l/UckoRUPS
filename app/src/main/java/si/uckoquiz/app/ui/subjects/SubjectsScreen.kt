@@ -26,6 +26,9 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +41,7 @@ import si.uckoquiz.app.ui.home.buildPath
 import si.uckoquiz.app.ui.sample.SampleContent
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.subjectColor
+import si.uckoquiz.app.ui.theme.subjectGradient
 
 /** Naloži napredek vseh predmetov iz repozitorija in pokaže zaslon Predmeti. */
 @Composable
@@ -98,7 +102,12 @@ private fun SubjectCard(summary: SubjectSummary, onClick: () -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(color)
+                .background(Brush.linearGradient(subjectGradient(summary.subject.id)))
+                .drawBehind {
+                    // Dva prosojna kroga v desnem zgornjem kotu, da kartica ni ena sama ploskev.
+                    drawCircle(Color.White.copy(alpha = 0.10f), radius = size.height * 0.75f, center = Offset(size.width, 0f))
+                    drawCircle(Color.White.copy(alpha = 0.07f), radius = size.height * 0.45f, center = Offset(size.width - size.height * 0.95f, size.height * 0.15f))
+                }
                 .clickable(onClick = onClick)
                 .padding(16.dp)
         ) {
