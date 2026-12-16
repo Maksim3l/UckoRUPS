@@ -26,15 +26,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,10 +38,6 @@ import si.uckoquiz.app.ui.home.buildPath
 import si.uckoquiz.app.ui.sample.SampleContent
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.subjectColor
-
-/** Predmeti iz načrta, ki jih v tem projektu še ne izdelamo. */
-private const val COMING_SOON = "Kmalu: Biologija, Zgodovina, Informatika"
-private val SoonGrey = Color(0xFF8A8F98)
 
 /** Naloži napredek vseh predmetov iz repozitorija in pokaže zaslon Predmeti. */
 @Composable
@@ -84,7 +75,6 @@ fun SubjectsScreen(summaries: List<SubjectSummary>?, onOpenSubject: (String) -> 
                 SubjectCard(summary, onClick = { onOpenSubject(summary.subject.id) })
                 Spacer(Modifier.height(14.dp))
             }
-            ComingSoonCard()
         }
     }
 }
@@ -137,28 +127,6 @@ private fun SubjectCard(summary: SubjectSummary, onClick: () -> Unit) {
                 Text("${summary.percent} %", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
             }
         }
-    }
-}
-
-/** Siva kartica s črtkanim robom za predmete, ki pridejo kasneje. */
-@Composable
-private fun ComingSoonCard() {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFFF5F5F5))
-            .drawBehind {
-                drawRoundRect(
-                    color = Color(0xFFC8C8C8),
-                    style = Stroke(width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))),
-                    cornerRadius = CornerRadius(16.dp.toPx()),
-                )
-            }
-            .padding(vertical = 22.dp, horizontal = 16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(COMING_SOON, color = SoonGrey, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
     }
 }
 
