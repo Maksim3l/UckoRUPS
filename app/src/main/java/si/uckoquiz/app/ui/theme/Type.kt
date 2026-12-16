@@ -5,7 +5,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Nekoliko manjši naslovi in več besedila na zaslonu: srednješolci berejo hitreje in pričakujejo gostejši prikaz.
+// Nekoliko manjši naslovi in več besedila na zaslonu: študenti berejo hitreje in pričakujejo gostejši prikaz.
 val Typography = Typography(
     headlineMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.2).sp),
     titleLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp),

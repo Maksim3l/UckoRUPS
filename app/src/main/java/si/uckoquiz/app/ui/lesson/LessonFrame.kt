@@ -108,7 +108,7 @@ fun LessonBubble(text: String, modifier: Modifier = Modifier) {
 
 /**
  * Razlaga (Figma 07). Z maskoto: Učko z naslovom v oblačku (kot prej).
- * Brez maskote (privzeto za srednješolce): naslov z oznako "Razlaga 1/3" in kartica z besedilom,
+ * Brez maskote (privzeto za študente): naslov z oznako "Razlaga 1/3" in kartica z besedilom,
  * poravnanim levo, kot v učbeniku; kartica se raztegne, če je korak daljši.
  */
 @Composable

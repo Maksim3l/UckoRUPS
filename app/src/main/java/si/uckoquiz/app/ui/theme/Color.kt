@@ -3,7 +3,7 @@ package si.uckoquiz.app.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /*
- * Barvna shema za srednješolce: manj nasičene, "resnejše" barve in nevtralno ozadje.
+ * Barvna shema za študente: nevtralno ozadje, predmeti pa v izrazitih prelivih (subjectGradient).
  * Barva predmeta je samo poudarek (glava poglavja, krogci na poti), glavni gumbi so v barvi UckoInk.
  */
 

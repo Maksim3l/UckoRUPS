@@ -46,7 +46,7 @@ private val DarkColors = darkColorScheme(
     outlineVariant = OutlineDark,
 )
 
-// Manj zaobljeno kot v osnovnošolski različici (8/16/24): bolj umirjen, "orodni" videz za srednješolce.
+// Manj zaobljeno kot v osnovnošolski različici (8/16/24): bolj umirjen, "orodni" videz za študente.
 private val UckoShapes = Shapes(
     small = RoundedCornerShape(6.dp),
     medium = RoundedCornerShape(10.dp),

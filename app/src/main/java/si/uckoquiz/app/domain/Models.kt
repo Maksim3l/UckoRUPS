@@ -13,7 +13,7 @@ data class Chapter(
     val subjectId: String = "",
     val order: Int = 0,
     val title: String = "",
-    val highSchool: Boolean = false // true za srednješolsko poglavje (nadgradnja za Nalogo 2)
+    val highSchool: Boolean = false // stara oznaka srednješolskega poglavja; aplikacija je zdaj za študente in je ne prikazuje
 )
 
 data class Explanation(

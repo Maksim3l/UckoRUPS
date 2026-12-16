@@ -73,7 +73,7 @@ fun formatDuration(seconds: Int): String {
     return "${safe / 60}:${(safe % 60).toString().padStart(2, '0')}"
 }
 
-/** Naslov zaslona: stvaren, brez vzklikov (srednješolci). */
+/** Naslov zaslona: stvaren, brez vzklikov (študenti). */
 fun resultTitle(outcome: LessonOutcome): String = when {
     !outcome.passed -> "Zmanjkalo je srčkov"
     outcome.boss -> "Boss premagan"
@@ -111,7 +111,7 @@ fun reviewItems(lesson: Lesson, mistakes: List<String>): List<ReviewItem> {
 /* zaslon */
 
 /**
- * Zaslon rezultata, prilagojen za srednješolce: v ospredju je natančnost in pregled napak
+ * Zaslon rezultata, prilagojen za študente: v ospredju je natančnost in pregled napak
  * (kaj je treba še utrditi), zvezdice in XP so manjši. Maskota se pokaže samo, če je vklopljena v nastavitvah.
  */
 @Composable
