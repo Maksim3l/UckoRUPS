@@ -60,4 +60,32 @@ class ResultLogicTest {
         val lesson = Lesson(id = "l", tasks = listOf(Task(id = "t1")))
         assertEquals(emptyList<ReviewItem>(), reviewItems(lesson, emptyList()))
     }
+
+    @Test
+    fun levelBarFillsFromBeforeToAfter() {
+        val p = levelProgress(xpBefore = 100, gained = 25)
+        assertEquals(1, p.levelBefore)
+        assertEquals(1, p.levelAfter)
+        assertEquals(0.4f, p.fractionBefore, 0.001f)
+        assertEquals(0.5f, p.fractionAfter, 0.001f)
+        assertEquals(125, p.xpIntoLevel)
+        assertEquals(125, p.xpToNext)
+        assertEquals(false, p.leveledUp)
+    }
+
+    @Test
+    fun crossingTheLevelLineIsANewLevel() {
+        val p = levelProgress(xpBefore = 240, gained = 30)
+        assertEquals(1, p.levelBefore)
+        assertEquals(2, p.levelAfter)
+        assertEquals(true, p.leveledUp)
+        assertEquals(20, p.xpIntoLevel)
+    }
+
+    @Test
+    fun noXpLeavesTheBarWhereItWas() {
+        val p = levelProgress(xpBefore = 60, gained = 0)
+        assertEquals(p.fractionBefore, p.fractionAfter, 0.0f)
+        assertEquals(false, p.leveledUp)
+    }
 }

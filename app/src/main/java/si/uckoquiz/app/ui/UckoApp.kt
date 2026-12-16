@@ -160,8 +160,8 @@ fun MainTabs(
     val repository: ContentRepository = remember { FirestoreContentRepository() }
     val scope = rememberCoroutineScope()
 
-    // Izid zadnje lekcije (id lekcije in izid); dokler ni null, se kaže zaslon rezultata.
-    var result by remember { mutableStateOf<Pair<String, LessonOutcome>?>(null) }
+    // Izid zadnje lekcije; dokler ni null, se kaže zaslon rezultata.
+    var result by remember { mutableStateOf<FinishedLesson?>(null) }
     // Vaja = ponavljanje že opravljene lekcije (srčki iz profila se ne porabijo).
     var practice by rememberSaveable { mutableStateOf(false) }
     var noHearts by remember { mutableStateOf(false) }
@@ -193,20 +193,29 @@ fun MainTabs(
     } else if (examSubject != null) {
         ExamRoute(subjectId = examSubject, repository = repository, onClose = { examSubjectId = null })
     } else if (finished != null) {
-        // Pregled napak: naloge iz lekcije, ki so bile v prvem poskusu napačne.
-        val review by produceState(emptyList<ReviewItem>(), finished) {
-            value = if (finished.second.mistakes.isEmpty()) emptyList() else runCatching {
-                reviewItems(repository.getLesson(finished.first), finished.second.mistakes)
-            }.getOrDefault(emptyList())
+        // Ime lekcije za glavo in pregled napak: naloge, ki so bile v prvem poskusu napačne.
+        val details by produceState(ResultDetails(), finished) {
+            if (finished.lessonId == AdaptiveRules.REPEAT_LESSON_ID) {
+                value = ResultDetails(title = "Ponovitev napak")
+                return@produceState
+            }
+            val lesson = runCatching { repository.getLesson(finished.lessonId) }.getOrNull() ?: return@produceState
+            value = ResultDetails(
+                title = lesson.title,
+                review = if (finished.outcome.mistakes.isEmpty()) emptyList() else reviewItems(lesson, finished.outcome.mistakes),
+            )
         }
         ResultScreen(
-            outcome = finished.second,
+            outcome = finished.outcome,
             streak = profile.streak,
-            review = review,
+            review = details.review,
+            xpBefore = finished.xpBefore,
+            gradient = subjectGradient(subjectId),
+            lessonTitle = details.title,
             onContinue = { result = null },
             onRetry = {
                 result = null
-                if (finished.first != AdaptiveRules.REPEAT_LESSON_ID) openLesson(finished.first)
+                if (finished.lessonId != AdaptiveRules.REPEAT_LESSON_ID) openLesson(finished.lessonId)
             },
         )
     } else if (repeatSession != null) {
@@ -228,7 +237,7 @@ fun MainTabs(
                             if (left != old) runCatching { repository.saveMistakes(sourceId, left) }
                         }
                     onProfileChange(ProgressRules.afterLesson(profile, outcome, LocalDate.now(), practice = true))
-                    result = AdaptiveRules.REPEAT_LESSON_ID to outcome
+                    result = FinishedLesson(AdaptiveRules.REPEAT_LESSON_ID, outcome, xpBefore = profile.xp)
                     repeat = null
                 }
             },
@@ -245,7 +254,7 @@ fun MainTabs(
                     repository.saveResult(lessonId, outcome.stars, outcome.xp, outcome.mistakes, outcome.perfect)
                     // UQ-38: XP, niz in srčki se shranijo v profil, zato jih Domov, Rezultat in Profil pokažejo.
                     onProfileChange(ProgressRules.afterLesson(profile, outcome, LocalDate.now(), practice))
-                    result = lessonId to outcome
+                    result = FinishedLesson(lessonId, outcome, xpBefore = profile.xp)
                     openLessonId = null
                 }
             },
@@ -279,6 +288,12 @@ fun MainTabs(
         }
     }
 }
+
+/** Končana lekcija za zaslon rezultata; [xpBefore] je XP pred lekcijo, da se trak ravni napolni od tam. */
+private data class FinishedLesson(val lessonId: String, val outcome: LessonOutcome, val xpBefore: Int)
+
+/** Ime lekcije in pregled napak, ki se naložita po koncu lekcije. */
+private data class ResultDetails(val title: String = "", val review: List<ReviewItem> = emptyList())
 
 /** Začasni zaslon, dokler pravi zaslon ni narejen. */
 @Composable
