@@ -42,9 +42,13 @@ val OutlineDark = Color(0xFF353A45)
 val TextLight = Color(0xFFEDEFF3)
 val TextMutedDark = Color(0xFFA3AAB6)
 
-/** Barva predmeta po njegovem id-ju (mat, nar, fiz). */
+/** Barva predmeta po njegovem id-ju (bit, dis, splet, rups, elektro). */
 fun subjectColor(subjectId: String): Color = when (subjectId) {
     "bit" -> UckoInk
+    "dis" -> UckoOrange
+    "splet" -> UckoBlue
+    "rups" -> UckoGreen
+    "elektro" -> UckoRose
     "mat" -> UckoOrange
     "nar" -> UckoGreen
     "fiz" -> UckoRose
