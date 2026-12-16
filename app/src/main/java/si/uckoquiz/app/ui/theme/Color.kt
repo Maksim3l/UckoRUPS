@@ -20,7 +20,6 @@ val UckoRose = Color(0xFFC2477F)     // Fizika
 val UckoGold = Color(0xFFE3A81B)     // opravljene lekcije, zvezdice
 val UckoRed = Color(0xFFD64545)      // napačen odgovor, srčki
 val LockedGrey = Color(0xFFC3C8D0)   // zaklenjene lekcije
-val UckoHighSchool = Color(0xFF5B45B8) // naslov poglavja za srednješolsko vsebino
 
 // Pravilno / napačno (povratna informacija pri nalogah)
 val CorrectTone = Color(0xFF2E9E6A)

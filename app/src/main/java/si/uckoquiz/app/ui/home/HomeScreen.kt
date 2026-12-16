@@ -68,7 +68,6 @@ import si.uckoquiz.app.ui.sample.SampleContent
 import si.uckoquiz.app.ui.settings.LocalAppSettings
 import si.uckoquiz.app.ui.theme.LockedGrey
 import si.uckoquiz.app.ui.theme.UckoGold
-import si.uckoquiz.app.ui.theme.UckoHighSchool
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.UckoRed
@@ -296,7 +295,7 @@ private fun SubjectPicker(subjects: List<Subject>, selectedId: String, onSelect:
     }
 }
 
-/** Gumb "Priprava na test": mešan test iz vseh poglavij izbranega predmeta z oceno 1–5. */
+/** Gumb "Priprava na test": mešan test iz vseh poglavij izbranega predmeta z oceno od 5 do 10. */
 @Composable
 private fun ExamButton(color: Color, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
@@ -353,7 +352,7 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
             }
         }) { row ->
             when (row) {
-                is PathRow.Header -> ChapterHeader(row.number, row.chapter.title, color, row.chapter.highSchool)
+                is PathRow.Header -> ChapterHeader(row.number, row.chapter.title, color)
                 is PathRow.Node -> PathNodeItem(
                     node = row.node,
                     offsetDp = ZIGZAG[row.position % ZIGZAG.size],
@@ -367,32 +366,15 @@ private fun LearningPathList(sections: List<PathSection>, color: Color, onOpenLe
 }
 
 @Composable
-private fun ChapterHeader(number: Int, title: String, color: Color, highSchool: Boolean = false) {
-    val background = if (highSchool) UckoHighSchool else color
+private fun ChapterHeader(number: Int, title: String, color: Color) {
     Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .clip(MaterialTheme.shapes.medium)
-            .background(background)
+            .background(color)
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
-        if (highSchool) {
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.22f))
-                    .padding(horizontal = 10.dp, vertical = 3.dp)
-            ) {
-                Text(
-                    "SREDNJA ŠOLA",
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.labelSmall,
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-        }
         Text("POGLAVJE $number", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelSmall)
         Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge)
     }
