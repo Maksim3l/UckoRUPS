@@ -1,0 +1,134 @@
+{
+  "id": "bit_logicna_vrata_ne",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 3,
+  "title": "Vrata NE",
+  "boss": false,
+  "requires": [
+    "bit_logicna_vrata_01"
+  ],
+  "explanation": {
+    "title": "Vrata NE",
+    "steps": [
+      "Vrata NE (angl. NOT) imajo en vhod in en izhod.",
+      "Vrata NE bit obrnejo: NE 0 = 1 in NE 1 = 0.",
+      "Dvakrat obrnjen bit je spet enak začetnemu: NE (NE 1) = 1.",
+      "Primer: luč na hodniku sveti, kadar NI dneva."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_ne_t1",
+      "type": "choice",
+      "prompt": "Kaj naredijo vrata NE?",
+      "answers": [
+        "Obrnejo bit",
+        "Seštejejo dva bita",
+        "Vedno dajo 1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Iz 0 naredijo 1, iz 1 pa 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_ne_t2",
+      "type": "choice",
+      "prompt": "Koliko je NE 1?",
+      "answers": [
+        "0",
+        "1",
+        "2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vrata NE obrnejo bit: iz 1 naredijo 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_ne_t3",
+      "type": "choice",
+      "prompt": "Koliko je NE 0?",
+      "answers": [
+        "0",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vrata NE obrnejo bit: iz 0 naredijo 1.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_ne_t4",
+      "type": "choice",
+      "prompt": "Koliko je NE (NE 1)?",
+      "answers": [
+        "0",
+        "1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NE 1 = 0, nato NE 0 = 1. Dvakrat obrnjen bit je spet enak začetnemu.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_ne_t5",
+      "type": "match",
+      "prompt": "Poveži izraz z rezultatom.",
+      "pairs": [
+        {
+          "left": "NE 0",
+          "right": "1"
+        },
+        {
+          "left": "NE 1",
+          "right": "0"
+        },
+        {
+          "left": "NE (NE 0)",
+          "right": "0"
+        },
+        {
+          "left": "NE (NE 1)",
+          "right": "1"
+        }
+      ],
+      "explanation": "Vrata NE vsakič obrnejo bit; dvojni NE vrne začetni bit.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_ne_t6",
+      "type": "drag",
+      "prompt": "Razvrsti izraze po rezultatu.",
+      "categories": [
+        "0",
+        "1"
+      ],
+      "items": [
+        {
+          "text": "NE 1",
+          "category": "0"
+        },
+        {
+          "text": "NE 0",
+          "category": "1"
+        },
+        {
+          "text": "NE (NE (NE 0))",
+          "category": "1"
+        },
+        {
+          "text": "NE (NE (NE 1))",
+          "category": "0"
+        }
+      ],
+      "explanation": "Liho število NE bit obrne: NE (NE (NE 0)) = NE 0 = 1.",
+      "difficulty": 2
+    }
+  ]
+}

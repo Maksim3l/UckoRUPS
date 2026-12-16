@@ -62,15 +62,15 @@
     {
       "id": "bit_logicna_vrata_02_t4",
       "type": "choice",
-      "prompt": "Koliko je NE (1 IN 0)?",
+      "prompt": "Luč sveti, kadar je pritisnjeno prvo IN drugo stikalo. Pritisnjeno je samo prvo. Ali luč sveti?",
       "answers": [
-        "0",
-        "1"
+        "Ne",
+        "Da"
       ],
       "correct": [
-        1
+        0
       ],
-      "explanation": "1 IN 0 = 0, NE 0 = 1.",
+      "explanation": "Pri IN morata biti pritisnjeni obe stikali. Drugo ni, zato luč ne sveti.",
       "difficulty": 2
     },
     {
@@ -116,11 +116,11 @@
           "category": "0"
         },
         {
-          "text": "NE 0 IN 1",
+          "text": "1 IN 1 IN 1",
           "category": "1"
         },
         {
-          "text": "1 IN NE 1",
+          "text": "1 IN 0 IN 1",
           "category": "0"
         },
         {
@@ -128,8 +128,11 @@
           "category": "0"
         }
       ],
-      "explanation": "NE se izračuna najprej: NE 0 IN 1 = 1 IN 1 = 1, 1 IN NE 1 = 1 IN 0 = 0.",
+      "explanation": "Veriga IN da 1 samo, kadar so vsi vhodi 1: 1 IN 1 IN 1 = 1, 1 IN 0 IN 1 = 0.",
       "difficulty": 2
     }
+  ],
+  "requires": [
+    "bit_logicna_vrata_01"
   ]
 }

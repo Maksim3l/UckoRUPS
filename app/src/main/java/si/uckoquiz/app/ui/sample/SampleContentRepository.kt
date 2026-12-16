@@ -22,16 +22,16 @@ object SampleContent {
         Chapter(id = "bit_logicna_vrata", subjectId = "bit", order = 1, title = "Logična vrata IN, ALI, NE", highSchool = true),
     )
 
-    /** Prva lekcija (enaka kot content/bit/bit_logicna_vrata_01.json). */
+    /** Prva lekcija (enaka kot content/bit/bit_logicna_vrata_01.json): osnove bitov, pred vsemi vrati. */
     private val vrata01 = Lesson(
-        id = "bit_logicna_vrata_01", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 1, title = "Biti in vrata NE",
+        id = "bit_logicna_vrata_01", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 1, title = "Biti",
         explanation = Explanation(
-            title = "Bit in vrata NE",
+            title = "Bit",
             steps = listOf(
                 "Bit je najmanjši kos podatka v računalniku. Ima lahko samo dve vrednosti: 0 ali 1.",
                 "0 pogosto beremo kot 'ne drži' ali 'izklopljeno', 1 pa kot 'drži' ali 'vklopljeno'.",
-                "Logična vrata iz enega ali dveh bitov naredijo nov bit. Najpreprostejša so vrata NE (angl. NOT).",
-                "Vrata NE bit obrnejo: NE 0 = 1 in NE 1 = 0.",
+                "Več bitov skupaj da več kombinacij: dva bita imata štiri (00, 01, 10 in 11), osem bitov pa je en bajt.",
+                "Logična vrata iz bitov naredijo nov bit. Vrata IN, NE in ALI so naslednje tri lekcije, ki jih lahko rešuješ v poljubnem vrstnem redu.",
             ),
         ),
         tasks = listOf(
@@ -46,43 +46,42 @@ object SampleContent {
             Task(
                 id = "bit_logicna_vrata_01_t2",
                 type = "choice",
-                prompt = "Koliko je NE 1?",
-                answers = listOf("0", "1", "2"),
+                prompt = "Kaj običajno pomeni bit 1?",
+                answers = listOf("Drži, vklopljeno", "Ne drži, izklopljeno", "Napako"),
                 correct = listOf(0),
-                explanation = "Vrata NE obrnejo bit: iz 1 naredijo 0.",
+                explanation = "1 beremo kot 'drži' ali 'vklopljeno', 0 kot 'ne drži' ali 'izklopljeno'.",
             ),
             Task(
                 id = "bit_logicna_vrata_01_t3",
                 type = "choice",
-                prompt = "Koliko je NE 0?",
-                answers = listOf("0", "1"),
-                correct = listOf(1),
-                explanation = "Vrata NE obrnejo bit: iz 0 naredijo 1.",
+                prompt = "Koliko različnih kombinacij dobimo z dvema bitoma?",
+                answers = listOf("2", "3", "4"),
+                correct = listOf(2),
+                explanation = "00, 01, 10 in 11: vsak bit ima dve vrednosti, 2 × 2 = 4.",
             ),
             Task(
                 id = "bit_logicna_vrata_01_t4",
                 type = "choice",
-                prompt = "Koliko je NE (NE 1)?",
-                answers = listOf("0", "1"),
-                correct = listOf(1),
-                explanation = "NE 1 = 0, nato NE 0 = 1. Dvakrat obrnjen bit je spet enak začetnemu.",
-                difficulty = 2,
+                prompt = "Koliko bitov je v enem bajtu?",
+                answers = listOf("8", "2", "10"),
+                correct = listOf(0),
+                explanation = "Bajt je skupina osmih bitov.",
             ),
             Task(
                 id = "bit_logicna_vrata_01_t5",
                 type = "match",
-                prompt = "Poveži izraz z rezultatom.",
-                pairs = listOf(MatchPair("NE 0", "1"), MatchPair("NE 1", "0"), MatchPair("NE (NE 0)", "0"), MatchPair("NE (NE 1)", "1")),
-                explanation = "Vrata NE vsakič obrnejo bit; dvojni NE vrne začetni bit.",
+                prompt = "Poveži dva bita z opisom stikal.",
+                pairs = listOf(MatchPair("00", "Obe stikali izklopljeni"), MatchPair("11", "Obe stikali vklopljeni"), MatchPair("10", "Samo prvo stikalo vklopljeno"), MatchPair("01", "Samo drugo stikalo vklopljeno")),
+                explanation = "Vsak bit opisuje eno stikalo: 1 je vklopljeno, 0 izklopljeno.",
                 difficulty = 2,
             ),
             Task(
                 id = "bit_logicna_vrata_01_t6",
                 type = "drag",
-                prompt = "Kaj je bit in kaj ni?",
+                prompt = "Kaj je en bit in kaj ni?",
                 categories = listOf("Je bit", "Ni bit"),
-                items = listOf(DragItem("0", "Je bit"), DragItem("1", "Je bit"), DragItem("2", "Ni bit"), DragItem("10", "Ni bit"), DragItem("NE 0", "Je bit"), DragItem("−1", "Ni bit")),
-                explanation = "Bit je samo 0 ali 1. Tudi NE 0 je bit, ker je njegov rezultat 1.",
+                items = listOf(DragItem("0", "Je bit"), DragItem("1", "Je bit"), DragItem("2", "Ni bit"), DragItem("10", "Ni bit"), DragItem("0,5", "Ni bit"), DragItem("−1", "Ni bit")),
+                explanation = "En bit je samo 0 ali 1. 10 sta že dva bita, 2, 0,5 in −1 pa niso biti.",
                 difficulty = 2,
             ),
         ),
@@ -90,7 +89,8 @@ object SampleContent {
 
     /** Mini igra poglavja (content/bit/bit_logicna_vrata_igra.json): stopnja bit_01 v Matfabu. */
     private val vrataIgra = Lesson(
-        id = "bit_logicna_vrata_igra", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 4, title = "Tovarna bitov",
+        id = "bit_logicna_vrata_igra", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 5, title = "Tovarna bitov",
+        requires = listOf("bit_logicna_vrata_02", "bit_logicna_vrata_ne", "bit_logicna_vrata_03"),
         tasks = listOf(
             Task(
                 id = "bit_logicna_vrata_igra_t1", type = "game", game = "matfab",
@@ -100,10 +100,14 @@ object SampleContent {
         ),
     )
 
+    // Za bitmi so vrata IN, NE in ALI vzporedna: odprejo se hkrati in jih rešuješ v poljubnem vrstnem redu.
+    private val poBitih = listOf("bit_logicna_vrata_01")
+
     val lessons: List<Lesson> = listOf(
         vrata01,
-        Lesson(id = "bit_logicna_vrata_02", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 2, title = "Vrata IN"),
-        Lesson(id = "bit_logicna_vrata_03", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 3, title = "Vrata ALI"),
+        Lesson(id = "bit_logicna_vrata_02", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 2, title = "Vrata IN", requires = poBitih),
+        Lesson(id = "bit_logicna_vrata_ne", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 3, title = "Vrata NE", requires = poBitih),
+        Lesson(id = "bit_logicna_vrata_03", subjectId = "bit", chapterId = "bit_logicna_vrata", order = 4, title = "Vrata ALI", requires = poBitih),
         vrataIgra,
     )
 
