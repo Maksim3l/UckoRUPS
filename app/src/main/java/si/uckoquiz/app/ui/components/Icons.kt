@@ -16,7 +16,7 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-enum class UckoIconType { CHECK, STAR, LOCK, GAMEPAD, CASTLE, DROP, HEART, PERSON, BOLT }
+enum class UckoIconType { CHECK, STAR, LOCK, GAMEPAD, CASTLE, DROP, HEART, PERSON, BOLT, PLAY }
 
 
 @Composable
@@ -110,6 +110,12 @@ fun UckoIcon(
                     },
                     color,
                 )
+                UckoIconType.PLAY -> {
+                    val triangle = Path().apply { moveTo(8f, 5f); lineTo(19.5f, 12f); lineTo(8f, 19f); close() }
+                    drawPath(triangle, color)
+                    // Obroba z zaobljenimi stiki zgladi ostre vogale trikotnika.
+                    drawPath(triangle, color, style = Stroke(width = 2f, join = StrokeJoin.Round))
+                }
             }
         }
     }
