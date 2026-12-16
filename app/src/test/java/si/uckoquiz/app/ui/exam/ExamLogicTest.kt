@@ -64,15 +64,18 @@ class ExamLogicTest {
 
     @Test
     fun gradesFollowTheScale() {
-        assertEquals(1, gradeFor(0))
-        assertEquals(1, gradeFor(49))
-        assertEquals(2, gradeFor(50))
-        assertEquals(3, gradeFor(63))
-        assertEquals(4, gradeFor(76))
-        assertEquals(4, gradeFor(88))
-        assertEquals(5, gradeFor(89))
-        assertEquals(5, gradeFor(100))
-        assertEquals("prav dobro", gradeName(4))
+        assertEquals(5, gradeFor(0))
+        assertEquals(5, gradeFor(49))
+        assertEquals(6, gradeFor(50))
+        assertEquals(6, gradeFor(59))
+        assertEquals(7, gradeFor(60))
+        assertEquals(8, gradeFor(70))
+        assertEquals(9, gradeFor(89))
+        assertEquals(10, gradeFor(90))
+        assertEquals(10, gradeFor(100))
+        assertEquals("nezadostno", gradeName(5))
+        assertEquals("prav dobro", gradeName(8))
+        assertEquals("odlično", gradeName(10))
     }
 
     @Test
@@ -90,7 +93,7 @@ class ExamLogicTest {
         )
         assertEquals(2, report.correct)
         assertEquals(50, report.percent)
-        assertEquals(2, report.grade)
+        assertEquals(6, report.grade)
         assertEquals(listOf("3", "4"), report.mistakes.map { it.task.id })
         assertEquals("Sile", report.weakest?.chapterTitle)
         assertEquals(listOf(ChapterScore("Gibanje", 2, 2), ChapterScore("Sile", 0, 2)), report.chapters)
@@ -110,7 +113,7 @@ class ExamLogicTest {
     fun allCorrectHasNoWeakestChapter() {
         val questions = listOf(ExamQuestion(choice("1"), "a", "Gibanje"))
         val report = gradeExam(questions, mapOf(0 to TaskAnswer.Choice(setOf(0))), seconds = 10)
-        assertEquals(5, report.grade)
+        assertEquals(10, report.grade)
         assertNull(report.weakest)
     }
 }
