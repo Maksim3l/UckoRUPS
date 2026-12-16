@@ -41,7 +41,7 @@ fun NoHeartsScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.Center,
         ) {
             if (mascotEnabled()) {
-                Image(painterResource(R.drawable.ucko_sad), contentDescription = "Učko je žalosten", modifier = Modifier.size(160.dp))
+                Image(painterResource(R.drawable.ucko_sad), contentDescription = "Chadko je žalosten", modifier = Modifier.size(160.dp))
                 Spacer(Modifier.height(12.dp))
             }
             UckoIcon(UckoIconType.HEART, Modifier.size(36.dp), color = UckoRed)

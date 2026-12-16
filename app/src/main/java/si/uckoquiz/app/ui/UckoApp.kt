@@ -3,12 +3,13 @@ package si.uckoquiz.app.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,12 +25,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 import si.uckoquiz.app.data.FirebaseAuthRepository
+import si.uckoquiz.app.data.FirestoreContentRepository
 import si.uckoquiz.app.data.FirestoreProfileRepository
 import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.AuthRepository
@@ -51,25 +55,22 @@ import si.uckoquiz.app.ui.progress.ProgressRules
 import si.uckoquiz.app.ui.result.ResultScreen
 import si.uckoquiz.app.ui.result.ReviewItem
 import si.uckoquiz.app.ui.result.reviewItems
-import si.uckoquiz.app.ui.components.UckoIcon
-import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.sample.SampleContentRepository
 import si.uckoquiz.app.ui.settings.AppSettings
 import si.uckoquiz.app.ui.settings.LocalAppSettings
+import si.uckoquiz.app.ui.settings.ReminderEffect
 import si.uckoquiz.app.ui.settings.SettingsStore
 import si.uckoquiz.app.ui.subjects.SubjectsRoute
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
-import si.uckoquiz.app.data.FirestoreContentRepository
-import si.uckoquiz.app.ui.settings.ReminderEffect
-import java.time.LocalDate
+import si.uckoquiz.app.ui.theme.subjectGradient
 
 
-// Zavihki z narisanimi ikonami (namesto emojijev): enoten, bolj umirjen videz za srednješolce.
-enum class Tab(val label: String, val icon: UckoIconType) {
-    HOME("Domov", UckoIconType.HOME),
-    SUBJECTS("Predmeti", UckoIconType.BOOK),
-    PROFILE("Profil", UckoIconType.PERSON),
-    SETTINGS("Nastavitve", UckoIconType.GEAR),
+// Zavihki s polnimi zaobljenimi ikonami Material (FloatingNavBar): siva, na izbranem zavihku bela na tabletki.
+enum class Tab(val label: String, val icon: ImageVector) {
+    HOME("Domov", Icons.Rounded.Home),
+    SUBJECTS("Predmeti", Icons.AutoMirrored.Rounded.MenuBook),
+    PROFILE("Profil", Icons.Rounded.Person),
+    SETTINGS("Nastavitve", Icons.Rounded.Settings),
 }
 
 // Vstop v aplikacijo: prijava, ob prvem zagonu uvod, nato zavihki. Nastavitve (temni način, zvok) veljajo za vse zaslone.
@@ -154,13 +155,13 @@ fun MainTabs(
     var currentTab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var openLessonId by rememberSaveable { mutableStateOf<String?>(null) }
     // Izbrani predmet si delita Domov in Predmeti (dotik kartice odpre pot tega predmeta).
-    var subjectId by rememberSaveable { mutableStateOf("mat") }
+    var subjectId by rememberSaveable { mutableStateOf("bit") }
 
     val repository: ContentRepository = remember { FirestoreContentRepository() }
     val scope = rememberCoroutineScope()
 
-    // Izid zadnje lekcije (id lekcije in izid); dokler ni null, se kaže zaslon rezultata.
-    var result by remember { mutableStateOf<Pair<String, LessonOutcome>?>(null) }
+    // Izid zadnje lekcije; dokler ni null, se kaže zaslon rezultata.
+    var result by remember { mutableStateOf<FinishedLesson?>(null) }
     // Vaja = ponavljanje že opravljene lekcije (srčki iz profila se ne porabijo).
     var practice by rememberSaveable { mutableStateOf(false) }
     var noHearts by remember { mutableStateOf(false) }
@@ -192,20 +193,29 @@ fun MainTabs(
     } else if (examSubject != null) {
         ExamRoute(subjectId = examSubject, repository = repository, onClose = { examSubjectId = null })
     } else if (finished != null) {
-        // Pregled napak: naloge iz lekcije, ki so bile v prvem poskusu napačne.
-        val review by produceState(emptyList<ReviewItem>(), finished) {
-            value = if (finished.second.mistakes.isEmpty()) emptyList() else runCatching {
-                reviewItems(repository.getLesson(finished.first), finished.second.mistakes)
-            }.getOrDefault(emptyList())
+        // Ime lekcije za glavo in pregled napak: naloge, ki so bile v prvem poskusu napačne.
+        val details by produceState(ResultDetails(), finished) {
+            if (finished.lessonId == AdaptiveRules.REPEAT_LESSON_ID) {
+                value = ResultDetails(title = "Ponovitev napak")
+                return@produceState
+            }
+            val lesson = runCatching { repository.getLesson(finished.lessonId) }.getOrNull() ?: return@produceState
+            value = ResultDetails(
+                title = lesson.title,
+                review = if (finished.outcome.mistakes.isEmpty()) emptyList() else reviewItems(lesson, finished.outcome.mistakes),
+            )
         }
         ResultScreen(
-            outcome = finished.second,
+            outcome = finished.outcome,
             streak = profile.streak,
-            review = review,
+            review = details.review,
+            xpBefore = finished.xpBefore,
+            gradient = subjectGradient(subjectId),
+            lessonTitle = details.title,
             onContinue = { result = null },
             onRetry = {
                 result = null
-                if (finished.first != AdaptiveRules.REPEAT_LESSON_ID) openLesson(finished.first)
+                if (finished.lessonId != AdaptiveRules.REPEAT_LESSON_ID) openLesson(finished.lessonId)
             },
         )
     } else if (repeatSession != null) {
@@ -227,7 +237,7 @@ fun MainTabs(
                             if (left != old) runCatching { repository.saveMistakes(sourceId, left) }
                         }
                     onProfileChange(ProgressRules.afterLesson(profile, outcome, LocalDate.now(), practice = true))
-                    result = AdaptiveRules.REPEAT_LESSON_ID to outcome
+                    result = FinishedLesson(AdaptiveRules.REPEAT_LESSON_ID, outcome, xpBefore = profile.xp)
                     repeat = null
                 }
             },
@@ -244,33 +254,14 @@ fun MainTabs(
                     repository.saveResult(lessonId, outcome.stars, outcome.xp, outcome.mistakes, outcome.perfect)
                     // UQ-38: XP, niz in srčki se shranijo v profil, zato jih Domov, Rezultat in Profil pokažejo.
                     onProfileChange(ProgressRules.afterLesson(profile, outcome, LocalDate.now(), practice))
-                    result = lessonId to outcome
+                    result = FinishedLesson(lessonId, outcome, xpBefore = profile.xp)
                     openLessonId = null
                 }
             },
         )
     } else {
         Scaffold(
-            bottomBar = {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                    Tab.entries.forEach { tab ->
-                        val selected = currentTab == tab
-                        val primary = MaterialTheme.colorScheme.primary
-                        val muted = MaterialTheme.colorScheme.onSurfaceVariant
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { currentTab = tab },
-                            icon = { UckoIcon(tab.icon, Modifier.size(22.dp), color = if (selected) primary else muted) },
-                            label = { Text(tab.label, style = MaterialTheme.typography.labelSmall) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedTextColor = primary,
-                                unselectedTextColor = muted,
-                                indicatorColor = primary.copy(alpha = 0.12f),
-                            ),
-                        )
-                    }
-                }
-            }
+            bottomBar = { FloatingNavBar(currentTab, onSelect = { currentTab = it }, accent = subjectGradient(subjectId)) }
         ) { innerPadding ->
             Box(Modifier.fillMaxSize().padding(innerPadding)) {
                 when (currentTab) {
@@ -290,13 +281,19 @@ fun MainTabs(
                             currentTab = Tab.HOME
                         },
                     )
-                    Tab.PROFILE -> ProfileRoute(profile, settings, repository, onSettingsChange, onProfileChange)
-                    Tab.SETTINGS -> SettingsScreen(profile, settings, onSettingsChange, onProfileChange, onSignOut)
+                    Tab.PROFILE -> ProfileRoute(profile, repository, subjectGradient(subjectId), onProfileChange)
+                    Tab.SETTINGS -> SettingsScreen(profile, settings, subjectGradient(subjectId), onSettingsChange, onProfileChange, onSignOut)
                 }
             }
         }
     }
 }
+
+/** Končana lekcija za zaslon rezultata; [xpBefore] je XP pred lekcijo, da se trak ravni napolni od tam. */
+private data class FinishedLesson(val lessonId: String, val outcome: LessonOutcome, val xpBefore: Int)
+
+/** Ime lekcije in pregled napak, ki se naložita po koncu lekcije. */
+private data class ResultDetails(val title: String = "", val review: List<ReviewItem> = emptyList())
 
 /** Začasni zaslon, dokler pravi zaslon ni narejen. */
 @Composable

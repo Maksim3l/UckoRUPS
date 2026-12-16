@@ -1,0 +1,30 @@
+{
+  "id": "bit_logicna_vrata_igra",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 5,
+  "title": "Tovarna bitov",
+  "boss": false,
+  "explanation": {
+    "title": "",
+    "steps": []
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_igra_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Zgradi tovarno, ki z vrati NE, IN in ALI ladji dostavi ničle in enice.",
+      "config": {
+        "level": "bit_01"
+      },
+      "explanation": "Vrata NE obrnejo bit, IN da 1 samo pri dveh enicah, ALI da 1 že pri eni enici.",
+      "difficulty": 2
+    }
+  ],
+  "requires": [
+    "bit_logicna_vrata_02",
+    "bit_logicna_vrata_ne",
+    "bit_logicna_vrata_03"
+  ]
+}

@@ -11,13 +11,13 @@ import si.uckoquiz.app.R
 import si.uckoquiz.app.ui.settings.LocalAppSettings
 
 enum class UckoMood(@DrawableRes val drawable: Int, val description: String) {
-    HAPPY(R.drawable.ucko_happy, "Učko je vesel"),
-    SAD(R.drawable.ucko_sad, "Učko je žalosten"),
-    CHEER(R.drawable.ucko_cheer, "Učko navija"),
-    DANCE(R.drawable.ucko_dance, "Učko pleše"),
+    HAPPY(R.drawable.ucko_happy, "Chadko je vesel"),
+    SAD(R.drawable.ucko_sad, "Chadko je žalosten"),
+    CHEER(R.drawable.ucko_cheer, "Chadko navija"),
+    DANCE(R.drawable.ucko_dance, "Chadko pleše"),
 }
 
-/** Ali naj se maskota prikaže (nastavitev "Prikaži maskoto Učko"). */
+/** Ali naj se maskota prikaže (nastavitev "Prikaži maskoto Chadko"). */
 @Composable
 fun mascotEnabled(): Boolean = LocalAppSettings.current.showMascot
 

@@ -14,7 +14,7 @@ data class AppSettings(
     val reminderTime: String = "18:00",
     val darkMode: Boolean = false,
     /**
-     * Maskota Učko na učni poti, v lekcijah in na rezultatu. Za srednješolce privzeto izklopljena:
+     * Maskota Učko na učni poti, v lekcijah in na rezultatu. Za študente privzeto izklopljena:
      * maskota deluje otročje, zato jo učenec vklopi sam, če mu je všeč.
      */
     val showMascot: Boolean = false,

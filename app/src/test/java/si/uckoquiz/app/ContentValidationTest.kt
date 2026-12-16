@@ -30,9 +30,15 @@ class ContentValidationTest {
         "hitro_razvrsti", "boss_fight", "detektor_izjav", "vennov_diagram", "sestavi_atom",
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
-        "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv",
+        "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
+
+    // The Matfab checkout the build exports (app/build.gradle.kts passes it); null when it is not there.
+    private val matfabLevels: Set<String>? = System.getProperty("matfab.dir")
+        ?.let { File(it, "data/levels").listFiles { f -> f.name.endsWith(".tres") } }
+        ?.map { it.name.removeSuffix(".tres") }
+        ?.toSet()
 
     private fun contentDir(): File =
         listOf(File("../content"), File("content")).firstOrNull { it.isDirectory }
@@ -74,6 +80,10 @@ class ContentValidationTest {
         val taskIds = mutableSetOf<String>()
         val orders = mutableSetOf<Pair<String, Int>>()
         val lessonsPerChapter = mutableMapOf<String, Int>()
+        val lessonSubject = mutableMapOf<String, String>()
+        val requiresOf = mutableMapOf<String, List<String>>()
+        val pathRank = mutableMapOf<String, Int>() // mesto na poti: poglavje, nato lekcija
+        val chapterOrder = chapters.associate { it.getString("id") to it.optInt("order", 0) }
 
         val folders = dir.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }.orEmpty()
         for (folder in folders) {
@@ -102,6 +112,9 @@ class ContentValidationTest {
                 if (!orders.add(chapterId to order)) err("another lesson in chapter '$chapterId' already has order $order")
                 lessonsPerChapter[chapterId] = (lessonsPerChapter[chapterId] ?: 0) + 1
                 if (lesson.optString("title").isBlank()) err("blank title")
+                lessonSubject[lid] = subjectId
+                pathRank[lid] = (chapterOrder[chapterId] ?: 0) * 10_000 + order
+                if (lesson.has("requires")) requiresOf[lid] = lesson.getJSONArray("requires").strings()
 
                 val tasks = lesson.array("tasks").objects()
                 if (tasks.isEmpty()) err("no tasks")
@@ -117,6 +130,17 @@ class ContentValidationTest {
             if ((lessonsPerChapter[c.getString("id")] ?: 0) == 0) warnings += "chapter ${c.getString("id")} has no lessons"
         }
 
+        // requires: prejšnje lekcije istega predmeta. Zahteva naprej po poti bi lekcijo zaklenila za vedno.
+        requiresOf.forEach { (lid, required) ->
+            required.forEach { other ->
+                when {
+                    other == lid -> errors += "$lid: requires itself"
+                    other !in lessonSubject -> errors += "$lid: requires unknown lesson '$other'"
+                    lessonSubject[other] != lessonSubject[lid] -> errors += "$lid: requires '$other' from another subject"
+                    pathRank.getValue(other) >= pathRank.getValue(lid) -> errors += "$lid: requires '$other', which comes later on the path"
+                }
+            }
+        }
         warnings.forEach { println("WARNING: $it") }
         if (errors.isNotEmpty()) {
             fail("Found ${errors.size} problem(s) in content/:\n" + errors.joinToString("\n") { " - $it" })
@@ -171,6 +195,15 @@ class ContentValidationTest {
                     return
                 }
                 when (game) {
+                    // A level id is the file name of a level in Matfab's data/levels/.
+                    "matfab" -> {
+                        val level = cfg["level"]
+                        when {
+                            level.isNullOrBlank() -> err("config.level must name a Matfab level id")
+                            matfabLevels == null -> warn("Matfab not found, level '$level' not checked")
+                            level !in matfabLevels -> err("Matfab has no level '$level' (data/levels/$level.tres)")
+                        }
+                    }
                     "plava_potone" -> {
                         val items = t.array("items").objects()
                         if (items.size < 2) err("needs at least 2 items")

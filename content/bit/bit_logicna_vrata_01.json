@@ -1,0 +1,141 @@
+{
+  "id": "bit_logicna_vrata_01",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 1,
+  "title": "Biti",
+  "boss": false,
+  "explanation": {
+    "title": "Bit",
+    "steps": [
+      "Bit je najmanjši kos podatka v računalniku. Ima lahko samo dve vrednosti: 0 ali 1.",
+      "0 pogosto beremo kot 'ne drži' ali 'izklopljeno', 1 pa kot 'drži' ali 'vklopljeno'.",
+      "Več bitov skupaj da več kombinacij: dva bita imata štiri (00, 01, 10 in 11), osem bitov pa je en bajt.",
+      "Logična vrata iz bitov naredijo nov bit. Vrata IN, NE in ALI so naslednje tri lekcije, ki jih lahko rešuješ v poljubnem vrstnem redu."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_01_t1",
+      "type": "choice",
+      "prompt": "Koliko različnih vrednosti ima en bit?",
+      "answers": [
+        "2",
+        "10",
+        "1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bit je lahko samo 0 ali 1, torej ima dve vrednosti.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t2",
+      "type": "choice",
+      "prompt": "Kaj običajno pomeni bit 1?",
+      "answers": [
+        "Drži, vklopljeno",
+        "Ne drži, izklopljeno",
+        "Napako"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1 beremo kot 'drži' ali 'vklopljeno', 0 kot 'ne drži' ali 'izklopljeno'.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t3",
+      "type": "choice",
+      "prompt": "Koliko različnih kombinacij dobimo z dvema bitoma?",
+      "answers": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "00, 01, 10 in 11: vsak bit ima dve vrednosti, 2 × 2 = 4.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t4",
+      "type": "choice",
+      "prompt": "Koliko bitov je v enem bajtu?",
+      "answers": [
+        "8",
+        "2",
+        "10"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bajt je skupina osmih bitov.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_01_t5",
+      "type": "match",
+      "prompt": "Poveži dva bita z opisom stikal.",
+      "pairs": [
+        {
+          "left": "00",
+          "right": "Obe stikali izklopljeni"
+        },
+        {
+          "left": "11",
+          "right": "Obe stikali vklopljeni"
+        },
+        {
+          "left": "10",
+          "right": "Samo prvo stikalo vklopljeno"
+        },
+        {
+          "left": "01",
+          "right": "Samo drugo stikalo vklopljeno"
+        }
+      ],
+      "explanation": "Vsak bit opisuje eno stikalo: 1 je vklopljeno, 0 izklopljeno.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_01_t6",
+      "type": "drag",
+      "prompt": "Kaj je en bit in kaj ni?",
+      "categories": [
+        "Je bit",
+        "Ni bit"
+      ],
+      "items": [
+        {
+          "text": "0",
+          "category": "Je bit"
+        },
+        {
+          "text": "1",
+          "category": "Je bit"
+        },
+        {
+          "text": "2",
+          "category": "Ni bit"
+        },
+        {
+          "text": "10",
+          "category": "Ni bit"
+        },
+        {
+          "text": "0,5",
+          "category": "Ni bit"
+        },
+        {
+          "text": "−1",
+          "category": "Ni bit"
+        }
+      ],
+      "explanation": "En bit je samo 0 ali 1. 10 sta že dva bita, 2, 0,5 in −1 pa niso biti.",
+      "difficulty": 2
+    }
+  ]
+}

@@ -76,7 +76,7 @@ object Reminders {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("Učko te čaka")
+            .setContentTitle("Chadko te čaka")
             .setContentText("Danes še nisi vadil. Ena lekcija traja le nekaj minut.")
             .setContentIntent(open)
             .setAutoCancel(true)

@@ -13,7 +13,7 @@ data class Chapter(
     val subjectId: String = "",
     val order: Int = 0,
     val title: String = "",
-    val highSchool: Boolean = false // true za srednješolsko poglavje (nadgradnja za Nalogo 2)
+    val highSchool: Boolean = false // stara oznaka srednješolskega poglavja; aplikacija je zdaj za študente in je ne prikazuje
 )
 
 data class Explanation(
@@ -47,7 +47,9 @@ data class Lesson(
     val title: String = "",
     val explanation: Explanation = Explanation(),
     val tasks: List<Task> = emptyList(),
-    val boss: Boolean = false
+    val boss: Boolean = false,
+    // Lekcije, ki morajo biti opravljene prej. null: prejšnja lekcija po vrsti; prazen seznam: odprta od začetka.
+    val requires: List<String>? = null
 )
 
 data class UserProfile(

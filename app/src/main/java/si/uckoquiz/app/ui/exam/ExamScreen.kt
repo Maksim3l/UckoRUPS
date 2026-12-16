@@ -148,7 +148,7 @@ private fun ExamIntro(
                 Spacer(Modifier.height(16.dp))
                 Text("Ocenjevanje", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(6.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     GRADE_SCALE.forEach { (grade, range) ->
                         Column(
                             Modifier
@@ -160,13 +160,13 @@ private fun ExamIntro(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(grade, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = gradeColor(grade.toInt()))
-                            Text(range, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(range, style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Rezultat se ne šteje v napredek na učni poti – to je vaja pred pravim testom v šoli.",
+                    "Rezultat se ne šteje v napredek na učni poti. To je vaja pred kolokvijem ali izpitom.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -384,11 +384,11 @@ private fun ChapterBar(score: ChapterScore, color: Color) {
     }
 }
 
-/** Barva ocene: 1 rdeča, 2–3 oranžna/zlata, 4–5 zelena. */
-private fun gradeColor(grade: Int): Color = when (grade) {
-    1 -> UckoRed
-    2 -> UckoOrange
-    3 -> UckoGold
+/** Barva ocene: 5 rdeča, 6 oranžna, 7 zlata, 8–10 zelena. */
+private fun gradeColor(grade: Int): Color = when {
+    grade <= 5 -> UckoRed
+    grade == 6 -> UckoOrange
+    grade == 7 -> UckoGold
     else -> CorrectTone
 }
 

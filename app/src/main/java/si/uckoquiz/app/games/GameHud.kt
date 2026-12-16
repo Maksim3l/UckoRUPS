@@ -14,6 +14,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,14 +23,17 @@ import si.uckoquiz.app.ui.theme.LockedGrey
 import si.uckoquiz.app.ui.theme.UckoGold
 import si.uckoquiz.app.ui.theme.UckoGreen
 import si.uckoquiz.app.ui.theme.UckoOrange
+import si.uckoquiz.app.ui.theme.UckoInk
 import si.uckoquiz.app.ui.theme.UckoRed
 import si.uckoquiz.app.ui.theme.UckoRose
+import si.uckoquiz.app.ui.theme.subjectGradient
 
 /** Colours used by the games: the same palette as the app theme (ui/theme/Color.kt). */
 object GameColors {
     val Mat = UckoOrange
     val Nar = UckoGreen
     val Fiz = UckoRose
+    val Bit = UckoInk
     val Correct = CorrectTone
     val Wrong = UckoRed
     val Gold = UckoGold
@@ -40,7 +44,16 @@ object GameColors {
     fun forTaskId(taskId: String): Color = when (taskId.substringBefore('_')) {
         "nar" -> Nar
         "fiz" -> Fiz
+        "bit" -> Bit
         else -> Mat
+    }
+
+    /** Preliv predmeta za zaslone igre (glava, gumb); predmet brez preliva dobi svojo barvo, temnejšo na koncu. */
+    fun gradientForTaskId(taskId: String): List<Color> {
+        val gradient = subjectGradient(taskId.substringBefore('_'))
+        if (gradient.first() != gradient.last()) return gradient
+        val color = forTaskId(taskId)
+        return listOf(color, lerp(color, Color.Black, 0.25f))
     }
 }
 

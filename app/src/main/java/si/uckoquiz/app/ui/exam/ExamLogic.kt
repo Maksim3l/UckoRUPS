@@ -64,26 +64,27 @@ fun shuffleAnswers(task: Task, random: Random = Random.Default): Task {
 /** Čas za test: minuta na vprašanje. */
 fun examSeconds(questions: Int): Int = questions * SECONDS_PER_QUESTION
 
-/** Ocena po običajni srednješolski lestvici: pod 50 % nezadostno, nato 63, 76 in 89 %. */
+/** Ocena po lestvici na fakulteti: pod 50 % nezadostno (5), nato od 6 do 10 na vsakih 10 %. */
 fun gradeFor(percent: Int): Int = when {
-    percent >= 89 -> 5
-    percent >= 76 -> 4
-    percent >= 63 -> 3
-    percent >= 50 -> 2
-    else -> 1
+    percent >= 90 -> 10
+    percent >= 80 -> 9
+    percent >= 70 -> 8
+    percent >= 60 -> 7
+    percent >= 50 -> 6
+    else -> 5
 }
 
 fun gradeName(grade: Int): String = when (grade) {
-    5 -> "odlično"
-    4 -> "prav dobro"
-    3 -> "dobro"
-    2 -> "zadostno"
+    10 -> "odlično"
+    9, 8 -> "prav dobro"
+    7 -> "dobro"
+    6 -> "zadostno"
     else -> "nezadostno"
 }
 
 /** Meje ocen za prikaz pred začetkom testa. */
 val GRADE_SCALE = listOf(
-    "5" to "89–100 %", "4" to "76–88 %", "3" to "63–75 %", "2" to "50–62 %", "1" to "0–49 %",
+    "10" to "90–100 %", "9" to "80–89 %", "8" to "70–79 %", "7" to "60–69 %", "6" to "50–59 %", "5" to "0–49 %",
 )
 
 /** Rezultat po poglavju. */
