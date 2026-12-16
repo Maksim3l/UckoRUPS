@@ -78,7 +78,7 @@ import si.uckoquiz.app.ui.theme.subjectGradient
 //cik-cak prikaz na krugovi
 private val ZIGZAG = listOf(0, 40, 70, 40, 0, -40, -70, -40)
 
-private val StarText = Color(0xFFD99A00)
+private val XpText = Color(0xFFD99A00)
 private val NodeSize = 64.dp
 private val BossSize = 80.dp
 private val SideSlot = 64.dp
@@ -208,7 +208,7 @@ private fun StatsBar(profile: UserProfile) {
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Stat(UckoIconType.DROP, UckoOrange, UckoOrange, profile.streak.toString(), "Dnevni niz")
-        Stat(UckoIconType.STAR, UckoGold, StarText, profile.xp.toString(), "Točke XP")
+        Stat(UckoIconType.BOLT, UckoGold, XpText, profile.xp.toString(), "Točke XP")
         Stat(UckoIconType.HEART, UckoRed, UckoRed, profile.hearts.toString(), "Srčki")
     }
 }

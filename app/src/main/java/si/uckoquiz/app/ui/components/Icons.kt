@@ -16,7 +16,7 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-enum class UckoIconType { CHECK, STAR, LOCK, GAMEPAD, CASTLE, DROP, HEART, PERSON }
+enum class UckoIconType { CHECK, STAR, LOCK, GAMEPAD, CASTLE, DROP, HEART, PERSON, BOLT }
 
 
 @Composable
@@ -98,6 +98,18 @@ fun UckoIcon(
                         color,
                     )
                 }
+                UckoIconType.BOLT -> drawPath(
+                    Path().apply {
+                        moveTo(13.5f, 2f)
+                        lineTo(5f, 13.5f)
+                        lineTo(11f, 13.5f)
+                        lineTo(10f, 22f)
+                        lineTo(19f, 10f)
+                        lineTo(13f, 10f)
+                        close()
+                    },
+                    color,
+                )
             }
         }
     }
