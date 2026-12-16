@@ -46,6 +46,7 @@ import si.uckoquiz.app.ui.theme.LockedGrey
 import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.subjectColor
+import si.uckoquiz.app.ui.theme.subjectGradient
 
 /** Naloži lekcijo iz repozitorija in jo pokaže. */
 @Composable
@@ -135,6 +136,7 @@ fun LessonScreen(
     onSkipEmpty: () -> Unit,
 ) {
     val color = subjectColor(lesson.subjectId)
+    val gradient = subjectGradient(lesson.subjectId)
     val page = state.page
     if (page == null) {
         EmptyLesson(onClose = onClose, onSkip = onSkipEmpty)
@@ -164,7 +166,7 @@ fun LessonScreen(
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when (page) {
                     is LessonPage.Explanation -> ScrollablePage {
-                        ExplanationPage(page.title, page.step, page.index, page.count, color)
+                        ExplanationPage(page.title, page.step, page.index, page.count, color, gradient)
                     }
                     is LessonPage.TaskPage -> when (page.task.type) {
                         in CHECKABLE_TYPES -> ScrollablePage {
@@ -211,7 +213,7 @@ fun LessonScreen(
             } else {
                 Box(Modifier.fillMaxWidth().padding(20.dp)) {
                     when {
-                        page is LessonPage.Explanation -> ContinueButton(onClick = onContinue)
+                        page is LessonPage.Explanation -> ContinueButton(onClick = onContinue, colors = gradient)
                         page is LessonPage.TaskPage && page.task.type in CHECKABLE_TYPES ->
                             CheckButton(enabled = state.canCheck, onClick = onCheck)
                         page is LessonPage.TaskPage && page.task.type == "game" -> Unit // igra ima svoj konec
