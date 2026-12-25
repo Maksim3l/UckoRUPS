@@ -207,7 +207,8 @@ private fun TruthTable(
                 HeaderCell(name.toString(), Modifier.weight(1f))
             }
             HeaderCell(round.label, Modifier.weight(1.6f))
-            if (checked) HeaderCell("prav", Modifier.weight(1f))
+            // Stolpec s pravim odgovorom je nekoliko sirsi, da se beseda izpise v eni vrstici.
+            if (checked) HeaderCell("pravilno", Modifier.weight(1.2f))
         }
         round.rows.forEachIndexed { index, row ->
             Row(
@@ -243,7 +244,8 @@ private fun TruthTable(
                     )
                 }
                 if (checked) {
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    // Ista teza kot glava tega stolpca, sicer se stolpca razideta.
+                    Box(Modifier.weight(1.2f), contentAlignment = Alignment.Center) {
                         Text(
                             if (row.output) "1" else "0",
                             fontSize = 17.sp,
