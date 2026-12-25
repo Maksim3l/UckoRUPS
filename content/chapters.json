@@ -5,5 +5,12 @@
     "order": 1,
     "title": "Logična vrata IN, ALI, NE",
     "highSchool": true
+  },
+  {
+    "id": "bit_zapis_stevil",
+    "subjectId": "bit",
+    "order": 2,
+    "title": "Zapis števil in osnove",
+    "highSchool": true
   }
 ]
