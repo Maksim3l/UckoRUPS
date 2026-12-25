@@ -1,0 +1,33 @@
+{
+  "id": "bit_bitne_operacije_tovarna",
+  "subjectId": "bit",
+  "chapterId": "bit_bitne_operacije",
+  "order": 2,
+  "title": "Vrata v tovarni",
+  "boss": false,
+  "explanation": {
+    "title": "Iste operacije, drugo orodje",
+    "steps": [
+      "Doslej si operacije računal na papirju: dva bajta, stolpec po stolpec, rezultat.",
+      "V tovarni jih postaviš kot stroje. Vrata NE, IN in ALI so bloki, bite pa po tekočih trakovih dostavljaš ladji.",
+      "Razlika je v tem, da moraš tu poskrbeti še za pot bita: iz katere rude pride, skozi katera vrata gre in kam se izteče.",
+      "Tovarna teče v Matfabu, ki se odpre iz te lekcije in te po koncu vrne nazaj z zvezdicami."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_bitne_operacije_tovarna_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Zgradi tovarno, ki z vrati NE, IN in ALI ladji dostavi zahtevane bite.",
+      "config": {
+        "level": "bit_01"
+      },
+      "explanation": "Ruda daje samo enice. Ničlo dobiš skozi vrata NE, nato pa z IN in ALI sestaviš, kar ladja zahteva.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "bit_bitne_operacije_01"
+  ]
+}
