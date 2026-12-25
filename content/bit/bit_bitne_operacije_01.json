@@ -1,0 +1,65 @@
+{
+  "id": "bit_bitne_operacije_01",
+  "subjectId": "bit",
+  "chapterId": "bit_bitne_operacije",
+  "order": 1,
+  "title": "Operacije nad bajtom",
+  "boss": false,
+  "explanation": {
+    "title": "Vrata, uporabljena na celem bajtu",
+    "steps": [
+      "Vrata IN, ALI in NE poznaš z enega bita. Nad bajtom delujejo na vseh osmih mestih hkrati, vsako mesto zase.",
+      "12 IN 10 je torej 1100 IN 1010 po stolpcih, kar da 1000, se pravi 8.",
+      "XOR da 1, kadar se bita razlikujeta. Zato je x XOR x vedno 0, x XOR 255 pa ravno negacija x.",
+      "Zamik v levo (<<) vsakemu bitu poveča težo, kar je množenje z 2. Kar pade čez osmo mesto, se izgubi.",
+      "Zamik v desno (>>) je celoštevilsko deljenje z 2; biti, ki padejo čez desni rob, se izgubijo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_bitne_operacije_01_t1",
+      "type": "choice",
+      "prompt": "Koliko je 12 IN 10?",
+      "answers": ["2", "8", "14", "22"],
+      "correct": [1],
+      "explanation": "1100 IN 1010 da 1000, torej 8. IN obdrži samo mesta, kjer sta obe enici.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_bitne_operacije_01_t2",
+      "type": "choice",
+      "prompt": "Kaj dobiš, če število XOR-aš samo s seboj?",
+      "answers": ["Isto število", "0", "255", "Negacijo števila"],
+      "correct": [1],
+      "explanation": "Vsak bit je enak samemu sebi, XOR enakih bitov pa je 0, zato je rezultat 0.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_bitne_operacije_01_t3",
+      "type": "choice",
+      "prompt": "Kaj naredi zamik v levo za eno mesto (x << 1)?",
+      "answers": [
+        "Pomnoži z 2, kar pade čez rob, se izgubi",
+        "Deli z 2",
+        "Obrne vrstni red bitov",
+        "Negira vse bite"
+      ],
+      "correct": [0],
+      "explanation": "Vsak bit se premakne na mesto z dvakratno težo, zato je to množenje z 2.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_bitne_operacije_01_t4",
+      "type": "game",
+      "game": "bitne_operacije",
+      "prompt": "Nastavi bite rezultata: tapni bit, da ga preklopiš.",
+      "config": {
+        "rounds": "IN:12:10|ALI:12:10|XOR:255:15|NE:5|<<:3:2|>>:200:3|XOR:170:85|IN:240:60|ALI:128:1|NE:255",
+        "seconds": "360"
+      },
+      "explanation": "Delaj stolpec po stolpcu: pri IN, ALI in XOR vsako mesto zase, pri zamikih pa premakni cel vzorec.",
+      "difficulty": 3
+    }
+  ],
+  "requires": []
+}

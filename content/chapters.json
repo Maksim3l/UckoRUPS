@@ -12,5 +12,12 @@
     "order": 2,
     "title": "Zapis števil in osnove",
     "highSchool": true
+  },
+  {
+    "id": "bit_bitne_operacije",
+    "subjectId": "bit",
+    "order": 3,
+    "title": "Bitne operacije nad bajtom",
+    "highSchool": true
   }
 ]
