@@ -5,7 +5,10 @@ import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
 import si.uckoquiz.app.games.BASES
+import si.uckoquiz.app.games.BYTE_BITS
+import si.uckoquiz.app.games.BYTE_MAX
 import si.uckoquiz.app.games.MAX_VALUE
+import si.uckoquiz.app.games.parseBitRound
 import si.uckoquiz.app.games.parseBoolExpr
 import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseDrawEquation
@@ -36,7 +39,7 @@ class ContentValidationTest {
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
         "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
-        "resnicnostna_tabela", "pretvori_osnove",
+        "resnicnostna_tabela", "pretvori_osnove", "bitne_operacije",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
@@ -239,6 +242,17 @@ class ContentValidationTest {
                                 from == to -> err("round ${i + 1}: converting ${bits[0]} to the same base is not a task")
                                 valueInBase(bits[0], from!!) == null ->
                                     err("round ${i + 1}: '${bits[0]}' is not a number in base $from (or is over $MAX_VALUE)")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    // Runde se preverijo z istim razborom, ki ga uporablja igra.
+                    "bitne_operacije" -> {
+                        val rounds = cfg["rounds"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (rounds.size < 3) err("needs at least 3 rounds in config.rounds")
+                        rounds.forEachIndexed { i, part ->
+                            if (parseBitRound(part) == null) {
+                                err("round ${i + 1} '$part' is not valid: use 'IN:12:10', 'NE:5' or '<<:3:2', bytes 0..$BYTE_MAX, shifts 0..${BYTE_BITS - 1}")
                             }
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
