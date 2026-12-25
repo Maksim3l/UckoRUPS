@@ -19,5 +19,12 @@
     "order": 3,
     "title": "Bitne operacije nad bajtom",
     "highSchool": true
+  },
+  {
+    "id": "dis_modularna_aritmetika",
+    "subjectId": "dis",
+    "order": 1,
+    "title": "Modularna aritmetika",
+    "highSchool": true
   }
 ]

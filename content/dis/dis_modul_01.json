@@ -1,0 +1,64 @@
+{
+  "id": "dis_modul_01",
+  "subjectId": "dis",
+  "chapterId": "dis_modularna_aritmetika",
+  "order": 1,
+  "title": "Računanje po modulu",
+  "boss": false,
+  "explanation": {
+    "title": "Zakaj se števila ovijejo",
+    "steps": [
+      "a mod n je ostanek pri deljenju a z n. Ostanek je vedno med 0 in n-1, nikoli n ali več.",
+      "Ura je modul 12: tri ure po deseti ni trinajsta, ampak prva, ker je 13 mod 12 enako 1.",
+      "Pri odštevanju gremo nazaj po krogu. 3 - 8 je -5, a -5 mod 7 je 2, ker je -5 + 7 = 2.",
+      "Seštevanje in množenje se z modulom ujameta: (a + b) mod n lahko računaš tako, da najprej zmanjšaš a in b.",
+      "Zato velikih potenc ni treba izračunati do konca: 2^10 mod 11 dobiš s kvadriranjem po modulu, brez števila 1024."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "dis_modul_01_t1",
+      "type": "choice",
+      "prompt": "Koliko je 26 mod 12?",
+      "answers": ["0", "2", "12", "14"],
+      "correct": [1],
+      "explanation": "26 = 2·12 + 2, torej je ostanek 2.",
+      "difficulty": 1
+    },
+    {
+      "id": "dis_modul_01_t2",
+      "type": "choice",
+      "prompt": "Koliko je -5 mod 7?",
+      "answers": ["-5", "2", "5", "7"],
+      "correct": [1],
+      "explanation": "Ostanek mora biti med 0 in 6. Prištejemo 7 in dobimo 2.",
+      "difficulty": 2
+    },
+    {
+      "id": "dis_modul_01_t3",
+      "type": "match",
+      "prompt": "Poveži izraz z njegovim ostankom.",
+      "pairs": [
+        { "left": "15 mod 4", "right": "3" },
+        { "left": "20 mod 6", "right": "2" },
+        { "left": "9 mod 3", "right": "0" },
+        { "left": "13 mod 5", "right": "3" }
+      ],
+      "explanation": "Vsakič deli in poglej, kaj ostane.",
+      "difficulty": 2
+    },
+    {
+      "id": "dis_modul_01_t4",
+      "type": "game",
+      "game": "modularno_kolo",
+      "prompt": "Tapni pravi ostanek na kolesu.",
+      "config": {
+        "rounds": "17+9:12|3-8:7|7*5:12|2^10:11|25+25:24|100*3:7|0-1:7|2^8:13|11*11:12|30-45:12",
+        "seconds": "360"
+      },
+      "explanation": "Pri seštevanju in množenju izračunaj vrednost in vzemi ostanek; pri odštevanju po potrebi prištej modul, da prideš nazaj v obseg.",
+      "difficulty": 3
+    }
+  ],
+  "requires": []
+}
