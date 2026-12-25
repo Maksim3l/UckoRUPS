@@ -192,7 +192,7 @@ private fun ModDial(
     Box(Modifier.size(box.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             drawCircle(
-                color = color.copy(alpha = 0.35f),
+                color = color.copy(alpha = 0.5f),
                 radius = size.minDimension / 2 * DIAL_RADIUS_SHARE,
                 style = Stroke(width = 2f),
             )
@@ -201,11 +201,18 @@ private fun ModDial(
             val point = dialPoint(index, count, DIAL_RADIUS_SHARE * box / 2)
             val isPicked = picked == index
             val isCorrect = correct == index
+            // Obroba nedotaknjenega mesta je zadrzana, stevka pa polna: pri 0.55 se je v temnem
+            // nacinu stopila z ozadjem in kolo je bilo komaj vidno.
             val tone = when {
                 isCorrect -> GameColors.Correct
                 isPicked && correct != null -> GameColors.Wrong
                 isPicked -> color
-                else -> color.copy(alpha = 0.55f)
+                else -> color.copy(alpha = 0.6f)
+            }
+            val label = when {
+                isCorrect -> GameColors.Correct
+                isPicked && correct != null -> GameColors.Wrong
+                else -> color
             }
             Box(
                 Modifier
@@ -222,7 +229,7 @@ private fun ModDial(
                     index.toString(),
                     fontSize = if (count > 16) 11.sp else 14.sp,
                     fontWeight = FontWeight.Bold,
-                    color = tone,
+                    color = label,
                 )
             }
         }
