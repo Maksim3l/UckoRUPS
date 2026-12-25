@@ -4,6 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
+import si.uckoquiz.app.games.parseBoolExpr
 import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseDrawEquation
 import si.uckoquiz.app.games.parseDrop
@@ -15,6 +16,7 @@ import si.uckoquiz.app.games.parseLineTarget
 import si.uckoquiz.app.games.parseMolecule
 import si.uckoquiz.app.games.parseZeroRound
 import si.uckoquiz.app.games.solveEquation
+import si.uckoquiz.app.games.variables
 import java.io.File
 import si.uckoquiz.app.games.canReach
 
@@ -31,6 +33,7 @@ class ContentValidationTest {
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
         "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
+        "resnicnostna_tabela",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
@@ -203,6 +206,21 @@ class ContentValidationTest {
                             matfabLevels == null -> warn("Matfab not found, level '$level' not checked")
                             level !in matfabLevels -> err("Matfab has no level '$level' (data/levels/$level.tres)")
                         }
+                    }
+                    // Izrazi se preverijo z istim razborom, ki ga uporablja igra, da lekcija ne more
+                    // ponuditi izraza, ki ga igra tiho izpusti.
+                    "resnicnostna_tabela" -> {
+                        val expressions = cfg["expressions"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (expressions.size < 3) err("needs at least 3 expressions in config.expressions")
+                        expressions.forEachIndexed { i, text ->
+                            val expr = parseBoolExpr(text)
+                            val variables = expr?.variables()
+                            when {
+                                expr == null -> err("expression ${i + 1} '$text' does not parse")
+                                variables!!.size !in 1..3 -> err("expression ${i + 1} '$text' uses ${variables.size} variables (only A, B, C)")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
                     "plava_potone" -> {
                         val items = t.array("items").objects()
