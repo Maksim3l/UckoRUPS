@@ -4,6 +4,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
+import si.uckoquiz.app.games.BASES
+import si.uckoquiz.app.games.MAX_VALUE
 import si.uckoquiz.app.games.parseBoolExpr
 import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseDrawEquation
@@ -16,6 +18,7 @@ import si.uckoquiz.app.games.parseLineTarget
 import si.uckoquiz.app.games.parseMolecule
 import si.uckoquiz.app.games.parseZeroRound
 import si.uckoquiz.app.games.solveEquation
+import si.uckoquiz.app.games.valueInBase
 import si.uckoquiz.app.games.variables
 import java.io.File
 import si.uckoquiz.app.games.canReach
@@ -33,7 +36,7 @@ class ContentValidationTest {
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
         "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
-        "resnicnostna_tabela",
+        "resnicnostna_tabela", "pretvori_osnove",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
@@ -218,6 +221,24 @@ class ContentValidationTest {
                             when {
                                 expr == null -> err("expression ${i + 1} '$text' does not parse")
                                 variables!!.size !in 1..3 -> err("expression ${i + 1} '$text' uses ${variables.size} variables (only A, B, C)")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    // Runde se preverijo z isto pretvorbo, ki jo uporablja igra.
+                    "pretvori_osnove" -> {
+                        val rounds = cfg["rounds"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (rounds.size < 3) err("needs at least 3 rounds in config.rounds")
+                        rounds.forEachIndexed { i, part ->
+                            val bits = part.split(":").map { it.trim() }
+                            val from = bits.getOrNull(1)?.toIntOrNull()
+                            val to = bits.getOrNull(2)?.toIntOrNull()
+                            when {
+                                bits.size != 3 -> err("round ${i + 1} must look like '1011:2:10'")
+                                from !in BASES || to !in BASES -> err("round ${i + 1}: base must be 2, 8, 10 or 16")
+                                from == to -> err("round ${i + 1}: converting ${bits[0]} to the same base is not a task")
+                                valueInBase(bits[0], from!!) == null ->
+                                    err("round ${i + 1}: '${bits[0]}' is not a number in base $from (or is over $MAX_VALUE)")
                             }
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
