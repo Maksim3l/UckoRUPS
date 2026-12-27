@@ -1,0 +1,35 @@
+{
+  "id": "bit_bitne_operacije_tovarna",
+  "subjectId": "bit",
+  "chapterId": "bit_bitne_operacije",
+  "order": 2,
+  "title": "Vrata v tovarni",
+  "boss": false,
+  "explanation": {
+    "title": "XOR, sestavljen iz vrat, ki jih poznaš",
+    "steps": [
+      "V prejšnji lekciji je bil XOR ena sama operacija nad celim bajtom: rezultat ima 1 povsod, kjer se bita razlikujeta.",
+      "V tovarni vrat XOR ni. Sestaviti jih moraš sam, iz vrat NE, IN in ALI: XOR = (A ALI B) IN NE (A IN B).",
+      "Prvi del zahteva, da je vsaj en bit 1, drugi pa, da nista oba 1. Oboje hkrati drži samo tam, kjer se bita razlikujeta.",
+      "Vrata v tovarni delajo po bitih, nad štiribitnimi števili. Ruda daje 1100 in 0110, ladja pa hoče 1010, ki ga ne daje nobena ruda.",
+      "Vsak rudar pošlje svoje število enemu samemu bloku, zato moraš vsako število nakopati dvakrat: enkrat za vrata ALI in enkrat za vrata IN.",
+      "Tovarna teče v Matfabu, ki se odpre iz te lekcije in te po koncu vrne nazaj z zvezdicami."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_bitne_operacije_tovarna_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Sestavi vrata XOR iz vrat NE, IN in ALI ter z njimi ladji dostavi štiri števila 1010.",
+      "config": {
+        "level": "bit_02"
+      },
+      "explanation": "XOR = (A ALI B) IN NE (A IN B). 1100 ALI 0110 = 1110, 1100 IN 0110 = 0100, NE 0100 = 1011, na koncu pa 1110 IN 1011 = 1010.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "bit_bitne_operacije_01"
+  ]
+}

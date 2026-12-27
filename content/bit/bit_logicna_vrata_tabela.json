@@ -1,0 +1,57 @@
+{
+  "id": "bit_logicna_vrata_tabela",
+  "subjectId": "bit",
+  "chapterId": "bit_logicna_vrata",
+  "order": 6,
+  "title": "Resničnostna tabela",
+  "boss": false,
+  "explanation": {
+    "title": "Kako beremo resničnostno tabelo",
+    "steps": [
+      "Resničnostna tabela našteje vse kombinacije vhodov in za vsako pove izhod izraza. Pri dveh vhodih so kombinacije štiri, pri treh osem.",
+      "Vrstice pišemo po vrsti kot binarna števila: 00, 01, 10, 11. Tako nobene kombinacije ne izpustimo.",
+      "Najprej izračunaj negacije, nato IN, šele potem ALI. NE A IN B zato pomeni (NE A) IN B.",
+      "Oklepaji povozijo ta vrstni red: NE (A IN B) ni isto kot NE A IN NE B."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_logicna_vrata_tabela_t1",
+      "type": "choice",
+      "prompt": "Koliko vrstic ima resničnostna tabela izraza s tremi spremenljivkami?",
+      "answers": ["3", "6", "8", "9"],
+      "correct": [2],
+      "explanation": "Vsaka spremenljivka podvoji število kombinacij: 2 na 3 je 8.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_logicna_vrata_tabela_t2",
+      "type": "choice",
+      "prompt": "Kaj pomeni zapis NE A IN B?",
+      "answers": [
+        "(NE A) IN B",
+        "NE (A IN B)",
+        "NE A IN NE B",
+        "A IN B, negirano na koncu"
+      ],
+      "correct": [0],
+      "explanation": "Negacija veže tesneje od IN, zato se nanaša samo na A.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_logicna_vrata_tabela_t3",
+      "type": "game",
+      "game": "resnicnostna_tabela",
+      "prompt": "Izpolni stolpec izraza: tapni celico, da preklopiš bit.",
+      "config": {
+        "expressions": "NE A|A IN B|A ALI B|NE (A IN B)|NE A ALI NE B|A XOR B",
+        "seconds": "300"
+      },
+      "explanation": "NE obrne bit, IN da 1 le pri dveh enicah, ALI že pri eni. NE (A IN B) in NE A ALI NE B dasta enak stolpec, kar je De Morganov zakon.",
+      "difficulty": 2
+    }
+  ],
+  "requires": [
+    "bit_logicna_vrata_igra"
+  ]
+}

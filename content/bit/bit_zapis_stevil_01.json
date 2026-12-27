@@ -1,0 +1,63 @@
+{
+  "id": "bit_zapis_stevil_01",
+  "subjectId": "bit",
+  "chapterId": "bit_zapis_stevil",
+  "order": 1,
+  "title": "Osnove 2, 8, 10 in 16",
+  "boss": false,
+  "explanation": {
+    "title": "Zakaj računalnik šteje drugače",
+    "steps": [
+      "V desetiškem zapisu ima vsako mesto desetkratno težo: 255 je 2·100 + 5·10 + 5·1.",
+      "V dvojiškem je teža mest 1, 2, 4, 8, 16 ... Zapis 1011 je torej 8 + 0 + 2 + 1, kar je 11.",
+      "Šestnajstiški zapis ima števke od 0 do 9, nato A do F, kjer je A enako 10 in F enako 15.",
+      "Ena šestnajstiška števka pokrije natanko štiri dvojiške: F je 1111, zato je FF kar 11111111."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "bit_zapis_stevil_01_t1",
+      "type": "choice",
+      "prompt": "Koliko je dvojiško 1011 v desetiškem zapisu?",
+      "answers": ["9", "11", "13", "1011"],
+      "correct": [1],
+      "explanation": "Teže mest so 8, 4, 2 in 1. Prižgana so 8, 2 in 1, skupaj 11.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_zapis_stevil_01_t2",
+      "type": "choice",
+      "prompt": "Katera števka v šestnajstiškem zapisu pomeni 15?",
+      "answers": ["E", "F", "G", "15"],
+      "correct": [1],
+      "explanation": "Po 9 gredo A, B, C, D, E, F, torej od 10 do 15. F je 15.",
+      "difficulty": 1
+    },
+    {
+      "id": "bit_zapis_stevil_01_t3",
+      "type": "match",
+      "prompt": "Poveži dvojiški zapis z njegovo šestnajstiško števko.",
+      "pairs": [
+        { "left": "1010", "right": "A" },
+        { "left": "1100", "right": "C" },
+        { "left": "1111", "right": "F" },
+        { "left": "0111", "right": "7" }
+      ],
+      "explanation": "Štiri dvojiška mesta dajo natanko eno šestnajstiško števko.",
+      "difficulty": 2
+    },
+    {
+      "id": "bit_zapis_stevil_01_t4",
+      "type": "game",
+      "game": "pretvori_osnove",
+      "prompt": "Zapiši isto število v zahtevani osnovi.",
+      "config": {
+        "rounds": "1011:2:10|13:10:2|255:10:16|FF:16:2|64:8:10|1010:2:16|100:10:8|3F:16:10",
+        "seconds": "300"
+      },
+      "explanation": "Prek desetiškega gre vedno: najprej preberi dano število, nato ga zapiši v novi osnovi.",
+      "difficulty": 2
+    }
+  ],
+  "requires": []
+}

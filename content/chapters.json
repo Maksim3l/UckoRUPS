@@ -5,5 +5,26 @@
     "order": 1,
     "title": "Logična vrata IN, ALI, NE",
     "highSchool": true
+  },
+  {
+    "id": "bit_zapis_stevil",
+    "subjectId": "bit",
+    "order": 2,
+    "title": "Zapis števil in osnove",
+    "highSchool": true
+  },
+  {
+    "id": "bit_bitne_operacije",
+    "subjectId": "bit",
+    "order": 3,
+    "title": "Bitne operacije nad bajtom",
+    "highSchool": true
+  },
+  {
+    "id": "dis_modularna_aritmetika",
+    "subjectId": "dis",
+    "order": 1,
+    "title": "Modularna aritmetika",
+    "highSchool": true
   }
 ]

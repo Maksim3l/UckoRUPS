@@ -4,6 +4,16 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.fail
 import org.junit.Test
+import si.uckoquiz.app.games.BASES
+import si.uckoquiz.app.games.BYTE_BITS
+import si.uckoquiz.app.games.BYTE_MAX
+import si.uckoquiz.app.games.MAX_EXPONENT
+import si.uckoquiz.app.games.MAX_MODULUS
+import si.uckoquiz.app.games.MAX_VALUE
+import si.uckoquiz.app.games.MOD_OPERATORS
+import si.uckoquiz.app.games.parseBitRound
+import si.uckoquiz.app.games.parseModRound
+import si.uckoquiz.app.games.parseBoolExpr
 import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseDrawEquation
 import si.uckoquiz.app.games.parseDrop
@@ -15,6 +25,8 @@ import si.uckoquiz.app.games.parseLineTarget
 import si.uckoquiz.app.games.parseMolecule
 import si.uckoquiz.app.games.parseZeroRound
 import si.uckoquiz.app.games.solveEquation
+import si.uckoquiz.app.games.valueInBase
+import si.uckoquiz.app.games.variables
 import java.io.File
 import si.uckoquiz.app.games.canReach
 
@@ -31,6 +43,7 @@ class ContentValidationTest {
         "sestavi_spojino", "uravnotezi_enacbo", "pretvori_enote", "rezultanta_sil",
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
         "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
+        "resnicnostna_tabela", "pretvori_osnove", "bitne_operacije", "modularno_kolo",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
@@ -203,6 +216,61 @@ class ContentValidationTest {
                             matfabLevels == null -> warn("Matfab not found, level '$level' not checked")
                             level !in matfabLevels -> err("Matfab has no level '$level' (data/levels/$level.tres)")
                         }
+                    }
+                    // Izrazi se preverijo z istim razborom, ki ga uporablja igra, da lekcija ne more
+                    // ponuditi izraza, ki ga igra tiho izpusti.
+                    "resnicnostna_tabela" -> {
+                        val expressions = cfg["expressions"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (expressions.size < 3) err("needs at least 3 expressions in config.expressions")
+                        expressions.forEachIndexed { i, text ->
+                            val expr = parseBoolExpr(text)
+                            val variables = expr?.variables()
+                            when {
+                                expr == null -> err("expression ${i + 1} '$text' does not parse")
+                                variables!!.size !in 1..3 -> err("expression ${i + 1} '$text' uses ${variables.size} variables (only A, B, C)")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    // Runde se preverijo z isto pretvorbo, ki jo uporablja igra.
+                    "pretvori_osnove" -> {
+                        val rounds = cfg["rounds"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (rounds.size < 3) err("needs at least 3 rounds in config.rounds")
+                        rounds.forEachIndexed { i, part ->
+                            val bits = part.split(":").map { it.trim() }
+                            val from = bits.getOrNull(1)?.toIntOrNull()
+                            val to = bits.getOrNull(2)?.toIntOrNull()
+                            when {
+                                bits.size != 3 -> err("round ${i + 1} must look like '1011:2:10'")
+                                from !in BASES || to !in BASES -> err("round ${i + 1}: base must be 2, 8, 10 or 16")
+                                from == to -> err("round ${i + 1}: converting ${bits[0]} to the same base is not a task")
+                                valueInBase(bits[0], from!!) == null ->
+                                    err("round ${i + 1}: '${bits[0]}' is not a number in base $from (or is over $MAX_VALUE)")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    // Runde se preverijo z istim razborom, ki ga uporablja igra.
+                    "bitne_operacije" -> {
+                        val rounds = cfg["rounds"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (rounds.size < 3) err("needs at least 3 rounds in config.rounds")
+                        rounds.forEachIndexed { i, part ->
+                            if (parseBitRound(part) == null) {
+                                err("round ${i + 1} '$part' is not valid: use 'IN:12:10', 'NE:5' or '<<:3:2', bytes 0..$BYTE_MAX, shifts 0..${BYTE_BITS - 1}")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    // Runde se preverijo z istim razborom, ki ga uporablja igra.
+                    "modularno_kolo" -> {
+                        val rounds = cfg["rounds"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (rounds.size < 3) err("needs at least 3 rounds in config.rounds")
+                        rounds.forEachIndexed { i, part ->
+                            if (parseModRound(part) == null) {
+                                err("round ${i + 1} '$part' is not valid: use '17+9:12', operators ${MOD_OPERATORS.joinToString("")}, modulus 2..$MAX_MODULUS, exponent 0..$MAX_EXPONENT")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
                     }
                     "plava_potone" -> {
                         val items = t.array("items").objects()

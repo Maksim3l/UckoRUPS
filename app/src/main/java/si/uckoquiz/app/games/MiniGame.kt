@@ -71,6 +71,10 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "doseci_cilj" -> TargetGame(task, finishOnce)                 // matematika SŠ: Računski izrazi
         "delez_lika" -> PercentGame(task, finishOnce)                 // matematika SŠ: Deleži in odstotki
         "narisi_premico" -> DrawLineGame(task, finishOnce)            // matematika SŠ: Linearna funkcija
+        "resnicnostna_tabela" -> TruthTableGame(task, finishOnce)     // bitna matematika: logična vrata in izrazi
+        "pretvori_osnove" -> BaseConvertGame(task, finishOnce)        // bitna matematika: zapis števil v osnovah 2, 8, 10, 16
+        "bitne_operacije" -> BitOpsGame(task, finishOnce)             // bitna matematika: IN, ALI, XOR, NE in zamika nad bajtom
+        "modularno_kolo" -> ModularGame(task, finishOnce)             // diskretna matematika: računanje po modulu
         "matfab" -> MatfabGame(task, finishOnce)                      // stopnja iz Matfaba, config.level = id stopnje
         else -> DemoGame(task, finishOnce)
     }
