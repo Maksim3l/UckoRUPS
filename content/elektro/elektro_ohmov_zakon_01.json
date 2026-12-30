@@ -1,0 +1,142 @@
+{
+  "id": "elektro_ohmov_zakon_01",
+  "subjectId": "elektro",
+  "chapterId": "elektro_ohmov_zakon",
+  "order": 1,
+  "title": "Ohmov zakon",
+  "boss": false,
+  "explanation": {
+    "title": "Napetost, tok in upor",
+    "steps": [
+      "Napetost U poganja naboj po krogu. Merimo jo v voltih (V).",
+      "Tok I pove, koliko naboja steče skozi vodnik v eni sekundi. Merimo ga v amperih (A).",
+      "Upor R pove, kako močno element ovira tok. Merimo ga v ohmih (Ω).",
+      "Ohmov zakon jih poveže: U = R · I. Iz njega dobiš še I = U : R in R = U : I.",
+      "Pri 12 V in uporu 4 Ω teče tok 12 : 4 = 3 A. Pri istem uporu dvakratna napetost požene dvakraten tok."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "elektro_ohmov_zakon_01_t1",
+      "type": "choice",
+      "prompt": "Skozi upor 5 Ω teče tok 2 A. Kolikšna je napetost na njem?",
+      "answers": [
+        "2,5 V",
+        "7 V",
+        "10 V",
+        "20 V"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "U = R · I = 5 · 2 = 10 V.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_ohmov_zakon_01_t2",
+      "type": "choice",
+      "prompt": "Na uporu je napetost 12 V, skozenj teče tok 3 A. Kolikšen je upor?",
+      "answers": [
+        "4 Ω",
+        "9 Ω",
+        "15 Ω",
+        "36 Ω"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "R = U : I = 12 : 3 = 4 Ω.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_ohmov_zakon_01_t3",
+      "type": "choice",
+      "prompt": "Napetost ostane enaka, upor pa podvojimo. Kaj se zgodi s tokom?",
+      "answers": [
+        "Podvoji se",
+        "Razpolovi se",
+        "Ostane enak"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "I = U : R. Če je R dvakrat večji, je tok dvakrat manjši.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_ohmov_zakon_01_t4",
+      "type": "match",
+      "prompt": "Poveži količino z njeno enoto.",
+      "pairs": [
+        {
+          "left": "Napetost U",
+          "right": "volt (V)"
+        },
+        {
+          "left": "Tok I",
+          "right": "amper (A)"
+        },
+        {
+          "left": "Upor R",
+          "right": "ohm (Ω)"
+        },
+        {
+          "left": "Moč P",
+          "right": "vat (W)"
+        }
+      ],
+      "explanation": "Napetost merimo v voltih, tok v amperih, upor v ohmih in moč v vatih.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_ohmov_zakon_01_t5",
+      "type": "drag",
+      "prompt": "Kateri krogi imajo tok 2 A in kateri 3 A?",
+      "categories": [
+        "Tok 2 A",
+        "Tok 3 A"
+      ],
+      "items": [
+        {
+          "text": "10 V in 5 Ω",
+          "category": "Tok 2 A"
+        },
+        {
+          "text": "6 V in 3 Ω",
+          "category": "Tok 2 A"
+        },
+        {
+          "text": "24 V in 12 Ω",
+          "category": "Tok 2 A"
+        },
+        {
+          "text": "12 V in 4 Ω",
+          "category": "Tok 3 A"
+        },
+        {
+          "text": "9 V in 3 Ω",
+          "category": "Tok 3 A"
+        },
+        {
+          "text": "30 V in 10 Ω",
+          "category": "Tok 3 A"
+        }
+      ],
+      "explanation": "Vsakič deli napetost z uporom: I = U : R.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_ohmov_zakon_01_t6",
+      "type": "game",
+      "game": "izracunaj_krog",
+      "prompt": "Uporabi Ohmov zakon in izračunaj iskano količino.",
+      "config": {
+        "rounds": "Z:5:10V:I|Z:4:3A:U|Z:6:24V:I|Z:12:2A:U|Z:15:45V:I|Z:220:220V:I",
+        "seconds": "240"
+      },
+      "explanation": "Za tok deli napetost z uporom, za napetost pomnoži upor in tok.",
+      "difficulty": 2
+    }
+  ],
+  "requires": []
+}

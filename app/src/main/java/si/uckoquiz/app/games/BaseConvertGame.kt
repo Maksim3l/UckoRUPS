@@ -185,9 +185,9 @@ fun BaseConvertGame(task: Task, onFinish: (GameResult) -> Unit) {
     }
 }
 
-/** Tipkovnica s števkami ciljne osnove in brisalko. */
+/** Tipkovnica z danimi števkami in brisalko; uporablja jo tudi igra Izračunaj krog. */
 @Composable
-private fun DigitPad(digits: String, color: Color, onDigit: (Char) -> Unit, onBackspace: () -> Unit) {
+internal fun DigitPad(digits: String, color: Color, onDigit: (Char) -> Unit, onBackspace: () -> Unit) {
     val keys = digits.toList()
     Column(
         Modifier.fillMaxWidth(),

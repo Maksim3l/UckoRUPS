@@ -48,6 +48,7 @@ import si.uckoquiz.app.ui.lesson.LessonOutcome
 import si.uckoquiz.app.ui.lesson.LessonRoute
 import si.uckoquiz.app.ui.onboarding.LocalProfileStore
 import si.uckoquiz.app.ui.onboarding.OnboardingScreen
+import si.uckoquiz.app.ui.plan.StudyPlanStore
 import si.uckoquiz.app.ui.profile.ProfileRoute
 import si.uckoquiz.app.ui.profile.SettingsScreen
 import si.uckoquiz.app.ui.progress.NoHeartsScreen
@@ -83,6 +84,7 @@ fun UckoApp() {
     // Vsak prijavljen uporabnik ima svoj profil na telefonu.
     val uid = user?.uid
     val store = remember(uid) { uid?.let { LocalProfileStore(context, it) } }
+    val planStore = remember(uid) { uid?.let { StudyPlanStore(context, it) } }
     val settingsStore = remember { SettingsStore(context) }
     val cloud = remember(uid) { uid?.let { FirestoreProfileRepository(it) } }
     val scope = rememberCoroutineScope()
@@ -137,6 +139,7 @@ fun UckoApp() {
                             auth.signOut()
                             user = null
                         },
+                        planStore = planStore,
                     )
                 }
             }
@@ -151,6 +154,7 @@ fun MainTabs(
     onSettingsChange: (AppSettings) -> Unit = {},
     onProfileChange: (UserProfile) -> Unit = {},
     onSignOut: () -> Unit = {},
+    planStore: StudyPlanStore? = null,
 ) {
     var currentTab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var openLessonId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -191,7 +195,7 @@ fun MainTabs(
     if (noHearts) {
         NoHeartsScreen(onBack = { noHearts = false })
     } else if (examSubject != null) {
-        ExamRoute(subjectId = examSubject, repository = repository, onClose = { examSubjectId = null })
+        ExamRoute(subjectId = examSubject, repository = repository, planStore = planStore, onClose = { examSubjectId = null })
     } else if (finished != null) {
         // Ime lekcije za glavo in pregled napak: naloge, ki so bile v prvem poskusu napačne.
         val details by produceState(ResultDetails(), finished) {
@@ -273,6 +277,7 @@ fun MainTabs(
                         onOpenLesson = openLesson,
                         onOpenRepeat = { repeat = it },
                         onStartExam = { examSubjectId = it },
+                        planStore = planStore,
                     )
                     Tab.SUBJECTS -> SubjectsRoute(
                         repository = repository,

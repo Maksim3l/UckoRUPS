@@ -48,7 +48,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 import si.uckoquiz.app.domain.ContentRepository
+import si.uckoquiz.app.domain.ExamAttempt
+import si.uckoquiz.app.domain.StudyPlan
 import si.uckoquiz.app.ui.components.UckoButton
 import si.uckoquiz.app.ui.lesson.ChoiceTask
 import si.uckoquiz.app.ui.lesson.DragTask
@@ -58,6 +61,7 @@ import si.uckoquiz.app.ui.lesson.TaskHeader
 import si.uckoquiz.app.ui.lesson.correctAnswerText
 import si.uckoquiz.app.ui.lesson.isAnswerComplete
 import si.uckoquiz.app.ui.lesson.taskLabel
+import si.uckoquiz.app.ui.plan.StudyPlanStore
 import si.uckoquiz.app.ui.result.ReviewCard
 import si.uckoquiz.app.ui.result.ReviewItem
 import si.uckoquiz.app.ui.result.formatDuration
@@ -68,9 +72,9 @@ import si.uckoquiz.app.ui.theme.UckoQuizTheme
 import si.uckoquiz.app.ui.theme.UckoRed
 import si.uckoquiz.app.ui.theme.subjectColor
 
-/** Naloži vse naloge predmeta in vodi test: uvod, reševanje, rezultat. */
+/** Naloži vse naloge predmeta in vodi test: uvod, reševanje, rezultat. Ocena oddanega testa gre v izpitni načrt. */
 @Composable
-fun ExamRoute(subjectId: String, repository: ContentRepository, onClose: () -> Unit) {
+fun ExamRoute(subjectId: String, repository: ContentRepository, planStore: StudyPlanStore? = null, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     val data by produceState<Pair<String, List<ExamQuestion>>?>(null, subjectId) {
         value = runCatching {
@@ -79,19 +83,37 @@ fun ExamRoute(subjectId: String, repository: ContentRepository, onClose: () -> U
             name to examPool(chapters, chapters.associate { it.id to repository.getLessons(it.id) })
         }.getOrDefault("" to emptyList())
     }
+    var attempts by remember(subjectId) { mutableStateOf(planStore?.load(subjectId)?.attempts.orEmpty()) }
     val color = subjectColor(subjectId)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val loaded = data
         if (loaded == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = color) }
         } else {
-            ExamFlow(subjectName = loaded.first, pool = loaded.second, color = color, onClose = onClose)
+            ExamFlow(
+                subjectName = loaded.first,
+                pool = loaded.second,
+                color = color,
+                attempts = attempts,
+                onGraded = { report ->
+                    planStore?.addAttempt(subjectId, ExamAttempt(LocalDate.now(), report.grade, report.percent))
+                        ?.let { attempts = it.attempts }
+                },
+                onClose = onClose,
+            )
         }
     }
 }
 
 @Composable
-private fun ExamFlow(subjectName: String, pool: List<ExamQuestion>, color: Color, onClose: () -> Unit) {
+private fun ExamFlow(
+    subjectName: String,
+    pool: List<ExamQuestion>,
+    color: Color,
+    attempts: List<ExamAttempt>,
+    onGraded: (ExamReport) -> Unit,
+    onClose: () -> Unit,
+) {
     // Vsak nov test dobi nov ključ, zato se vprašanja ponovno izberejo.
     var attempt by remember { mutableIntStateOf(0) }
     var started by remember { mutableStateOf(false) }
@@ -103,6 +125,7 @@ private fun ExamFlow(subjectName: String, pool: List<ExamQuestion>, color: Color
         done != null -> ExamResultScreen(
             subjectName = subjectName,
             report = done,
+            attempts = attempts,
             color = color,
             onAgain = {
                 report = null
@@ -113,7 +136,10 @@ private fun ExamFlow(subjectName: String, pool: List<ExamQuestion>, color: Color
         )
         !started -> ExamIntro(subjectName, questions.size, pool.map { it.chapterTitle }.distinct(), color,
             onStart = { started = true }, onClose = onClose)
-        else -> ExamRunning(questions, color, key = attempt, onClose = onClose, onSubmit = { report = it })
+        else -> ExamRunning(questions, color, key = attempt, onClose = onClose, onSubmit = {
+            report = it
+            onGraded(it)
+        })
     }
 }
 
@@ -166,7 +192,7 @@ private fun ExamIntro(
                 }
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Rezultat se ne šteje v napredek na učni poti. To je vaja pred kolokvijem ali izpitom.",
+                    "Rezultat se ne šteje v napredek na učni poti. To je vaja pred kolokvijem ali izpitom. Ocena se shrani v izpitni načrt.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -292,6 +318,7 @@ private fun ExamRunning(
 private fun ExamResultScreen(
     subjectName: String,
     report: ExamReport,
+    attempts: List<ExamAttempt>,
     color: Color,
     onAgain: () -> Unit,
     onClose: () -> Unit,
@@ -333,6 +360,11 @@ private fun ExamResultScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+            }
+
+            if (attempts.size > 1) {
+                Spacer(Modifier.height(16.dp))
+                Text("Tvoje ocene: ${StudyPlan.gradesText(attempts)}", style = MaterialTheme.typography.titleMedium)
             }
 
             Spacer(Modifier.height(24.dp))
@@ -416,6 +448,7 @@ private fun ExamResultPreview() {
                     chapters = listOf(ChapterScore("Gibanje", 5, 5), ChapterScore("Sile in Newtonovi zakoni", 3, 5), ChapterScore("Tlak in vzgon", 4, 5)),
                     mistakes = emptyList(),
                 ),
+                attempts = listOf(ExamAttempt(LocalDate.now(), 7, 66), ExamAttempt(LocalDate.now(), 9, 80)),
                 color = subjectColor("fiz"),
                 onAgain = {},
                 onClose = {},

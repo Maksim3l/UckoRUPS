@@ -26,6 +26,7 @@ import si.uckoquiz.app.ui.theme.UckoOrange
 import si.uckoquiz.app.ui.theme.UckoInk
 import si.uckoquiz.app.ui.theme.UckoRed
 import si.uckoquiz.app.ui.theme.UckoRose
+import si.uckoquiz.app.ui.theme.subjectColor
 import si.uckoquiz.app.ui.theme.subjectGradient
 
 /** Colours used by the games: the same palette as the app theme (ui/theme/Color.kt). */
@@ -45,6 +46,7 @@ object GameColors {
         "nar" -> Nar
         "fiz" -> Fiz
         "bit" -> Bit
+        "elektro" -> subjectColor("elektro")
         else -> Mat
     }
 

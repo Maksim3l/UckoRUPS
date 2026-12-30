@@ -1,0 +1,33 @@
+{
+  "id": "elektro_vezave_uporov_tovarna",
+  "subjectId": "elektro",
+  "chapterId": "elektro_vezave_uporov",
+  "order": 3,
+  "title": "Upora v tovarni",
+  "boss": false,
+  "explanation": {
+    "title": "Formula kot tovarna",
+    "steps": [
+      "Skupni upor dveh vzporednih uporov je R = (R1 · R2) : (R1 + R2). V tovarni je vsaka računska operacija svoj blok.",
+      "Rudi sta upora 10 Ω in 15 Ω. Množilnik izračuna zgornji del ulomka, seštevalnik spodnjega, delilnik pa ju združi.",
+      "Vsak upor nastopa v formuli dvakrat, vsak rudar pa pošilja število enemu samemu bloku. Zato potrebuješ štiri rudarje.",
+      "Tovarna teče v Matfabu, ki se odpre iz te lekcije in te po koncu vrne nazaj z zvezdicami."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "elektro_vezave_uporov_tovarna_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Sestavi formulo za vzporedno vezavo in ladji dostavi pet šestic.",
+      "config": {
+        "level": "el_01"
+      },
+      "explanation": "10 · 15 = 150, 10 + 15 = 25 in 150 : 25 = 6, torej je skupni upor 6 Ω.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "elektro_vezave_uporov_02"
+  ]
+}

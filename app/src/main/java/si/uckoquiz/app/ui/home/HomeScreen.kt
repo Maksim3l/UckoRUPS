@@ -67,17 +67,21 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.time.LocalDate
 import si.uckoquiz.app.domain.AdaptiveRules
 import si.uckoquiz.app.domain.Chapter
 import si.uckoquiz.app.domain.ContentRepository
 import si.uckoquiz.app.domain.Lesson
 import si.uckoquiz.app.domain.LessonProgress
 import si.uckoquiz.app.domain.Subject
+import si.uckoquiz.app.domain.SubjectPlan
 import si.uckoquiz.app.domain.UserProfile
 import si.uckoquiz.app.ui.components.UckoIcon
 import si.uckoquiz.app.ui.components.UckoIconType
 import si.uckoquiz.app.ui.components.UckoMascot
 import si.uckoquiz.app.ui.components.mascotEnabled
+import si.uckoquiz.app.ui.plan.PlanCard
+import si.uckoquiz.app.ui.plan.StudyPlanStore
 import si.uckoquiz.app.ui.sample.SampleContent
 import si.uckoquiz.app.ui.settings.LocalAppSettings
 import si.uckoquiz.app.ui.theme.LockedGrey
@@ -103,8 +107,19 @@ private val MascotSize = 72.dp
 private val GateWidth = 44.dp
 private val GateHeight = 26.dp
 
-/** Učna pot predmeta in ponovitev napak, oboje iz istega branja napredka. */
-data class HomeData(val sections: List<PathSection>, val repeat: AdaptiveRules.RepeatSession?)
+/** Učna pot predmeta, ponovitev napak in izpitni načrt, vse iz istega branja napredka. */
+data class HomeData(
+    val sections: List<PathSection>,
+    val repeat: AdaptiveRules.RepeatSession?,
+    val plan: SubjectPlan? = null,
+)
+
+/** Lekcije, ki na učni poti še niso opravljene. */
+fun remainingLessons(sections: List<PathSection>): Int = sections.sumOf { s -> s.nodes.count { it.state != NodeState.DONE } }
+
+/** Prva odklenjena lekcija, ki še ni opravljena; odpre jo gumb v izpitnem načrtu. */
+fun nextLesson(sections: List<PathSection>): String? =
+    sections.flatMap { it.nodes }.firstOrNull { it.state == NodeState.CURRENT }?.lessonId
 
 @Composable
 fun HomeRoute(
@@ -115,6 +130,7 @@ fun HomeRoute(
     onOpenLesson: (String) -> Unit,
     onOpenRepeat: (AdaptiveRules.RepeatSession) -> Unit = {},
     onStartExam: (String) -> Unit = {},
+    planStore: StudyPlanStore? = null,
 ) {
 
     val subjects by produceState(initialValue = emptyList<Subject>(), repository) {
@@ -127,12 +143,17 @@ fun HomeRoute(
             val chapters = repository.getChapters(subjectId)
             val lessons = chapters.associate { it.id to repository.getLessons(it.id) }
             val progress = repository.getProgress()
+            val sections = buildPath(chapters, lessons, progress, unlockAll)
             HomeData(
-                sections = buildPath(chapters, lessons, progress, unlockAll),
+                sections = sections,
                 repeat = AdaptiveRules.repeatSession(subjectId, lessons.values.flatten(), progress),
+                plan = planStore?.startDay(subjectId, LocalDate.now(), remainingLessons(sections)),
             )
         }.getOrDefault(HomeData(emptyList(), null))
     }
+
+    // Datum izpita se pokaže takoj, brez ponovnega branja vsebine.
+    var editedPlan by remember(data) { mutableStateOf<SubjectPlan?>(null) }
 
     HomeScreen(
         profile = profile,
@@ -144,6 +165,8 @@ fun HomeRoute(
         repeat = data?.repeat,
         onOpenRepeat = onOpenRepeat,
         onStartExam = { onStartExam(subjectId) },
+        plan = editedPlan ?: data?.plan,
+        onSetExamDate = { editedPlan = planStore?.setExamDate(subjectId, it) },
     )
 }
 
@@ -158,6 +181,8 @@ fun HomeScreen(
     repeat: AdaptiveRules.RepeatSession? = null,
     onOpenRepeat: (AdaptiveRules.RepeatSession) -> Unit = {},
     onStartExam: () -> Unit = {},
+    plan: SubjectPlan? = null,
+    onSetExamDate: (LocalDate?) -> Unit = {},
 ) {
     val color = subjectColor(selectedSubjectId)
     val gradient = subjectGradient(selectedSubjectId)
@@ -171,6 +196,16 @@ fun HomeScreen(
         ) {
             SubjectPicker(subjects, selectedSubjectId, onSelectSubject, Modifier.weight(1f))
             ExamButton(gradient, onStartExam)
+        }
+        if (plan != null && !sections.isNullOrEmpty()) {
+            PlanCard(
+                plan = plan,
+                remaining = remainingLessons(sections),
+                color = color,
+                onSetDate = onSetExamDate,
+                onStartLesson = { nextLesson(sections)?.let(onOpenLesson) },
+                onStartExam = onStartExam,
+            )
         }
         if (repeat != null) RepeatCard(repeat.lesson.tasks.size, color) { onOpenRepeat(repeat) }
         when {

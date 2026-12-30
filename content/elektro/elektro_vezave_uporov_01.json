@@ -1,0 +1,106 @@
+{
+  "id": "elektro_vezave_uporov_01",
+  "subjectId": "elektro",
+  "chapterId": "elektro_vezave_uporov",
+  "order": 1,
+  "title": "Zaporedna vezava",
+  "boss": false,
+  "explanation": {
+    "title": "Upora drug za drugim",
+    "steps": [
+      "Pri zaporedni vezavi so upori na isti poti, zato skozi vse teče isti tok.",
+      "Upori se seštejejo: R = R1 + R2 + ... Skupni upor je vedno večji od največjega.",
+      "Napetost vira se razdeli med upore. Večji upor dobi večji del.",
+      "Upora 4 Ω in 6 Ω imata skupaj 10 Ω. Pri 20 V teče tok 2 A, na prvem je 8 V, na drugem pa 12 V."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "elektro_vezave_uporov_01_t1",
+      "type": "choice",
+      "prompt": "Kolikšen je skupni upor zaporedno vezanih uporov 3 Ω, 5 Ω in 7 Ω?",
+      "answers": [
+        "5 Ω",
+        "7 Ω",
+        "15 Ω",
+        "105 Ω"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Zaporedno vezani upori se seštejejo: 3 + 5 + 7 = 15 Ω.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_vezave_uporov_01_t2",
+      "type": "choice",
+      "prompt": "Kaj je enako pri vseh zaporedno vezanih uporih?",
+      "answers": [
+        "Napetost",
+        "Tok",
+        "Moč"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pot je ena sama, zato skozi vse upore teče isti tok.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_vezave_uporov_01_t3",
+      "type": "choice",
+      "prompt": "Upora 2 Ω in 8 Ω sta vezana zaporedno na 20 V. Kolikšna je napetost na uporu 8 Ω?",
+      "answers": [
+        "4 V",
+        "10 V",
+        "16 V",
+        "20 V"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Skupni upor je 10 Ω, tok 20 : 10 = 2 A. Na uporu 8 Ω je 8 · 2 = 16 V.",
+      "difficulty": 3
+    },
+    {
+      "id": "elektro_vezave_uporov_01_t4",
+      "type": "match",
+      "prompt": "Poveži zaporedno vezane upore s skupnim uporom.",
+      "pairs": [
+        {
+          "left": "4 Ω in 6 Ω",
+          "right": "10 Ω"
+        },
+        {
+          "left": "10 Ω in 15 Ω",
+          "right": "25 Ω"
+        },
+        {
+          "left": "2 Ω, 2 Ω in 2 Ω",
+          "right": "6 Ω"
+        },
+        {
+          "left": "1 Ω in 11 Ω",
+          "right": "12 Ω"
+        }
+      ],
+      "explanation": "Upore seštej.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_vezave_uporov_01_t5",
+      "type": "game",
+      "game": "izracunaj_krog",
+      "prompt": "Najprej seštej upore, nato uporabi Ohmov zakon.",
+      "config": {
+        "rounds": "Z:4,6:-:R|Z:2,3,7:-:R|Z:4,6:20V:I|Z:5,10:45V:I|Z:3,9:2A:U|Z:10,20,30:120V:I",
+        "seconds": "300"
+      },
+      "explanation": "Skupni upor je vsota vseh uporov. Tok iz vira dobiš, ko napetost deliš s skupnim uporom.",
+      "difficulty": 2
+    }
+  ],
+  "requires": [
+    "elektro_ohmov_zakon_01"
+  ]
+}
