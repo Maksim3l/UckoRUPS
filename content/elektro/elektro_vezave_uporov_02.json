@@ -1,0 +1,119 @@
+{
+  "id": "elektro_vezave_uporov_02",
+  "subjectId": "elektro",
+  "chapterId": "elektro_vezave_uporov",
+  "order": 2,
+  "title": "Vzporedna vezava",
+  "boss": false,
+  "explanation": {
+    "title": "Tok ima več poti",
+    "steps": [
+      "Pri vzporedni vezavi so vsi upori med istima točkama, zato je na vseh ista napetost.",
+      "Tok se razdeli med veje. Skozi manjši upor teče večji tok.",
+      "Seštevajo se obratne vrednosti: 1/R = 1/R1 + 1/R2 + ...",
+      "Za dva upora je krajše: R = (R1 · R2) : (R1 + R2). Za 10 Ω in 15 Ω je to 150 : 25 = 6 Ω.",
+      "Skupni upor je vedno manjši od najmanjšega. S tem hitro preveriš, ali je rezultat smiseln."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "elektro_vezave_uporov_02_t1",
+      "type": "choice",
+      "prompt": "Kolikšen je skupni upor vzporedno vezanih uporov 6 Ω in 3 Ω?",
+      "answers": [
+        "2 Ω",
+        "4,5 Ω",
+        "9 Ω",
+        "18 Ω"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "R = (6 · 3) : (6 + 3) = 18 : 9 = 2 Ω.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_vezave_uporov_02_t2",
+      "type": "choice",
+      "prompt": "Uporu 8 Ω vzporedno dodamo še en upor. Kaj se zgodi s skupnim uporom?",
+      "answers": [
+        "Poveča se",
+        "Zmanjša se",
+        "Ostane 8 Ω"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tok dobi dodatno pot, zato je skupni upor manjši od 8 Ω.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_vezave_uporov_02_t3",
+      "type": "choice",
+      "prompt": "Dva enaka upora 10 Ω sta vezana vzporedno. Kolikšen je skupni upor?",
+      "answers": [
+        "5 Ω",
+        "10 Ω",
+        "20 Ω",
+        "100 Ω"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dva enaka vzporedna upora dasta polovico enega: 100 : 20 = 5 Ω.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_vezave_uporov_02_t4",
+      "type": "drag",
+      "prompt": "Kaj velja za zaporedno in kaj za vzporedno vezavo?",
+      "categories": [
+        "Zaporedna",
+        "Vzporedna"
+      ],
+      "items": [
+        {
+          "text": "Skozi vse upore teče isti tok",
+          "category": "Zaporedna"
+        },
+        {
+          "text": "Upori se seštejejo",
+          "category": "Zaporedna"
+        },
+        {
+          "text": "Skupni upor je večji od največjega",
+          "category": "Zaporedna"
+        },
+        {
+          "text": "Na vseh uporih je ista napetost",
+          "category": "Vzporedna"
+        },
+        {
+          "text": "Seštejejo se obratne vrednosti",
+          "category": "Vzporedna"
+        },
+        {
+          "text": "Skupni upor je manjši od najmanjšega",
+          "category": "Vzporedna"
+        }
+      ],
+      "explanation": "Pri zaporedni vezavi je skupen tok, pri vzporedni napetost.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_vezave_uporov_02_t5",
+      "type": "game",
+      "game": "izracunaj_krog",
+      "prompt": "Pazi, ali so upori vezani zaporedno ali vzporedno.",
+      "config": {
+        "rounds": "V:6,3:-:R|V:20,20:-:R|V:10,15:12V:I|Z:10,15:50V:I|V:4,12:5A:U|V:2,3,6:-:R",
+        "seconds": "360"
+      },
+      "explanation": "Pri vzporedni vezavi dveh uporov deli zmnožek z vsoto, pri zaporedni upore samo seštej.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "elektro_vezave_uporov_01"
+  ]
+}

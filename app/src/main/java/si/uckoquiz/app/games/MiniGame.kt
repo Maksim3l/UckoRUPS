@@ -75,6 +75,7 @@ fun MiniGame(task: Task, onFinish: (GameResult) -> Unit) {
         "pretvori_osnove" -> BaseConvertGame(task, finishOnce)        // bitna matematika: zapis števil v osnovah 2, 8, 10, 16
         "bitne_operacije" -> BitOpsGame(task, finishOnce)             // bitna matematika: IN, ALI, XOR, NE in zamika nad bajtom
         "modularno_kolo" -> ModularGame(task, finishOnce)             // diskretna matematika: računanje po modulu
+        "izracunaj_krog" -> CircuitGame(task, finishOnce)             // elektrotehnika: Ohmov zakon, vezave uporov, moč
         "matfab" -> MatfabGame(task, finishOnce)                      // stopnja iz Matfaba, config.level = id stopnje
         else -> DemoGame(task, finishOnce)
     }

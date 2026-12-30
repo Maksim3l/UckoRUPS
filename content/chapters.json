@@ -44,5 +44,26 @@
     "subjectId": "prog",
     "order": 3,
     "title": "Zanka while"
+  },
+  {
+    "id": "elektro_ohmov_zakon",
+    "subjectId": "elektro",
+    "order": 1,
+    "title": "Ohmov zakon",
+    "highSchool": false
+  },
+  {
+    "id": "elektro_vezave_uporov",
+    "subjectId": "elektro",
+    "order": 2,
+    "title": "Vezave uporov",
+    "highSchool": false
+  },
+  {
+    "id": "elektro_moc",
+    "subjectId": "elektro",
+    "order": 3,
+    "title": "Električna moč",
+    "highSchool": false
   }
 ]

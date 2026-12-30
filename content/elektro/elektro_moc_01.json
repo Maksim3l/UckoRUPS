@@ -1,0 +1,106 @@
+{
+  "id": "elektro_moc_01",
+  "subjectId": "elektro",
+  "chapterId": "elektro_moc",
+  "order": 1,
+  "title": "Moč v krogu",
+  "boss": false,
+  "explanation": {
+    "title": "Koliko energije na sekundo",
+    "steps": [
+      "Električna moč pove, koliko energije element porabi v eni sekundi: P = U · I. Merimo jo v vatih (W).",
+      "Z Ohmovim zakonom jo zapišeš še drugače: P = I² · R in P = U² : R.",
+      "Pri uporu 5 Ω in napetosti 10 V je P = 10² : 5 = 20 W. Dvakratna napetost da štirikratno moč.",
+      "Energija je moč krat čas. Naprava z močjo 1000 W v eni uri porabi 1 kWh."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "elektro_moc_01_t1",
+      "type": "choice",
+      "prompt": "Naprava dela pri 230 V in 2 A. Kolikšna je njena moč?",
+      "answers": [
+        "115 W",
+        "232 W",
+        "460 W",
+        "920 W"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "P = U · I = 230 · 2 = 460 W.",
+      "difficulty": 1
+    },
+    {
+      "id": "elektro_moc_01_t2",
+      "type": "choice",
+      "prompt": "Napetost na uporu podvojimo. Kaj se zgodi z njegovo močjo?",
+      "answers": [
+        "Podvoji se",
+        "Početveri se",
+        "Ostane enaka"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "P = U² : R, zato dvakratna napetost da 2² = 4-kratno moč.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_moc_01_t3",
+      "type": "choice",
+      "prompt": "Grelnik z močjo 2000 W dela 3 ure. Koliko energije porabi?",
+      "answers": [
+        "1,5 kWh",
+        "5 kWh",
+        "6 kWh",
+        "6000 kWh"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "2 kW · 3 h = 6 kWh.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_moc_01_t4",
+      "type": "match",
+      "prompt": "Poveži podatke z močjo.",
+      "pairs": [
+        {
+          "left": "12 V in 2 A",
+          "right": "24 W"
+        },
+        {
+          "left": "3 A skozi 4 Ω",
+          "right": "36 W"
+        },
+        {
+          "left": "10 V na 5 Ω",
+          "right": "20 W"
+        },
+        {
+          "left": "5 V in 3 A",
+          "right": "15 W"
+        }
+      ],
+      "explanation": "Izberi obliko, za katero imaš podatke: U · I, I² · R ali U² : R.",
+      "difficulty": 2
+    },
+    {
+      "id": "elektro_moc_01_t5",
+      "type": "game",
+      "game": "izracunaj_krog",
+      "prompt": "Najprej poišči skupni upor, nato izračunaj iskano količino.",
+      "config": {
+        "rounds": "Z:5:10V:P|Z:4:3A:P|Z:2,8:20V:P|V:6,3:12V:P|V:10,15:5A:P|Z:4,6:30V:I",
+        "seconds": "360"
+      },
+      "explanation": "Iz napetosti je P = U² : R, iz toka P = I² · R, kjer je R skupni upor.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "elektro_vezave_uporov_02"
+  ]
+}

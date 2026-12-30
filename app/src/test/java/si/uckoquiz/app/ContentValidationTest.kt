@@ -14,6 +14,7 @@ import si.uckoquiz.app.games.MOD_OPERATORS
 import si.uckoquiz.app.games.parseBitRound
 import si.uckoquiz.app.games.parseModRound
 import si.uckoquiz.app.games.parseBoolExpr
+import si.uckoquiz.app.games.parseCircuitRound
 import si.uckoquiz.app.games.parseConversion
 import si.uckoquiz.app.games.parseDrawEquation
 import si.uckoquiz.app.games.parseDrop
@@ -44,6 +45,7 @@ class ContentValidationTest {
         "resi_enacbo", "nastavi_premico", "narisi_premico", "graf_funkcije",
         "doseci_cilj", "delez_lika", "sestavi_molekulo", "prerezi_vrv", "matfab",
         "resnicnostna_tabela", "pretvori_osnove", "bitne_operacije", "modularno_kolo",
+        "izracunaj_krog",
     )
     private val taskTypes = setOf("choice", "match", "drag", "game")
 
@@ -268,6 +270,17 @@ class ContentValidationTest {
                         rounds.forEachIndexed { i, part ->
                             if (parseModRound(part) == null) {
                                 err("round ${i + 1} '$part' is not valid: use '17+9:12', operators ${MOD_OPERATORS.joinToString("")}, modulus 2..$MAX_MODULUS, exponent 0..$MAX_EXPONENT")
+                            }
+                        }
+                        cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
+                    }
+                    // Runde se preverijo z istim razborom in izračunom, ki ju uporablja igra.
+                    "izracunaj_krog" -> {
+                        val rounds = cfg["rounds"]?.split("|")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                        if (rounds.size < 3) err("needs at least 3 rounds in config.rounds")
+                        rounds.forEachIndexed { i, part ->
+                            if (parseCircuitRound(part) == null) {
+                                err("round ${i + 1} '$part' is not valid: use 'Z:4,6:20V:I' (Z/V : 1 to 3 resistors : 20V, 2A or - : R/I/U/P) with a whole-number answer")
                             }
                         }
                         cfg["seconds"]?.let { if (it.toIntOrNull() == null) err("config.seconds must be a whole number") }
