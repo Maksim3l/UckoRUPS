@@ -1,0 +1,120 @@
+{
+  "id": "prog_pogoji_01",
+  "subjectId": "prog",
+  "chapterId": "prog_pogoji",
+  "order": 1,
+  "title": "Pogoj if",
+  "boss": false,
+  "explanation": {
+    "title": "Ko pogoj drži",
+    "steps": [
+      "Pogoj je izraz, ki drži ali ne drži. x < 10 drži, ko je x manjši od 10.",
+      "if izvede svoj del kode samo, ko pogoj drži. else izvede drugi del, ko pogoj ne drži.",
+      "Primerjave so < manjše, > večje, == enako in != različno. Pazi: = shrani vrednost, == primerja.",
+      "Kodo pod if in else zamaknemo. Zamik pove, kateri ukazi spadajo k pogoju."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "prog_pogoji_01_t1",
+      "type": "choice",
+      "prompt": "x = 12. Ali pogoj x < 10 drži?",
+      "answers": [
+        "Ne drži",
+        "Drži"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "12 ni manjše od 10, zato pogoj ne drži.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_pogoji_01_t2",
+      "type": "choice",
+      "prompt": "Program je if x < 10: print(x + 10), else: print(x). Kaj izpiše pri x = 4?",
+      "answers": [
+        "14",
+        "4",
+        "10",
+        "nič"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "4 < 10 drži, zato se izvede if in izpiše 4 + 10 = 14.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_pogoji_01_t3",
+      "type": "choice",
+      "prompt": "Isti program. Kaj izpiše pri x = 15?",
+      "answers": [
+        "15",
+        "25",
+        "10",
+        "nič"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "15 < 10 ne drži, zato se izvede else in izpiše 15.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_pogoji_01_t4",
+      "type": "match",
+      "prompt": "Poveži primerjavo z njenim pomenom.",
+      "pairs": [
+        {
+          "left": "<",
+          "right": "manjše"
+        },
+        {
+          "left": ">",
+          "right": "večje"
+        },
+        {
+          "left": "==",
+          "right": "enako"
+        },
+        {
+          "left": "!=",
+          "right": "različno"
+        }
+      ],
+      "explanation": "== primerja, = pa shrani vrednost v spremenljivko.",
+      "difficulty": 2
+    },
+    {
+      "id": "prog_pogoji_01_t5",
+      "type": "drag",
+      "prompt": "Kam gre x pri pogoju if x < 10?",
+      "categories": [
+        "if: pogoj drži",
+        "else: pogoj ne drži"
+      ],
+      "items": [
+        {
+          "text": "4",
+          "category": "if: pogoj drži"
+        },
+        {
+          "text": "12",
+          "category": "else: pogoj ne drži"
+        },
+        {
+          "text": "7",
+          "category": "if: pogoj drži"
+        },
+        {
+          "text": "15",
+          "category": "else: pogoj ne drži"
+        }
+      ],
+      "explanation": "Števila pod 10 gredo v if, ostala v else.",
+      "difficulty": 2
+    }
+  ],
+  "requires": []
+}

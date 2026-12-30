@@ -1,0 +1,122 @@
+{
+  "id": "prog_izrazi_01",
+  "subjectId": "prog",
+  "chapterId": "prog_izrazi",
+  "order": 1,
+  "title": "Spremenljivke in operatorji",
+  "boss": false,
+  "explanation": {
+    "title": "Vrednosti in operatorji",
+    "steps": [
+      "Spremenljivka je ime za vrednost. Ukaz x = 17 shrani število 17 pod imenom x.",
+      "Operatorji iz vrednosti naredijo novo vrednost: + sešteva, - odšteva, * množi, // deli brez ostanka.",
+      "Operator % vrne ostanek pri deljenju. 17 // 5 je 3, ostane 2, zato je 17 % 5 enako 2.",
+      "print(...) izpiše vrednost. V tovarni Matfab to pomeni, da število pošlješ na ladjo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "prog_izrazi_01_t1",
+      "type": "choice",
+      "prompt": "Kaj izpiše print(17 % 5)?",
+      "answers": [
+        "2",
+        "3",
+        "3.4",
+        "12"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "17 = 3 · 5 + 2, zato je ostanek 2.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_izrazi_01_t2",
+      "type": "choice",
+      "prompt": "Koliko je x po ukazih x = 4 in nato x = x + 3?",
+      "answers": [
+        "7",
+        "4",
+        "3",
+        "43"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Desna stran se izračuna s staro vrednostjo: 4 + 3 = 7, nato se 7 shrani v x.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_izrazi_01_t3",
+      "type": "match",
+      "prompt": "Poveži izraz z njegovo vrednostjo.",
+      "pairs": [
+        {
+          "left": "10 % 3",
+          "right": "1"
+        },
+        {
+          "left": "10 // 3",
+          "right": "3"
+        },
+        {
+          "left": "10 * 3",
+          "right": "30"
+        },
+        {
+          "left": "10 - 3",
+          "right": "7"
+        }
+      ],
+      "explanation": "// da celi del deljenja, % pa ostanek: 10 = 3 · 3 + 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "prog_izrazi_01_t4",
+      "type": "drag",
+      "prompt": "Ali je število sodo ali liho? Pomagaj si z x % 2.",
+      "categories": [
+        "Sodo: x % 2 je 0",
+        "Liho: x % 2 je 1"
+      ],
+      "items": [
+        {
+          "text": "4",
+          "category": "Sodo: x % 2 je 0"
+        },
+        {
+          "text": "7",
+          "category": "Liho: x % 2 je 1"
+        },
+        {
+          "text": "10",
+          "category": "Sodo: x % 2 je 0"
+        },
+        {
+          "text": "13",
+          "category": "Liho: x % 2 je 1"
+        }
+      ],
+      "explanation": "Sodo število da pri deljenju z 2 ostanek 0, liho pa ostanek 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "prog_izrazi_01_t5",
+      "type": "choice",
+      "prompt": "Koliko je 20 % 4?",
+      "answers": [
+        "0",
+        "5",
+        "4",
+        "20"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "20 = 5 · 4, ostanka ni, zato je 20 % 4 enako 0.",
+      "difficulty": 1
+    }
+  ],
+  "requires": []
+}

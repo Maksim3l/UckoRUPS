@@ -1,0 +1,33 @@
+{
+  "id": "prog_pogoji_tovarna",
+  "subjectId": "prog",
+  "chapterId": "prog_pogoji",
+  "order": 2,
+  "title": "Kretnica v tovarni",
+  "boss": false,
+  "explanation": {
+    "title": "Blok if kot kretnica",
+    "steps": [
+      "V tovarni je blok if kretnica: število pošlje na eno od dveh poti, if ali else.",
+      "Blok < primerja x z 10 in odgovori z 1, ko pogoj drži, ali z 0, ko ne drži.",
+      "x rabiš dvakrat, za pogoj in za izpis. Zato ga najprej podvojiš z blokom kopija.",
+      "Na poti if število prišteje 10, pot else pa pelje naravnost na ladjo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "prog_pogoji_tovarna_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Sestavi if in else kot tovarno: števila pod 10 povečaj za 10, ostala pošlji naprej.",
+      "config": {
+        "level": "p1_02"
+      },
+      "explanation": "Iz 4 nastane 14, 12 ostane 12, iz 7 nastane 17 in 15 ostane 15.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "prog_pogoji_01"
+  ]
+}

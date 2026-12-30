@@ -1,0 +1,107 @@
+{
+  "id": "prog_zanke_01",
+  "subjectId": "prog",
+  "chapterId": "prog_zanke",
+  "order": 1,
+  "title": "Zanka while",
+  "boss": false,
+  "explanation": {
+    "title": "Ponavljaj, dokler pogoj drži",
+    "steps": [
+      "Zanka ponavlja isti del kode. Zanka while ga ponavlja, dokler pogoj drži.",
+      "Pred vsakim krogom se pogoj preveri znova. Ko ne drži več, program nadaljuje za zanko.",
+      "Primer: x = 17, while x > 4: x = x - 5. Krogi gredo 17, 12, 7 in 2. Pri 2 pogoj ne drži in zanka se konča.",
+      "Telo zanke mora x spreminjati. Če se x ne spremeni, pogoj drži za vedno in zanka se nikoli ne konča."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "prog_zanke_01_t1",
+      "type": "choice",
+      "prompt": "x = 17. Koliko je x po zanki while x > 4: x = x - 5?",
+      "answers": [
+        "2",
+        "7",
+        "-3",
+        "17"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "17, 12, 7, 2. Pri 2 pogoj 2 > 4 ne drži več.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_zanke_01_t2",
+      "type": "choice",
+      "prompt": "Kolikokrat se pri x = 17 izvede telo zanke while x > 4: x = x - 5?",
+      "answers": [
+        "3-krat",
+        "4-krat",
+        "2-krat",
+        "17-krat"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Telo se izvede pri 17, 12 in 7, torej trikrat.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_zanke_01_t3",
+      "type": "choice",
+      "prompt": "x = 3. Kolikokrat se izvede telo zanke while x > 4: x = x - 5?",
+      "answers": [
+        "0-krat",
+        "1-krat",
+        "neskončno"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Že prvič 3 > 4 ne drži, zato se telo ne izvede.",
+      "difficulty": 1
+    },
+    {
+      "id": "prog_zanke_01_t4",
+      "type": "choice",
+      "prompt": "x = 5. Kaj se zgodi pri while x > 4: x = x + 1?",
+      "answers": [
+        "Zanka se nikoli ne konča",
+        "Izvede se enkrat",
+        "Ne izvede se"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "x samo raste, zato x > 4 drži za vedno.",
+      "difficulty": 2
+    },
+    {
+      "id": "prog_zanke_01_t5",
+      "type": "match",
+      "prompt": "x = 20, while x > 4: x = x - 5. Poveži krog z vrednostjo x po njem.",
+      "pairs": [
+        {
+          "left": "1. krog",
+          "right": "15"
+        },
+        {
+          "left": "2. krog",
+          "right": "10"
+        },
+        {
+          "left": "3. krog",
+          "right": "5"
+        },
+        {
+          "left": "4. krog",
+          "right": "0"
+        }
+      ],
+      "explanation": "Po 4. krogu je x = 0 in 0 > 4 ne drži več.",
+      "difficulty": 2
+    }
+  ],
+  "requires": []
+}

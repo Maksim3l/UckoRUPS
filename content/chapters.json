@@ -26,5 +26,23 @@
     "order": 1,
     "title": "Modularna aritmetika",
     "highSchool": true
+  },
+  {
+    "id": "prog_izrazi",
+    "subjectId": "prog",
+    "order": 1,
+    "title": "Izrazi in ostanek"
+  },
+  {
+    "id": "prog_pogoji",
+    "subjectId": "prog",
+    "order": 2,
+    "title": "Pogoj if in else"
+  },
+  {
+    "id": "prog_zanke",
+    "subjectId": "prog",
+    "order": 3,
+    "title": "Zanka while"
   }
 ]

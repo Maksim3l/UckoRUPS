@@ -1,0 +1,33 @@
+{
+  "id": "prog_zanke_tovarna",
+  "subjectId": "prog",
+  "chapterId": "prog_zanke",
+  "order": 2,
+  "title": "Zanka v tovarni",
+  "boss": false,
+  "explanation": {
+    "title": "Blok while v obliki črke C",
+    "steps": [
+      "Blok while ima obliko črke C. Telo zanke postaviš v njegova usta.",
+      "x pride v blok spodaj levo. Dokler x > 4 drži, ga blok pošlje gor v telo in ga zgoraj dobi nazaj.",
+      "Telo je odštevalnik, ki od x odšteje 5. Petico mu da rudar pod desno polovico ust.",
+      "Ko x > 4 ne drži več, gre x zgoraj levo ven in s trakom na ladjo."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "prog_zanke_tovarna_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Sestavi zanko while v tovarni in ladji pošlji tri dvojke.",
+      "config": {
+        "level": "p1_03"
+      },
+      "explanation": "17 - 5 = 12, 12 - 5 = 7, 7 - 5 = 2. Pri 2 pogoj x > 4 ne drži več in x gre na ladjo.",
+      "difficulty": 3
+    }
+  ],
+  "requires": [
+    "prog_zanke_01"
+  ]
+}

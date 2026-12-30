@@ -1,0 +1,33 @@
+{
+  "id": "prog_izrazi_tovarna",
+  "subjectId": "prog",
+  "chapterId": "prog_izrazi",
+  "order": 2,
+  "title": "Ostanek v tovarni",
+  "boss": false,
+  "explanation": {
+    "title": "Program kot tovarna",
+    "steps": [
+      "V Matfabu program ne tipkaš, ampak ga zgradiš: vsaka vrednost je število na traku, vsak operator je blok.",
+      "Spremenljivki x = 17 in y = 5 sta rudi pod ladjo. Rudar na rudi vsakič izkoplje njeno število.",
+      "Blok % ima dva vhoda: v levi gre x, v desni y. Vrstni red šteje, ker je 5 % 17 enako 5, ne 2.",
+      "Tovarna teče v Matfabu, ki se odpre iz te lekcije in te po koncu vrne nazaj z zvezdicami."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "prog_izrazi_tovarna_t1",
+      "type": "game",
+      "game": "matfab",
+      "prompt": "Sestavi program print(x % y) kot tovarno in ladji pošlji pet dvojk.",
+      "config": {
+        "level": "p1_01"
+      },
+      "explanation": "17 % 5 = 2: rudar na 17 gre v levi vhod bloka %, rudar na 5 v desnega, izhod pa s trakom na ladjo.",
+      "difficulty": 2
+    }
+  ],
+  "requires": [
+    "prog_izrazi_01"
+  ]
+}
